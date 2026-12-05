@@ -1,7 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 import { cardImages } from "@/lib/card-images";
-import { bannedCards, decks, legalSets, type Deck } from "@/lib/format-data";
+import { bannedCards, decks, legalSets } from "@/lib/format-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({

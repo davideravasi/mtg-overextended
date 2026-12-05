@@ -120,13 +120,39 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function SiteHeader() {
+  return (
+    <header className="sticky top-0 z-20 border-b border-border bg-background/85 backdrop-blur">
+      <nav className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-3 sm:flex-row sm:items-center sm:justify-between" aria-label="Main navigation">
+        <Link to="/" className="text-center font-display text-lg tracking-widest text-primary sm:text-left">OVEREXTENDED</Link>
+        <div className="flex items-center justify-between gap-4 text-xs sm:justify-end sm:gap-7 sm:text-sm">
+          <Link to="/" hash="format" className="hover:text-primary">Format</Link>
+          <Link to="/" hash="sets" className="hover:text-primary">Legal sets</Link>
+          <Link to="/" hash="banlist" className="hover:text-primary">Banlist</Link>
+          <Link to="/decks" activeProps={{ className: "text-primary" }} className="hover:text-primary">Decks</Link>
+        </div>
+      </nav>
+    </header>
+  );
+}
+
+function SiteFooter() {
+  return (
+    <footer className="border-t border-border bg-background py-10 text-center text-sm text-muted-foreground">
+      Overextended is an unofficial fan format, not affiliated with Wizards of the Coast. Card images via Scryfall.
+    </footer>
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
+      <SiteHeader />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <SiteFooter />
     </QueryClientProvider>
   );
 }

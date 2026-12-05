@@ -182,3 +182,50 @@ section[id] { scroll-margin-top: 4rem; }
   mask-position: center;
   mask-size: contain;
 }
+
+.deck-stack {
+  --stack-step: clamp(1.1rem, 2.2vw, 1.65rem);
+  position: relative;
+  display: block;
+  aspect-ratio: 488 / 680;
+  margin-bottom: calc((var(--copies) - 1) * var(--stack-step));
+  border-radius: 4.5%;
+  outline-offset: 5px;
+}
+
+.deck-stack-card {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--copy) * var(--stack-step));
+  z-index: var(--copy);
+  aspect-ratio: 488 / 680;
+  overflow: hidden;
+  border-radius: 4.5%;
+  background: var(--muted);
+  transition: transform 180ms ease;
+}
+
+.deck-stack:hover,
+.deck-stack:focus-visible {
+  z-index: 10;
+}
+
+.deck-stack:hover .deck-stack-card:last-of-type,
+.deck-stack:focus-visible .deck-stack-card:last-of-type {
+  transform: translateY(-0.35rem);
+}
+
+.deck-stack-quantity {
+  position: absolute;
+  right: 0.4rem;
+  bottom: calc(-1 * (var(--copies) - 1) * var(--stack-step) + 0.4rem);
+  z-index: calc(var(--copies) + 1);
+  border-radius: 999px;
+  background: var(--background);
+  padding: 0.15rem 0.45rem;
+  color: var(--primary);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.2;
+  box-shadow: var(--card-shadow);
+}
