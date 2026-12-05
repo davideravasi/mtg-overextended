@@ -7,9 +7,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Overextended — An Extended Pre-Modern MTG Format" },
-      { name: "description", content: "Overextended is an unofficial Magic: The Gathering format using cards from Exodus through Eventide. Rules, legal sets, banlist and decklists." },
+      { name: "description", content: "Overextended is an unofficial Magic: The Gathering format using cards from Tempest through Eventide. Rules, legal sets, banlist and decklists." },
       { property: "og:title", content: "Overextended — An Extended Pre-Modern MTG Format" },
-      { property: "og:description", content: "Cards from Exodus through Eventide. Rules, legal sets, banlist and decklists." },
+      { property: "og:description", content: "Cards from Tempest through Eventide. Rules, legal sets, banlist and decklists." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -39,7 +39,7 @@ function Index() {
 
       <section id="top" className="hero-bg relative overflow-hidden border-b border-border">
         <div className="mx-auto max-w-6xl px-5 py-24 text-center sm:py-32">
-          <p className="mb-5 text-xs tracking-[0.4em] text-muted-foreground">EXODUS · 1998 — EVENTIDE · 2008</p>
+          <p className="mb-5 text-xs tracking-[0.4em] text-muted-foreground">TEMPEST · 1997 — EVENTIDE · 2008</p>
           <h1 className="font-display text-5xl text-gold sm:text-7xl md:text-8xl">Overextended</h1>
           <p className="mx-auto mt-6 max-w-2xl text-xl italic text-muted-foreground">
             An unofficial Magic: The Gathering format recreating the feeling of the classic Extended era — ten years of cards, one table.
@@ -55,7 +55,7 @@ function Index() {
         <section id="format" className="grid gap-12 py-20 md:grid-cols-[1fr_320px]">
           <div className="space-y-10 text-lg leading-relaxed">
             <Block title="What is Overextended?">
-              <p>Overextended is an unofficial Magic: The Gathering format, created in 2026, that uses cards from <em>Exodus</em> through <em>Eventide</em>, free from the vast majority of cards on the <a className={ext} href="https://scryfall.com/search?q=is%3Areserved" target="_blank" rel="noreferrer">reserved list</a>. It covers the game up to the Lorwyn block to recreate the feeling of the core Extended blocks of the decade 1998–2008.</p>
+              <p>Overextended is an unofficial Magic: The Gathering format, created in 2026, that uses cards from <em>Tempest</em> through <em>Eventide</em>, free from the vast majority of cards on the <a className={ext} href="https://scryfall.com/search?q=is%3Areserved" target="_blank" rel="noreferrer">reserved list</a>. It covers the game up to the Lorwyn block to recreate the feeling of the core Extended blocks of the decade 1997–2008.</p>
               <p>Judge Gift Cards 2005 are also included to bring <strong>Regrowth</strong> and <strong>Mishra's Factory</strong> into the format — Regrowth in particular sees almost zero play anywhere else.</p>
               <p>The format has some unique constraints: no Swords to Plowshares or Path to Exile, and no Hydroblast/Pyroblast or Blue/Red Elemental Blast.</p>
             </Block>
@@ -73,7 +73,7 @@ function Index() {
           </div>
           <aside className="h-fit space-y-6 rounded-sm border border-border bg-card p-6">
             <h3 className="font-display text-sm tracking-widest text-primary">AT A GLANCE</h3>
-            <Stat k="Card pool" v="Exodus → Eventide" />
+            <Stat k="Card pool" v="Tempest → Eventide" />
             <Stat k="Deck size" v="60 + 15 sideboard" />
             <Stat k="Banned cards" v={String(bannedCards.length)} />
             <Stat k="Rules" v="Current Standard rules" />
