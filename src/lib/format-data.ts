@@ -6,20 +6,20 @@ export const bannedCards = [
   "Tolarian Academy", "Windfall", "Yawgmoth's Bargain", "Yawgmoth's Will",
 ];
 
-export const legalSets: { block: string; sets: string[] }[] = [
-  { block: "Tempest block", sets: ["Exodus"] },
-  { block: "Urza block", sets: ["Urza's Saga", "Urza's Legacy", "Urza's Destiny"] },
-  { block: "Masques block", sets: ["Mercadian Masques", "Nemesis", "Prophecy"] },
-  { block: "Invasion block", sets: ["Invasion", "Planeshift", "Apocalypse"] },
-  { block: "Odyssey block", sets: ["Odyssey", "Torment", "Judgment"] },
-  { block: "Onslaught block", sets: ["Onslaught", "Legions", "Scourge"] },
-  { block: "Mirrodin block", sets: ["Mirrodin", "Darksteel", "Fifth Dawn"] },
-  { block: "Kamigawa block", sets: ["Champions of Kamigawa", "Betrayers of Kamigawa", "Saviors of Kamigawa"] },
-  { block: "Ravnica block", sets: ["Ravnica: City of Guilds", "Guildpact", "Dissension", "Coldsnap"] },
-  { block: "Time Spiral block", sets: ["Time Spiral", "Planar Chaos", "Future Sight"] },
-  { block: "Lorwyn & Shadowmoor", sets: ["Lorwyn", "Morningtide", "Shadowmoor", "Eventide"] },
-  { block: "Core sets", sets: ["Sixth Edition", "Seventh Edition", "Eighth Edition", "Ninth Edition", "Tenth Edition"] },
-  { block: "Extras", sets: ["Judge Gift Cards 2005 (Regrowth, Mishra's Factory)", "World Championship Decks (gold border)", "Collectors' / International Edition"] },
+export const legalSets: { block: string; sets: { name: string; code: string }[] }[] = [
+  { block: "Tempest block", sets: [{ name: "Exodus", code: "exo" }] },
+  { block: "Urza block", sets: [{ name: "Urza's Saga", code: "usg" }, { name: "Urza's Legacy", code: "ulg" }, { name: "Urza's Destiny", code: "uds" }] },
+  { block: "Masques block", sets: [{ name: "Mercadian Masques", code: "mmq" }, { name: "Nemesis", code: "nem" }, { name: "Prophecy", code: "pcy" }] },
+  { block: "Invasion block", sets: [{ name: "Invasion", code: "inv" }, { name: "Planeshift", code: "pls" }, { name: "Apocalypse", code: "apc" }] },
+  { block: "Odyssey block", sets: [{ name: "Odyssey", code: "ody" }, { name: "Torment", code: "tor" }, { name: "Judgment", code: "jud" }] },
+  { block: "Onslaught block", sets: [{ name: "Onslaught", code: "ons" }, { name: "Legions", code: "lgn" }, { name: "Scourge", code: "scg" }] },
+  { block: "Mirrodin block", sets: [{ name: "Mirrodin", code: "mrd" }, { name: "Darksteel", code: "dst" }, { name: "Fifth Dawn", code: "5dn" }] },
+  { block: "Kamigawa block", sets: [{ name: "Champions of Kamigawa", code: "chk" }, { name: "Betrayers of Kamigawa", code: "bok" }, { name: "Saviors of Kamigawa", code: "sok" }] },
+  { block: "Ravnica block", sets: [{ name: "Ravnica: City of Guilds", code: "rav" }, { name: "Guildpact", code: "gpt" }, { name: "Dissension", code: "dis" }, { name: "Coldsnap", code: "csp" }] },
+  { block: "Time Spiral block", sets: [{ name: "Time Spiral", code: "tsp" }, { name: "Planar Chaos", code: "plc" }, { name: "Future Sight", code: "fut" }] },
+  { block: "Lorwyn & Shadowmoor", sets: [{ name: "Lorwyn", code: "lrw" }, { name: "Morningtide", code: "mor" }, { name: "Shadowmoor", code: "shm" }, { name: "Eventide", code: "eve" }] },
+  { block: "Core sets", sets: [{ name: "Sixth Edition", code: "6ed" }, { name: "Seventh Edition", code: "7ed" }, { name: "Eighth Edition", code: "8ed" }, { name: "Ninth Edition", code: "9ed" }, { name: "Tenth Edition", code: "10e" }] },
+  { block: "Extras", sets: [{ name: "Judge Gift Cards 2005 (Regrowth, Mishra's Factory)", code: "star" }, { name: "World Championship Decks (gold border)", code: "default" }, { name: "Collectors' / International Edition", code: "ced" }] },
 ];
 
 export type Deck = { name: string; archetype: string; colors: string; main: [number, string][]; side: [number, string][] };

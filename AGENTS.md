@@ -30,5 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Card images use direct cards.scryfall.io URLs from src/lib/card-images.ts; never per-image Scryfall API calls (they get rate-limited, 429).
+- Card images use direct cards.scryfall.io URLs from src/lib/card-images.ts (banlist entries pinned to first printings); never per-image Scryfall API calls (429). Set icons come from svgs.scryfall.io via CSS mask.
 - Format content (banlist, legal sets, decks) lives in src/lib/format-data.ts; the page reads from there.

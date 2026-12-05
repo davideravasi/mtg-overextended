@@ -90,7 +90,14 @@ function Index() {
             {legalSets.map((b) => (
               <div key={b.block} className="rounded-sm border border-border bg-card p-5">
                 <h3 className="mb-2 font-display text-sm tracking-widest text-primary">{b.block.toUpperCase()}</h3>
-                <ul className="space-y-1 text-base">{b.sets.map((s) => <li key={s}>{s}</li>)}</ul>
+                <ul className="space-y-2 text-base">
+                  {b.sets.map((s) => (
+                    <li key={s.code} className="flex items-center gap-3">
+                      <span className="set-icon h-6 w-6 shrink-0" style={{ maskImage: `url(https://svgs.scryfall.io/sets/${s.code}.svg)` }} aria-hidden="true" />
+                      <span className="min-w-0">{s.name}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>

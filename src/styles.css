@@ -175,3 +175,10 @@ section[id] { scroll-margin-top: 4rem; }
     radial-gradient(ellipse at 15% 100%, oklch(0.45 0.12 30 / 0.25), transparent 55%),
     var(--background);
 }
+
+.set-icon {
+  background: var(--gold-gradient);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
