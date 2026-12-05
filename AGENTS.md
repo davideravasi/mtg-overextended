@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Card images use direct cards.scryfall.io URLs from src/lib/card-images.ts; never per-image Scryfall API calls (they get rate-limited, 429).
+- Format content (banlist, legal sets, decks) lives in src/lib/format-data.ts; the page reads from there.
