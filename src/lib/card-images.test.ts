@@ -2,6 +2,26 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks } from "@/lib/format-data";
 
 const firstPrintingIds: Record<string, string> = {
+  "Overgrown Tomb": "fce07335-cc78-4683-b2f0-9c98a06ea1d8",
+  "Forest": "6f1c8cb0-38eb-408b-94e8-16db83999b3b",
+  "Havenwood Battleground": "9028f200-80dd-4c53-877f-ea380ff417cb",
+  "Yavimaya Coast": "177ee102-d981-4fc3-9f09-9dd07755f22c",
+  "Auriok Champion": "b9e6bf0b-bb39-4d0f-9035-a276e604f609",
+  "Birds of Paradise": "55fe6449-1f23-43dc-adee-d144cd505b5c",
+  "Cavern Harpy": "adfb0804-50d6-4bca-8733-72e01030a543",
+  "Cloud of Faeries": "4e76d04a-0038-4b5b-a026-3056ee940da9",
+  "Eternal Witness": "c7e10ca7-1e5d-4224-82cf-798a4d436d72",
+  "Raven Familiar": "b104638d-29aa-490c-8cfb-e08fc94efb59",
+  "Wall of Blossoms": "7eb4a1a3-efcf-4c9a-ad1f-0a3f8f2b456f",
+  "Cabal Therapy": "0a5df970-c6ba-4824-b8ba-67244aec2b82",
+  "Living Wish": "2478a8d2-ca44-4c42-8d75-dd9cb1b59f61",
+  "Aluren": "268403bc-733d-446e-a7c1-abc957c42bc2",
+  "Genesis": "b43aee5e-b12e-43ea-9fae-16310acdc640",
+  "Gilded Drake": "8de3fdae-cc2c-4a14-b15b-4fe1a983dfbf",
+  "Maggot Carrier": "ab2c3dc4-bb49-4ec3-a6c8-4256d1939326",
+  "Masticore": "908a2215-7231-43a4-8fec-5d1e4233c028",
+  "Stern Proctor": "7042fdc8-e2dd-4f9a-97b9-00d95c9eae74",
+  "Brainstorm": "8d42d7aa-7f53-4cfc-842a-086aab2448d1",
   "Manabond": "212ca7e7-5ba3-4da7-a2f0-16c721004bac", // EXO
   "Exploration": "2f09e451-0246-45a2-8bfd-07d3c65ddfe6", // USG
   "Life from the Loam": "7ac16d09-8bc7-407c-a757-666f4707bc90", // RAV
@@ -95,7 +115,7 @@ test("every decklist image uses the card's first paper printing", () => {
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(85);
+  expect(deckCardNames).toHaveLength(105);
   for (const name of deckCardNames) {
     const id = firstPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();

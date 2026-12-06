@@ -16,3 +16,8 @@ test("Eternal Garden replaces Desert with a second Quicksand", () => {
   expect(deck?.main.find(([, name]) => name === "Quicksand")).toEqual([2, "Quicksand"]);
   expect(deck?.main.some(([, name]) => name === "Desert")).toBe(false);
 });
+test("Aluren has 60 main-deck and 15 sideboard cards", () => {
+  const deck = decks.find((item) => item.name === "Aluren");
+  expect(deck?.main.reduce((t, [q]) => t + q, 0)).toBe(60);
+  expect(deck?.side.reduce((t, [q]) => t + q, 0)).toBe(15);
+});

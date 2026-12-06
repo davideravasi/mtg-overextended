@@ -32,6 +32,12 @@ export const decks: Deck[] = [
     side: [[4,"Leyline of the Void"],[1,"Pithing Needle"],[1,"Seismic Assault"],[3,"Krosan Grip"],[4,"Chalice of the Void"],[1,"Ray of Revelation"],[1,"Firebolt"]],
   },
   {
+    name: "Aluren", archetype: "Combo", colors: "UGB",
+    description: "Aluren is a blue-green-black combo deck built around the card of the same name. The goal is to get Aluren into play with Cavern Harpy, Man-o'-War and Spike Feeder in hand. In Overextended, Vampiric Tutor, Brainstorm and Intuition help the deck find its key pieces.",
+    main: [[4,"Breeding Pool"],[1,"Overgrown Tomb"],[4,"Forest"],[4,"Havenwood Battleground"],[3,"Island"],[4,"Polluted Delta"],[1,"Swamp"],[2,"Yavimaya Coast"],[1,"Auriok Champion"],[4,"Birds of Paradise"],[3,"Cavern Harpy"],[1,"Cloud of Faeries"],[1,"Eternal Witness"],[3,"Raven Familiar"],[4,"Wall of Blossoms"],[4,"Brainstorm"],[4,"Intuition"],[4,"Cabal Therapy"],[4,"Living Wish"],[4,"Aluren"]],
+    side: [[1,"Auriok Champion"],[1,"Cavern Harpy"],[3,"Eternal Witness"],[1,"Genesis"],[1,"Gilded Drake"],[1,"Maggot Carrier"],[1,"Masticore"],[1,"Raven Familiar"],[1,"Stern Proctor"],[4,"Pernicious Deed"]],
+  },
+  {
     name: "Psychatog", archetype: "Control", colors: "UB",
     main: [[4,"Psychatog"],[4,"Fact or Fiction"],[4,"Counterspell"],[4,"Mana Leak"],[4,"Cunning Wish"],[4,"Deep Analysis"],[3,"Accumulated Knowledge"],[3,"Smother"],[2,"Chainer's Edict"],[2,"Engineered Explosives"],[2,"Moment's Peace"],[4,"Polluted Delta"],[4,"Underground River"],[4,"Watery Grave"],[2,"Darkwater Catacombs"],[7,"Island"],[3,"Swamp"]],
     side: [[3,"Duress"],[3,"Coffin Purge"],[3,"Pernicious Deed"],[2,"Echoing Truth"],[2,"Haunting Echoes"],[2,"Ravenous Baloth"]],
@@ -53,12 +59,12 @@ export type CardType = "Creatures" | "Instants" | "Sorceries" | "Enchantments" |
 export const cardTypeOrder: CardType[] = ["Creatures", "Instants", "Sorceries", "Enchantments", "Artifacts", "Lands"];
 
 const typeGroups: Record<CardType, string[]> = {
-  Creatures: ["Arcbound Ravager", "Atog", "Blistering Firecat", "Disciple of the Vault", "Flametongue Kavu", "Frogmite", "Grim Lavamancer", "Keldon Marauders", "Myr Enforcer", "Psychatog", "Ravenous Baloth", "Somber Hoverguard", "Spark Elemental"],
-  Instants: ["Intuition", "Krosan Grip", "Ray of Revelation", "Accumulated Knowledge", "Coffin Purge", "Counterspell", "Cunning Wish", "Echoing Truth", "Fact or Fiction", "Incinerate", "Lava Dart", "Mana Leak", "Moment's Peace", "Shatter", "Smother"],
-  Sorceries: ["Life from the Loam", "Gamble", "Chainer's Edict", "Deep Analysis", "Duress", "Firebolt", "Haunting Echoes", "Molten Rain", "Rift Bolt", "Thoughtcast"],
-  Enchantments: ["Manabond", "Exploration", "Leyline of the Void", "Seismic Assault", "Pernicious Deed", "Seal of Fire", "Sulfuric Vortex"],
-  Artifacts: ["Crucible of Worlds", "Mox Diamond", "Chalice of the Void", "Chromatic Sphere", "Cranial Plating", "Engineered Explosives", "Pithing Needle", "Welding Jar"],
-  Lands: ["Mishra's Factory", "Treetop Village", "Nantuko Monastery", "Rishadan Port", "Wasteland", "Tranquil Thicket", "Kor Haven", "Prahv, Spires of Order", "Desert", "Quicksand", "Kher Keep", "Petrified Field", "Barbarian Ring", "Nomad Stadium", "Academy Ruins", "Stomping Ground", "Temple Garden", "Breeding Pool", "Windswept Heath", "Wooded Foothills", "Blinkmoth Nexus", "Darksteel Citadel", "Darkwater Catacombs", "Glimmervoid", "Great Furnace", "Island", "Mountain", "Polluted Delta", "Seat of the Synod", "Swamp", "Underground River", "Vault of Whispers", "Watery Grave"],
+  Creatures: ["Auriok Champion", "Birds of Paradise", "Cavern Harpy", "Cloud of Faeries", "Eternal Witness", "Raven Familiar", "Wall of Blossoms", "Genesis", "Gilded Drake", "Maggot Carrier", "Stern Proctor", "Arcbound Ravager", "Atog", "Blistering Firecat", "Disciple of the Vault", "Flametongue Kavu", "Frogmite", "Grim Lavamancer", "Keldon Marauders", "Myr Enforcer", "Psychatog", "Ravenous Baloth", "Somber Hoverguard", "Spark Elemental"],
+  Instants: ["Brainstorm", "Intuition", "Krosan Grip", "Ray of Revelation", "Accumulated Knowledge", "Coffin Purge", "Counterspell", "Cunning Wish", "Echoing Truth", "Fact or Fiction", "Incinerate", "Lava Dart", "Mana Leak", "Moment's Peace", "Shatter", "Smother"],
+  Sorceries: ["Cabal Therapy", "Living Wish", "Life from the Loam", "Gamble", "Chainer's Edict", "Deep Analysis", "Duress", "Firebolt", "Haunting Echoes", "Molten Rain", "Rift Bolt", "Thoughtcast"],
+  Enchantments: ["Aluren", "Manabond", "Exploration", "Leyline of the Void", "Seismic Assault", "Pernicious Deed", "Seal of Fire", "Sulfuric Vortex"],
+  Artifacts: ["Masticore", "Crucible of Worlds", "Mox Diamond", "Chalice of the Void", "Chromatic Sphere", "Cranial Plating", "Engineered Explosives", "Pithing Needle", "Welding Jar"],
+  Lands: ["Overgrown Tomb", "Forest", "Havenwood Battleground", "Yavimaya Coast", "Mishra's Factory", "Treetop Village", "Nantuko Monastery", "Rishadan Port", "Wasteland", "Tranquil Thicket", "Kor Haven", "Prahv, Spires of Order", "Desert", "Quicksand", "Kher Keep", "Petrified Field", "Barbarian Ring", "Nomad Stadium", "Academy Ruins", "Stomping Ground", "Temple Garden", "Breeding Pool", "Windswept Heath", "Wooded Foothills", "Blinkmoth Nexus", "Darksteel Citadel", "Darkwater Catacombs", "Glimmervoid", "Great Furnace", "Island", "Mountain", "Polluted Delta", "Seat of the Synod", "Swamp", "Underground River", "Vault of Whispers", "Watery Grave"],
 };
 
 /** Card type used to group visual decklists. Add new deck cards here. */
