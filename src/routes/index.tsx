@@ -150,7 +150,7 @@ function Index() {
           <SectionTitle kicker="Get inspired" title="Example Decklists" />
           <div className="grid gap-5 md:grid-cols-3">
             {decks.map((deck) => {
-              const featuredCard = deck.main[0]?.[1] ?? "";
+              const featuredCard = deck.cover ?? deck.main[0]?.[1] ?? "";
               return (
                 <div key={deck.name} className="flex items-center gap-5 rounded-sm border border-border bg-card p-5">
                   <img src={img(featuredCard)} alt={featuredCard} loading="lazy" className="w-16 shrink-0 rounded-[4.5%] shadow-card" />
