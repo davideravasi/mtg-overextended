@@ -38,6 +38,18 @@ function Index() {
             <span aria-hidden="true"><span className="format-wordmark-initial">O</span>ver</span>
             <span aria-hidden="true" className="format-wordmark-extension">
               <span className="format-wordmark-stretched">extended</span>
+              <svg className="format-wordmark-divider" viewBox="0 0 480 36" fill="none" aria-hidden="true" focusable="false">
+                <g stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M14 18C48 18 70 8 102 12S151 27 178 20C193 16 203 10 212 14M14 18C48 18 70 28 102 24S151 9 178 16C193 20 203 26 212 22" />
+                  <path d="M466 18C432 18 410 8 378 12S329 27 302 20C287 16 277 10 268 14M466 18C432 18 410 28 378 24S329 9 302 16C287 20 277 26 268 22" />
+                  <path d="M144 18C132 8 120 5 116 12C112 20 124 24 127 17M336 18C348 8 360 5 364 12C368 20 356 24 353 17" />
+                  <path d="M228 18L240 6L252 18L240 30ZM216 18H223M257 18H264" />
+                </g>
+                <g fill="currentColor">
+                  <path d="M232 18L240 12L248 18L240 24Z" />
+                  <path d="M4 18L10 15L16 18L10 21ZM464 18L470 15L476 18L470 21Z" />
+                </g>
+              </svg>
             </span>
           </h1>
           <p className="mt-5 max-w-2xl text-xl text-muted-foreground">

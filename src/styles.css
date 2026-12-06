@@ -162,8 +162,15 @@ section[id] { scroll-margin-top: 4rem; }
 .format-wordmark-extension {
   display: block;
   width: 6.8em;
-  border-bottom: 2px solid var(--primary);
   padding-bottom: 0.12em;
+}
+
+.format-wordmark-divider {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.12em;
+  color: var(--foreground);
 }
 
 .format-wordmark-initial {
