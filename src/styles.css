@@ -40,7 +40,8 @@
   --font-display: "Source Code Pro", monospace;
   --font-sans: "Source Code Pro", monospace;
   --font-mono: "Source Code Pro", monospace;
-  --font-wordmark: "Cinzel Decorative", Georgia, serif;
+  --font-wordmark: "Almendra", Georgia, serif;
+  --font-wordmark-initial: "Cinzel Decorative", Georgia, serif;
   --shadow-card: var(--card-shadow);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -160,9 +161,13 @@ section[id] { scroll-margin-top: 4rem; }
 
 .format-wordmark-extension {
   display: block;
-  width: 7.6em;
+  width: 5.2em;
   border-bottom: 2px solid var(--primary);
   padding-bottom: 0.12em;
+}
+
+.format-wordmark-initial {
+  font-family: var(--font-wordmark-initial);
 }
 
 .format-wordmark-stretched {

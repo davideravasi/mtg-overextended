@@ -34,8 +34,8 @@ function Index() {
       <section id="top" className="relative overflow-hidden border-b border-border bg-background">
         <div className="mx-auto max-w-6xl px-5 py-14 sm:py-16">
           <p className="mb-5 text-xs tracking-[0.4em] text-muted-foreground">TEMPEST · 1997 — EVENTIDE · 2008</p>
-          <h1 aria-label="Overextended" className="format-wordmark font-display text-2xl text-foreground sm:text-6xl lg:text-7xl">
-            <span aria-hidden="true">Over</span>
+          <h1 aria-label="Overextended" className="format-wordmark font-display text-4xl text-foreground sm:text-6xl lg:text-7xl">
+            <span aria-hidden="true"><span className="format-wordmark-initial">O</span>ver</span>
             <span aria-hidden="true" className="format-wordmark-extension">
               <span className="format-wordmark-stretched">extended</span>
             </span>
