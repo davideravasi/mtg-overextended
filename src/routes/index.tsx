@@ -86,7 +86,7 @@ function Index() {
               </ul>
             </Block>
           </div>
-          <aside className="h-fit space-y-6 border-l-2 border-primary pl-6">
+          <aside className="h-fit space-y-6 border-l-2 border-action pl-6">
             <h3 className="font-display text-sm tracking-widest text-primary">AT A GLANCE</h3>
             <Stat k="Card pool" v="Tempest → Eventide" />
             <Stat k="Deck size" v="60 + 15 sideboard" />
