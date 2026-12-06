@@ -34,7 +34,7 @@ function Index() {
       <section id="top" className="relative overflow-hidden border-b border-border bg-background">
         <div className="mx-auto max-w-6xl px-5 py-14 sm:py-16">
           <p className="mb-5 text-xs tracking-[0.4em] text-muted-foreground">TEMPEST · 1997 — EVENTIDE · 2008</p>
-          <h1 className="font-display text-5xl text-foreground sm:text-7xl">Overextended</h1>
+          <h1 className="font-display text-4xl text-foreground sm:text-6xl lg:text-7xl">Overextended</h1>
           <p className="mt-5 max-w-2xl text-xl text-muted-foreground">
             An unofficial Magic: The Gathering format recreating the feeling of the classic Extended era — ten years of cards, one table.
           </p>
@@ -102,9 +102,16 @@ function Index() {
                 <h3 className="mb-2 font-display text-sm tracking-widest text-primary">{b.block.toUpperCase()}</h3>
                 <ul className="space-y-2 text-base">
                   {b.sets.map((s) => (
-                    <li key={s.code} className="flex items-center gap-3">
-                      <span className="set-icon h-6 w-6 shrink-0" style={{ maskImage: `url(https://svgs.scryfall.io/sets/${s.code}.svg)` }} aria-hidden="true" />
-                      <span className="min-w-0">{s.name}</span>
+                    <li key={s.code}>
+                      <a
+                        href={`https://scryfall.com/sets/${s.scryfallCode ?? s.code}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-center gap-3 rounded-sm underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                      >
+                        <span className="set-icon h-6 w-6 shrink-0" style={{ maskImage: `url(https://svgs.scryfall.io/sets/${s.code}.svg)` }} aria-hidden="true" />
+                        <span className="min-w-0">{s.name}</span>
+                      </a>
                     </li>
                   ))}
                 </ul>

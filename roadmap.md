@@ -21,3 +21,7 @@
 - [x] Restore the previous white-divider desktop mosaic.
 - [x] Create a taller 3×3 mobile mosaic and serve it only on small screens.
 - [x] Verify both cover versions and their breakpoints, then save the change.
+
+- [x] Apply Source Code Pro throughout the site.
+- [x] Link every legal set to its Scryfall set page, including Judge Gift Cards 2005.
+- [x] Verify font loading, set links, and desktop/mobile layouts.

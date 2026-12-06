@@ -6,7 +6,7 @@ export const bannedCards = [
   "Tolarian Academy", "Windfall", "Yawgmoth's Bargain", "Yawgmoth's Will",
 ];
 
-export const legalSets: { block: string; sets: { name: string; code: string }[] }[] = [
+export const legalSets: { block: string; sets: { name: string; code: string; scryfallCode?: string }[] }[] = [
   { block: "Tempest block", sets: [{ name: "Tempest", code: "tmp" }, { name: "Stronghold", code: "sth" }, { name: "Exodus", code: "exo" }] },
   { block: "Urza block", sets: [{ name: "Urza's Saga", code: "usg" }, { name: "Urza's Legacy", code: "ulg" }, { name: "Urza's Destiny", code: "uds" }] },
   { block: "Masques block", sets: [{ name: "Mercadian Masques", code: "mmq" }, { name: "Nemesis", code: "nem" }, { name: "Prophecy", code: "pcy" }] },
@@ -19,7 +19,7 @@ export const legalSets: { block: string; sets: { name: string; code: string }[] 
   { block: "Time Spiral block", sets: [{ name: "Time Spiral", code: "tsp" }, { name: "Planar Chaos", code: "plc" }, { name: "Future Sight", code: "fut" }] },
   { block: "Lorwyn & Shadowmoor", sets: [{ name: "Lorwyn", code: "lrw" }, { name: "Morningtide", code: "mor" }, { name: "Shadowmoor", code: "shm" }, { name: "Eventide", code: "eve" }] },
   { block: "Core sets", sets: [{ name: "Sixth Edition", code: "6ed" }, { name: "Seventh Edition", code: "7ed" }, { name: "Eighth Edition", code: "8ed" }, { name: "Ninth Edition", code: "9ed" }, { name: "Tenth Edition", code: "10e" }] },
-  { block: "Extras", sets: [{ name: "Judge Gift Cards 2005", code: "star" }] },
+  { block: "Extras", sets: [{ name: "Judge Gift Cards 2005", code: "star", scryfallCode: "j05" }] },
 ];
 
 export type Deck = { name: string; archetype: string; colors: string; main: [number, string][]; side: [number, string][] };

@@ -37,8 +37,9 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
-  --font-display: "Source Sans 3", Arial, sans-serif;
-  --font-sans: "Source Sans 3", Arial, sans-serif;
+  --font-display: "Source Code Pro", monospace;
+  --font-sans: "Source Code Pro", monospace;
+  --font-mono: "Source Code Pro", monospace;
   --shadow-card: var(--card-shadow);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
