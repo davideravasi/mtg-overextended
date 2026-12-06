@@ -34,7 +34,12 @@ function Index() {
       <section id="top" className="relative overflow-hidden border-b border-border bg-background">
         <div className="mx-auto max-w-6xl px-5 py-14 sm:py-16">
           <p className="mb-5 text-xs tracking-[0.4em] text-muted-foreground">TEMPEST · 1997 — EVENTIDE · 2008</p>
-          <h1 className="font-display text-4xl text-foreground sm:text-6xl lg:text-7xl">Overextended</h1>
+          <h1 aria-label="Overextended" className="format-wordmark font-display text-[30px] text-foreground sm:text-5xl lg:text-7xl">
+            <span aria-hidden="true">Over</span>
+            <span aria-hidden="true" className="format-wordmark-extension">
+              <span className="format-wordmark-stretched">extended</span>
+            </span>
+          </h1>
           <p className="mt-5 max-w-2xl text-xl text-muted-foreground">
             An unofficial Magic: The Gathering format recreating the feeling of the classic Extended era — ten years of cards, one table.
           </p>

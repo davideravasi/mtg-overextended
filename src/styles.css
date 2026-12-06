@@ -149,6 +149,33 @@ body { font-family: var(--font-sans); line-height: 1.6; letter-spacing: 0; }
 html { scroll-behavior: smooth; }
 section[id] { scroll-margin-top: 4rem; }
 
+.format-wordmark {
+  display: flex;
+  align-items: baseline;
+  width: fit-content;
+  line-height: 1.15;
+}
+
+.format-wordmark-extension {
+  display: block;
+  width: 11.2ch;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 0.12em;
+}
+
+.format-wordmark-stretched {
+  display: block;
+  width: 8ch;
+  transform: scaleX(1.4);
+  transform-origin: left center;
+  animation: wordmark-extend 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes wordmark-extend {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(1.4); }
+}
+
 .set-icon {
   background: var(--foreground);
   mask-repeat: no-repeat;
