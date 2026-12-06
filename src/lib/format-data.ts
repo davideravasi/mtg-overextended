@@ -37,21 +37,6 @@ export const decks: Deck[] = [
     main: [[4,"Breeding Pool"],[1,"Overgrown Tomb"],[4,"Forest"],[4,"Havenwood Battleground"],[3,"Island"],[4,"Polluted Delta"],[1,"Swamp"],[2,"Yavimaya Coast"],[1,"Auriok Champion"],[4,"Birds of Paradise"],[3,"Cavern Harpy"],[1,"Cloud of Faeries"],[1,"Eternal Witness"],[3,"Raven Familiar"],[4,"Wall of Blossoms"],[4,"Ponder"],[4,"Intuition"],[4,"Cabal Therapy"],[4,"Living Wish"],[4,"Aluren"]],
     side: [[1,"Auriok Champion"],[1,"Cavern Harpy"],[3,"Eternal Witness"],[1,"Genesis"],[1,"Gilded Drake"],[1,"Maggot Carrier"],[1,"Masticore"],[1,"Raven Familiar"],[1,"Stern Proctor"],[4,"Pernicious Deed"]],
   },
-  {
-    name: "Psychatog", archetype: "Control", colors: "UB",
-    main: [[4,"Psychatog"],[4,"Fact or Fiction"],[4,"Counterspell"],[4,"Mana Leak"],[4,"Cunning Wish"],[4,"Deep Analysis"],[3,"Accumulated Knowledge"],[3,"Smother"],[2,"Chainer's Edict"],[2,"Engineered Explosives"],[2,"Moment's Peace"],[4,"Polluted Delta"],[4,"Underground River"],[4,"Watery Grave"],[2,"Darkwater Catacombs"],[7,"Island"],[3,"Swamp"]],
-    side: [[3,"Duress"],[3,"Coffin Purge"],[3,"Pernicious Deed"],[2,"Echoing Truth"],[2,"Haunting Echoes"],[2,"Ravenous Baloth"]],
-  },
-  {
-    name: "Red Deck Wins", archetype: "Aggro", colors: "R",
-    main: [[4,"Grim Lavamancer"],[4,"Blistering Firecat"],[4,"Keldon Marauders"],[4,"Spark Elemental"],[4,"Firebolt"],[4,"Rift Bolt"],[4,"Incinerate"],[4,"Lava Dart"],[4,"Sulfuric Vortex"],[3,"Seal of Fire"],[21,"Mountain"]],
-    side: [[4,"Flametongue Kavu"],[3,"Molten Rain"],[4,"Pithing Needle"],[4,"Shatter"]],
-  },
-  {
-    name: "Affinity", archetype: "Aggro", colors: "UBR",
-    main: [[4,"Arcbound Ravager"],[4,"Frogmite"],[4,"Myr Enforcer"],[4,"Disciple of the Vault"],[4,"Somber Hoverguard"],[4,"Atog"],[4,"Thoughtcast"],[4,"Cranial Plating"],[4,"Chromatic Sphere"],[2,"Welding Jar"],[4,"Seat of the Synod"],[4,"Vault of Whispers"],[4,"Great Furnace"],[4,"Darksteel Citadel"],[3,"Glimmervoid"],[3,"Blinkmoth Nexus"]],
-    side: [[3,"Duress"],[4,"Echoing Truth"],[4,"Pithing Needle"],[4,"Chalice of the Void"]],
-  },
 ];
 
 export type CardType = "Creatures" | "Instants" | "Sorceries" | "Enchantments" | "Artifacts" | "Lands";

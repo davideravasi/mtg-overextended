@@ -1,5 +1,9 @@
 import { decks } from "@/lib/format-data";
 
+test("example decks contain only the refined Eternal Garden and Aluren lists", () => {
+  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren"]);
+});
+
 test("Eternal Garden preserves the supplied main deck with Kor Haven and Prahv, Spires of Order", () => {
   const deck = decks.find((item) => item.name === "Eternal Garden");
   expect(deck?.main).toEqual([[4,"Manabond"],[4,"Exploration"],[4,"Life from the Loam"],[1,"Crucible of Worlds"],[3,"Gamble"],[2,"Intuition"],[1,"Engineered Explosives"],[4,"Mishra's Factory"],[1,"Treetop Village"],[1,"Nantuko Monastery"],[4,"Rishadan Port"],[4,"Wasteland"],[4,"Tranquil Thicket"],[1,"Kor Haven"],[1,"Prahv, Spires of Order"],[2,"Quicksand"],[1,"Kher Keep"],[1,"Petrified Field"],[1,"Barbarian Ring"],[1,"Nomad Stadium"],[1,"Academy Ruins"],[3,"Mox Diamond"],[3,"Stomping Ground"],[1,"Temple Garden"],[3,"Breeding Pool"],[2,"Windswept Heath"],[2,"Wooded Foothills"]]);
