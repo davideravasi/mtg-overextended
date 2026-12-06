@@ -45,6 +45,7 @@ export const decks: Deck[] = [
   },
   {
     name: "Merfolk", archetype: "Tempo", colors: "U", cover: "Lord of Atlantis",
+    description: "Merfolk became an iconic deck during the Lorwyn cycle. The list presented here is focused on mana denying the opponent via Stifle, Wasteland and Back to Basics. Other variations of the deck play Mutavault and Rishadan Port instead.",
     main: [[3,"Back to Basics"],[4,"Ponder"],[4,"Cursecatcher"],[4,"Daze"],[4,"Counterspell"],[12,"Island"],[4,"Lord of Atlantis"],[4,"Merrow Reejerey"],[4,"Polluted Delta"],[4,"Silvergill Adept"],[3,"Stifle"],[2,"Tidal Warrior"],[1,"Tidings"],[1,"Kira, Great Glass-Spinner"],[2,"Umezawa's Jitte"],[4,"Wasteland"]],
     side: [[1,"Back to Basics"],[2,"Engineered Explosives"],[1,"Mirrorweave"],[2,"Pithing Needle"],[4,"Psionic Blast"],[1,"Tormod's Crypt"],[4,"Thorn of Amethyst"]],
   },
