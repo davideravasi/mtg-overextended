@@ -50,7 +50,7 @@ export const decks: Deck[] = [
     side: [[1,"Back to Basics"],[2,"Engineered Explosives"],[1,"Mirrorweave"],[2,"Pithing Needle"],[4,"Psionic Blast"],[1,"Tormod's Crypt"],[4,"Thorn of Amethyst"]],
   },
   {
-    name: "Painter", archetype: "Combo", colors: "URG", cover: "Painter's Servant",
+    name: "Painter", archetype: "Control/Combo", colors: "URG", cover: "Painter's Servant",
     description: "Painter Grindstone is a classic combo deck that wins by milling the opponent's entire library with Painter's Servant and Grindstone on the battlefield. Since neither Red Elemental Blast nor Pyroblast is available in Overextended, the strongest version is a primarily mono-blue build that splashes shock lands to support Engineered Explosives. Unlike the fast-mana red versions commonly found in Legacy, this variant is fundamentally a control deck.",
     main: [[3,"Painter's Servant"],[4,"Trinket Mage"],[2,"Engineered Explosives"],[2,"Grindstone"],[1,"Tormod's Crypt"],[3,"Vedalken Shackles"],[4,"Accumulated Knowledge"],[4,"Counterspell"],[2,"Thwart"],[3,"Muddle the Mixture"],[3,"Repeal"],[2,"Spell Snare"],[1,"Cryptic Command"],[3,"Jace Baleren"],[1,"Academy Ruins"],[12,"Island"],[3,"Flooded Strand"],[3,"Polluted Delta"],[1,"Seat of the Synod"],[2,"Breeding Pool"],[1,"Steam Vents"]],
     side: [[1,"Sower of Temptation"],[4,"Chill"],[2,"Spell Snare"],[3,"Firespout"],[1,"Threads of Disloyalty"],[1,"Meekstone"],[3,"Tormod's Crypt"]],
