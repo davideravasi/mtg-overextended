@@ -88,6 +88,8 @@ const cardPrintingIds: Record<string, string> = {
   "Crucible of Worlds": "312a6058-de08-487d-95bd-b3c56807fdd6", // 5DN
   "Gamble": "0ee0f160-7339-4d98-8a8c-f08889ee52f5", // USG
   "Intuition": "c99f6785-e5a1-4fdc-9fb5-e1a372e7e848", // TMP
+  "Mindslaver": "98fb1eaa-2871-491a-a4f5-3e358778ba40", // MRD
+  "Ensnaring Bridge": "27d838a1-2739-45f7-a856-6202334fa76a", // STH
   "Mishra's Factory": "a696c5b6-f216-454d-8029-74e84bbd1428", // ATQ
   "Treetop Village": "02212bd8-0c0f-4e8e-99f1-a8477476c03a", // ULG
   "Nantuko Monastery": "cb870406-9d59-4493-9f81-0f4b84642001", // JUD
