@@ -17,7 +17,7 @@ const firstPrintingIds: Record<string, string> = {
   "Kor Haven": "3d5529ca-5c20-4dfd-8595-96d6dfa6debe", // NEM
   "Vitu-Ghazi, the City-Tree": "afc35026-a29e-4fb0-931f-5e90faf41802", // RAV
   "Quicksand": "11370658-8d80-4d2f-afa5-ec6df6dee369", // VIS
-  "Glacial Chasm": "3d23f800-7a6f-40e3-b242-9f5955e47a75", // ICE
+  "Kher Keep": "dde3b332-5bc3-47bc-ba24-5437f04c21a0", // TSP
   "Barbarian Ring": "1809361e-ae1a-4c47-8464-e6496e94d962", // ODY
   "Nomad Stadium": "64300b71-050f-47a3-83be-f24480bdc01d", // ODY
   "Academy Ruins": "af09af65-0a3b-42df-b0fd-372e2158beac", // TSP
@@ -31,7 +31,6 @@ const firstPrintingIds: Record<string, string> = {
   "Leyline of the Void": "37dfe8b8-b39e-4e70-9e5b-be42c93b4f70", // GPT
   "Seismic Assault": "cc494af5-4da4-43f5-a193-426ef84d80a7", // EXO
   "Krosan Grip": "59b524bb-5a18-4dda-9c45-26ce9ff0f0c1", // TSP
-  "Mindbreak Trap": "4f51140b-6254-431a-8810-94307bfdfbbe", // ZEN
   "Ray of Revelation": "6d762c8c-6172-4dc0-8fcc-d0f6dd8ca013", // JUD
   "Accumulated Knowledge": "ab061406-38f4-40e7-a9ea-e3cbcaabc127",
   "Arcbound Ravager": "72c1a731-7854-42b1-8719-ac3c2a269c1f",
@@ -95,7 +94,7 @@ test("every decklist image uses the card's first paper printing", () => {
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(86);
+  expect(deckCardNames).toHaveLength(85);
   for (const name of deckCardNames) {
     const id = firstPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();

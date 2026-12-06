@@ -28,8 +28,8 @@ export const decks: Deck[] = [
   {
     name: "Eternal Garden", archetype: "Lands", colors: "RGUW",
     description: 'Eternal Garden, or “Lands”, is a famous Legacy archetype that started seeing play with the printing of Life from the Loam. Even without Maze of Ith, The Tabernacle at Pendrell Vale, and Zuran Orb, the deck remains playable and very strong.',
-    main: [[4,"Manabond"],[4,"Exploration"],[4,"Life from the Loam"],[1,"Crucible of Worlds"],[3,"Gamble"],[2,"Intuition"],[1,"Engineered Explosives"],[4,"Mishra's Factory"],[1,"Treetop Village"],[1,"Nantuko Monastery"],[4,"Rishadan Port"],[4,"Wasteland"],[4,"Tranquil Thicket"],[2,"Kor Haven"],[1,"Vitu-Ghazi, the City-Tree"],[1,"Quicksand"],[2,"Glacial Chasm"],[1,"Barbarian Ring"],[1,"Nomad Stadium"],[1,"Academy Ruins"],[3,"Mox Diamond"],[3,"Stomping Ground"],[1,"Temple Garden"],[3,"Breeding Pool"],[2,"Misty Rainforest"],[1,"Windswept Heath"],[1,"Wooded Foothills"]],
-    side: [[4,"Leyline of the Void"],[1,"Pithing Needle"],[1,"Seismic Assault"],[3,"Krosan Grip"],[4,"Mindbreak Trap"],[1,"Ray of Revelation"],[1,"Firebolt"]],
+    main: [[4,"Manabond"],[4,"Exploration"],[4,"Life from the Loam"],[1,"Crucible of Worlds"],[3,"Gamble"],[2,"Intuition"],[1,"Engineered Explosives"],[4,"Mishra's Factory"],[1,"Treetop Village"],[1,"Nantuko Monastery"],[4,"Rishadan Port"],[4,"Wasteland"],[4,"Tranquil Thicket"],[2,"Kor Haven"],[1,"Vitu-Ghazi, the City-Tree"],[1,"Quicksand"],[2,"Kher Keep"],[1,"Barbarian Ring"],[1,"Nomad Stadium"],[1,"Academy Ruins"],[3,"Mox Diamond"],[3,"Stomping Ground"],[1,"Temple Garden"],[3,"Breeding Pool"],[2,"Misty Rainforest"],[1,"Windswept Heath"],[1,"Wooded Foothills"]],
+    side: [[4,"Leyline of the Void"],[1,"Pithing Needle"],[1,"Seismic Assault"],[3,"Krosan Grip"],[4,"Chalice of the Void"],[1,"Ray of Revelation"],[1,"Firebolt"]],
   },
   {
     name: "Psychatog", archetype: "Control", colors: "UB",
@@ -54,11 +54,11 @@ export const cardTypeOrder: CardType[] = ["Creatures", "Instants", "Sorceries", 
 
 const typeGroups: Record<CardType, string[]> = {
   Creatures: ["Arcbound Ravager", "Atog", "Blistering Firecat", "Disciple of the Vault", "Flametongue Kavu", "Frogmite", "Grim Lavamancer", "Keldon Marauders", "Myr Enforcer", "Psychatog", "Ravenous Baloth", "Somber Hoverguard", "Spark Elemental"],
-  Instants: ["Intuition", "Krosan Grip", "Mindbreak Trap", "Ray of Revelation", "Accumulated Knowledge", "Coffin Purge", "Counterspell", "Cunning Wish", "Echoing Truth", "Fact or Fiction", "Incinerate", "Lava Dart", "Mana Leak", "Moment's Peace", "Shatter", "Smother"],
+  Instants: ["Intuition", "Krosan Grip", "Ray of Revelation", "Accumulated Knowledge", "Coffin Purge", "Counterspell", "Cunning Wish", "Echoing Truth", "Fact or Fiction", "Incinerate", "Lava Dart", "Mana Leak", "Moment's Peace", "Shatter", "Smother"],
   Sorceries: ["Life from the Loam", "Gamble", "Chainer's Edict", "Deep Analysis", "Duress", "Firebolt", "Haunting Echoes", "Molten Rain", "Rift Bolt", "Thoughtcast"],
   Enchantments: ["Manabond", "Exploration", "Leyline of the Void", "Seismic Assault", "Pernicious Deed", "Seal of Fire", "Sulfuric Vortex"],
   Artifacts: ["Crucible of Worlds", "Mox Diamond", "Chalice of the Void", "Chromatic Sphere", "Cranial Plating", "Engineered Explosives", "Pithing Needle", "Welding Jar"],
-  Lands: ["Mishra's Factory", "Treetop Village", "Nantuko Monastery", "Rishadan Port", "Wasteland", "Tranquil Thicket", "Kor Haven", "Vitu-Ghazi, the City-Tree", "Quicksand", "Glacial Chasm", "Barbarian Ring", "Nomad Stadium", "Academy Ruins", "Stomping Ground", "Temple Garden", "Breeding Pool", "Misty Rainforest", "Windswept Heath", "Wooded Foothills", "Blinkmoth Nexus", "Darksteel Citadel", "Darkwater Catacombs", "Glimmervoid", "Great Furnace", "Island", "Mountain", "Polluted Delta", "Seat of the Synod", "Swamp", "Underground River", "Vault of Whispers", "Watery Grave"],
+  Lands: ["Mishra's Factory", "Treetop Village", "Nantuko Monastery", "Rishadan Port", "Wasteland", "Tranquil Thicket", "Kor Haven", "Vitu-Ghazi, the City-Tree", "Quicksand", "Kher Keep", "Barbarian Ring", "Nomad Stadium", "Academy Ruins", "Stomping Ground", "Temple Garden", "Breeding Pool", "Misty Rainforest", "Windswept Heath", "Wooded Foothills", "Blinkmoth Nexus", "Darksteel Citadel", "Darkwater Catacombs", "Glimmervoid", "Great Furnace", "Island", "Mountain", "Polluted Delta", "Seat of the Synod", "Swamp", "Underground River", "Vault of Whispers", "Watery Grave"],
 };
 
 /** Card type used to group visual decklists. Add new deck cards here. */

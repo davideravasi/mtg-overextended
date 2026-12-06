@@ -2,12 +2,12 @@ import { decks } from "@/lib/format-data";
 
 test("Eternal Garden preserves the supplied main deck with a second Kor Haven", () => {
   const deck = decks.find((item) => item.name === "Eternal Garden");
-  expect(deck?.main).toEqual([[4,"Manabond"],[4,"Exploration"],[4,"Life from the Loam"],[1,"Crucible of Worlds"],[3,"Gamble"],[2,"Intuition"],[1,"Engineered Explosives"],[4,"Mishra's Factory"],[1,"Treetop Village"],[1,"Nantuko Monastery"],[4,"Rishadan Port"],[4,"Wasteland"],[4,"Tranquil Thicket"],[2,"Kor Haven"],[1,"Vitu-Ghazi, the City-Tree"],[1,"Quicksand"],[2,"Glacial Chasm"],[1,"Barbarian Ring"],[1,"Nomad Stadium"],[1,"Academy Ruins"],[3,"Mox Diamond"],[3,"Stomping Ground"],[1,"Temple Garden"],[3,"Breeding Pool"],[2,"Misty Rainforest"],[1,"Windswept Heath"],[1,"Wooded Foothills"]]);
+  expect(deck?.main).toEqual([[4,"Manabond"],[4,"Exploration"],[4,"Life from the Loam"],[1,"Crucible of Worlds"],[3,"Gamble"],[2,"Intuition"],[1,"Engineered Explosives"],[4,"Mishra's Factory"],[1,"Treetop Village"],[1,"Nantuko Monastery"],[4,"Rishadan Port"],[4,"Wasteland"],[4,"Tranquil Thicket"],[2,"Kor Haven"],[1,"Vitu-Ghazi, the City-Tree"],[1,"Quicksand"],[2,"Kher Keep"],[1,"Barbarian Ring"],[1,"Nomad Stadium"],[1,"Academy Ruins"],[3,"Mox Diamond"],[3,"Stomping Ground"],[1,"Temple Garden"],[3,"Breeding Pool"],[2,"Misty Rainforest"],[1,"Windswept Heath"],[1,"Wooded Foothills"]]);
   expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
 });
 
 test("Eternal Garden preserves the supplied 15-card sideboard", () => {
   const deck = decks.find((item) => item.name === "Eternal Garden");
-  expect(deck?.side).toEqual([[4,"Leyline of the Void"],[1,"Pithing Needle"],[1,"Seismic Assault"],[3,"Krosan Grip"],[4,"Mindbreak Trap"],[1,"Ray of Revelation"],[1,"Firebolt"]]);
+  expect(deck?.side).toEqual([[4,"Leyline of the Void"],[1,"Pithing Needle"],[1,"Seismic Assault"],[3,"Krosan Grip"],[4,"Chalice of the Void"],[1,"Ray of Revelation"],[1,"Firebolt"]]);
   expect(deck?.side.reduce((total, [quantity]) => total + quantity, 0)).toBe(15);
 });
