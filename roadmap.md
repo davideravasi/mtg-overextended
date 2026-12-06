@@ -43,4 +43,5 @@
 - [x] Replace Painter's four banned Brainstorms with four Accumulated Knowledges.
 
 - [x] Add Mox Diamond and Skullclamp to the banlist and use Mercadian Masques Brainstorm artwork.
-- [ ] Replace Eternal Garden’s three now-banned Mox Diamonds — awaiting the owner’s replacement cards.
+- [x] Replace Eternal Garden’s three now-banned Mox Diamonds with Intuition, Mindslaver and Ensnaring Bridge.
+- [x] Add Reanimate to the banlist with its Tempest first printing and matching link.

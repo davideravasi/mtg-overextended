@@ -239,6 +239,12 @@ test("banned Skullclamp uses its Darksteel first printing and matching link", ()
   expect(cardLink("Skullclamp")).toBe("https://scryfall.com/card/55318397-de3c-47ea-a088-72a24df5c8fa");
 });
 
+test("banned Reanimate uses its Tempest first printing and matching link", () => {
+  expect(bannedCards.filter((name) => name === "Reanimate")).toHaveLength(1);
+  expect(cardImages["Reanimate"]).toBe("https://cards.scryfall.io/normal/front/a/e/ae1ef31c-8ca5-444c-8f39-e1d1827318f5.jpg");
+  expect(cardLink("Reanimate")).toBe("https://scryfall.com/card/ae1ef31c-8ca5-444c-8f39-e1d1827318f5");
+});
+
 test("banned Brainstorm uses the selected Mercadian Masques art and matching link", () => {
   expect(bannedCards).toContain("Brainstorm");
   expect(cardImages["Brainstorm"]).toBe("https://cards.scryfall.io/normal/front/9/f/9ff71d13-c4b7-4125-ab10-db4abbb7a074.jpg");
