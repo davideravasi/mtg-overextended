@@ -96,7 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600;700;800&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&display=swap" },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),
@@ -122,7 +122,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function SiteHeader() {
   return (
-    <header className="sticky top-0 z-20 border-t-4 border-t-primary border-b border-border bg-background/95 backdrop-blur">
+    <header className="sticky top-0 z-20 border-t-4 border-t-action border-b border-border bg-background/95 backdrop-blur">
       <nav className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-3 sm:flex-row sm:items-center sm:justify-between" aria-label="Main navigation">
         <Link to="/" className="text-center font-display text-xl tracking-widest text-foreground sm:text-left">OVEREXTENDED</Link>
         <div className="flex items-center justify-between gap-4 text-xs sm:justify-end sm:gap-7 sm:text-sm">

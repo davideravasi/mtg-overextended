@@ -90,7 +90,7 @@ export function DeckWidget() {
                   aria-pressed={view === "visual"}
                   onClick={() => setView("visual")}
                   className={`flex items-center gap-2 rounded-sm px-3 py-2 text-sm ${
-                    view === "visual" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-primary"
+                    view === "visual" ? "bg-action text-action-foreground" : "text-muted-foreground hover:text-primary"
                   }`}
                 >
                   <LayoutGrid className="h-4 w-4" aria-hidden="true" /> Visual
@@ -100,7 +100,7 @@ export function DeckWidget() {
                   aria-pressed={view === "list"}
                   onClick={() => setView("list")}
                   className={`flex items-center gap-2 rounded-sm px-3 py-2 text-sm ${
-                    view === "list" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-primary"
+                    view === "list" ? "bg-action text-action-foreground" : "text-muted-foreground hover:text-primary"
                   }`}
                 >
                   <List className="h-4 w-4" aria-hidden="true" /> List

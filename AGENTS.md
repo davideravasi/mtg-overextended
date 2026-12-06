@@ -37,3 +37,4 @@ use the editor.
 - Visual decklists group cards by type (cardTypes in format-data.ts) and pack them into piles of max 4 via src/lib/deck-piles.ts; each card in a pile is its own link so mixed piles stay usable.
 - Theme colors and typography are controlled by semantic tokens in src/styles.css, with the font loaded in the root head; page headings use foreground rather than decorative gradient utilities so theme changes stay consistent.
 - The homepage title is an uploaded image with accessible alternative text and its original aspect ratio; do not recreate its lettering with fonts or effects.
+- Use action/action-foreground tokens for filled buttons and primary for text accents so soft button colors do not reduce link readability.
