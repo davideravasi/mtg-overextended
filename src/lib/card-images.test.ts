@@ -25,7 +25,6 @@ const firstPrintingIds: Record<string, string> = {
   "Stomping Ground": "a2773d8f-f906-475d-aaff-b7ca3b01f188", // GPT
   "Temple Garden": "794a2b79-8c55-4423-8843-7e6e96f84071", // RAV
   "Breeding Pool": "b98b2a35-ec2b-47fe-903d-dd292e469a3c", // DIS
-  "Misty Rainforest": "24a5cc2c-0fbf-4a5f-b175-6e0ffd0d0787", // ZEN
   "Windswept Heath": "7a7c5941-9c8a-4a40-9efb-a84f05c58e53", // ONS
   "Wooded Foothills": "cdad38f7-9dfa-4f1b-9fac-41ab2b253f53", // ONS
   "Leyline of the Void": "37dfe8b8-b39e-4e70-9e5b-be42c93b4f70", // GPT
@@ -94,7 +93,7 @@ test("every decklist image uses the card's first paper printing", () => {
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(85);
+  expect(deckCardNames).toHaveLength(84);
   for (const name of deckCardNames) {
     const id = firstPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();
