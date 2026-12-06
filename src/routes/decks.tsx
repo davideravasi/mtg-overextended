@@ -13,7 +13,7 @@ export const Route = createFileRoute("/decks")({
       { property: "og:title", content: "Example Decklists — Overextended MTG" },
       {
         property: "og:description",
-        content: "Browse Psychatog, Red Deck Wins, and Affinity in visual or text decklist views.",
+        content: "Browse Eternal Garden, Psychatog, Red Deck Wins, and Affinity in visual or text decklist views.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -35,7 +35,7 @@ function DecksPage() {
           <p className="mb-3 text-xs tracking-[0.35em] text-muted-foreground">GET INSPIRED</p>
           <h1 className="font-display text-4xl text-foreground sm:text-5xl">Example Decklists</h1>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            Three starting points for exploring Overextended. Every list includes a 60-card main deck and a 15-card sideboard.
+            Starting points for exploring Overextended. Browse the main decks and sideboards below.
           </p>
           <p className="mt-4 leading-relaxed text-muted-foreground">
             For more ideas, browse the historic Extended metagames on MTGTop8:{" "}

@@ -1,5 +1,10 @@
 # Roadmap
 
+- [x] Add Eternal Garden with first-printing images, card types, and its description.
+- [x] Use two Kor Havens and verify the 60-card main deck and 15-card sideboard.
+- [ ] Confirm the owner's choice for Glacial Chasm, Misty Rainforest, and Mindbreak Trap (awaiting clarification; deck list preserved, legal sets unchanged).
+- [x] Test deck quantities, printing links, and the deck page on desktop and mobile.
+
 - [x] Pack visual decklists into card-type groups and piles of at most four cards.
 - [x] Make every card in a mixed pile hoverable, focusable, and linked individually.
 - [x] Test pile counts and grouping, then verify hover previews and responsive layout.

@@ -42,7 +42,7 @@ export function DeckWidget() {
 
   return (
     <div>
-      <div className="mb-8 grid gap-3 sm:grid-cols-3" aria-label="Choose an example deck">
+      <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Choose an example deck">
         {decks.map((item) => {
           const selected = item.name === deck.name;
           return (
@@ -116,6 +116,7 @@ export function DeckWidget() {
               </Button>
             </div>
           </div>
+          {deck.description && <p className="mt-6 max-w-4xl leading-relaxed text-muted-foreground">{deck.description}</p>}
           <p className="sr-only" aria-live="polite">
             {copyState === "copied" ? `${deck.name} copied to clipboard.` : copyState === "error" ? "The decklist could not be copied." : ""}
           </p>
