@@ -37,3 +37,7 @@
 
 - [x] Add Merfolk with the supplied main deck and sideboard, first-print artwork, and card-type grouping.
 - [x] Verify deck totals, matching printing links, and homepage-to-deck navigation on desktop and mobile.
+
+- [x] Add Painter with the supplied list, Painter's Servant cover, first-print artwork, and card-type grouping.
+- [x] Verify totals and homepage-to-deck navigation on desktop and mobile.
+- [ ] Resolve Painter's four banned Brainstorms (awaiting the owner's replacement choice).

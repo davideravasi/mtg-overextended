@@ -1,6 +1,21 @@
 // Direct Scryfall image URLs (avoid hitting the rate-limited API per image).
 // Decklist cards use their first paper printing; banlist-specific art choices stay pinned.
 export const cardImages: Record<string, string> = {
+  "Painter's Servant": "https://cards.scryfall.io/normal/front/b/e/be407a81-b25a-4e5d-845e-be0cc0d18db8.jpg", // SHM
+  "Trinket Mage": "https://cards.scryfall.io/normal/front/4/c/4c5a41ab-1840-4abb-a8bb-f0b1e7d1b450.jpg", // 5DN
+  "Grindstone": "https://cards.scryfall.io/normal/front/f/4/f4459187-de64-456f-bb66-56dea40d5c3e.jpg", // TMP
+  "Vedalken Shackles": "https://cards.scryfall.io/normal/front/c/e/cef06f56-a7a8-4c0f-8755-56b46d2aa82c.jpg", // 5DN
+  "Muddle the Mixture": "https://cards.scryfall.io/normal/front/4/c/4cc785b0-0a77-4b02-b0b4-2bda2fc621cc.jpg", // RAV
+  "Repeal": "https://cards.scryfall.io/normal/front/9/e/9e7dd929-4bba-46a6-86c9-b8ed853eb721.jpg", // GPT
+  "Spell Snare": "https://cards.scryfall.io/normal/front/3/5/35554fdf-c70a-4baa-a35a-414caa9978be.jpg", // DIS
+  "Jace Baleren": "https://cards.scryfall.io/normal/front/c/d/cdffb058-1af0-41bb-956a-ae10e092c389.jpg", // LRW
+  "Flooded Strand": "https://cards.scryfall.io/normal/front/b/4/b4e3d844-d3b4-41d8-921d-c1cb3af343f8.jpg", // ONS
+  "Steam Vents": "https://cards.scryfall.io/normal/front/0/5/054f2276-2dd5-43da-bb26-c57c560861fe.jpg", // GPT
+  "Sower of Temptation": "https://cards.scryfall.io/normal/front/2/f/2f5320da-7214-4348-84d8-74bf951c9f2f.jpg", // LRW
+  "Chill": "https://cards.scryfall.io/normal/front/5/a/5a7bd777-6f11-441e-887f-9cee1ef96035.jpg", // TMP
+  "Firespout": "https://cards.scryfall.io/normal/front/1/3/13454f69-1458-4c03-ab02-bd697a32eb17.jpg", // SHM
+  "Threads of Disloyalty": "https://cards.scryfall.io/normal/front/9/9/999440a5-9659-4218-8594-1950f1155975.jpg", // BOK
+  "Meekstone": "https://cards.scryfall.io/normal/front/1/3/13a68a17-22ee-47c9-870a-83e911862b94.jpg", // LEA
   "Umezawa's Jitte": "https://cards.scryfall.io/normal/front/3/b/3b6e5956-f795-451b-bb24-56462d1ced27.jpg", // BOK
   "Back to Basics": "https://cards.scryfall.io/normal/front/f/a/fab4cd7e-b56f-4408-a0e9-c07e040cc38f.jpg", // USG
   "Cursecatcher": "https://cards.scryfall.io/normal/front/2/0/20f2bfa5-bc30-46a4-b114-9d8c5b62e197.jpg", // SHM

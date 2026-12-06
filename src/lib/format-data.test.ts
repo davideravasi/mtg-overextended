@@ -9,7 +9,7 @@ test("deck slugs are URL-friendly and resolve back to their deck", () => {
 });
 
 test("example decks contain the owner-supplied lists", () => {
-  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk"]);
+  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter"]);
 });
 
 test("Eternal Garden preserves the supplied main deck with Kor Haven and Prahv, Spires of Order", () => {
@@ -75,4 +75,36 @@ test("Merfolk replaces one Stifle and Riptide Pilferer with two Jittes", () => {
   expect(deck?.main.some(([, name]) => name === "Riptide Pilferer")).toBe(false);
   expect(deck?.main.find(([, name]) => name === "Umezawa's Jitte")).toEqual([2, "Umezawa's Jitte"]);
   expect(cardTypes["Umezawa's Jitte"]).toBe("Artifacts");
+});
+
+
+test("Painter preserves the supplied 60-card main deck and cover", () => {
+  const deck = findDeckBySlug("painter");
+  expect(deck?.main).toEqual([[3, "Painter's Servant"], [4, "Trinket Mage"], [2, "Engineered Explosives"], [2, "Grindstone"], [1, "Tormod's Crypt"], [3, "Vedalken Shackles"], [4, "Brainstorm"], [4, "Counterspell"], [2, "Mana Leak"], [3, "Muddle the Mixture"], [3, "Repeal"], [3, "Spell Snare"], [3, "Jace Baleren"], [1, "Academy Ruins"], [11, "Island"], [1, "Mountain"], [3, "Flooded Strand"], [3, "Polluted Delta"], [1, "Seat of the Synod"], [2, "Breeding Pool"], [1, "Steam Vents"]]);
+  expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
+  expect(deck?.cover).toBe("Painter's Servant");
+});
+
+test("Painter preserves the supplied 15-card sideboard", () => {
+  const deck = findDeckBySlug("painter");
+  expect(deck?.side).toEqual([[1, "Sower of Temptation"], [4, "Chill"], [2, "Spell Snare"], [3, "Firespout"], [1, "Threads of Disloyalty"], [1, "Meekstone"], [3, "Tormod's Crypt"]]);
+  expect(deck?.side.reduce((total, [quantity]) => total + quantity, 0)).toBe(15);
+});
+
+test("Painter cards have their correct visual grouping", () => {
+  expect(cardTypes["Painter's Servant"]).toBe("Creatures");
+  expect(cardTypes["Trinket Mage"]).toBe("Creatures");
+  expect(cardTypes["Grindstone"]).toBe("Artifacts");
+  expect(cardTypes["Vedalken Shackles"]).toBe("Artifacts");
+  expect(cardTypes["Muddle the Mixture"]).toBe("Instants");
+  expect(cardTypes["Repeal"]).toBe("Instants");
+  expect(cardTypes["Spell Snare"]).toBe("Instants");
+  expect(cardTypes["Jace Baleren"]).toBe("Planeswalkers");
+  expect(cardTypes["Flooded Strand"]).toBe("Lands");
+  expect(cardTypes["Steam Vents"]).toBe("Lands");
+  expect(cardTypes["Sower of Temptation"]).toBe("Creatures");
+  expect(cardTypes["Chill"]).toBe("Enchantments");
+  expect(cardTypes["Firespout"]).toBe("Sorceries");
+  expect(cardTypes["Threads of Disloyalty"]).toBe("Enchantments");
+  expect(cardTypes["Meekstone"]).toBe("Artifacts");
 });

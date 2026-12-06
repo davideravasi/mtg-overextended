@@ -2,6 +2,21 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks } from "@/lib/format-data";
 
 const firstPrintingIds: Record<string, string> = {
+  "Painter's Servant": "be407a81-b25a-4e5d-845e-be0cc0d18db8", // SHM
+  "Trinket Mage": "4c5a41ab-1840-4abb-a8bb-f0b1e7d1b450", // 5DN
+  "Grindstone": "f4459187-de64-456f-bb66-56dea40d5c3e", // TMP
+  "Vedalken Shackles": "cef06f56-a7a8-4c0f-8755-56b46d2aa82c", // 5DN
+  "Muddle the Mixture": "4cc785b0-0a77-4b02-b0b4-2bda2fc621cc", // RAV
+  "Repeal": "9e7dd929-4bba-46a6-86c9-b8ed853eb721", // GPT
+  "Spell Snare": "35554fdf-c70a-4baa-a35a-414caa9978be", // DIS
+  "Jace Baleren": "cdffb058-1af0-41bb-956a-ae10e092c389", // LRW
+  "Flooded Strand": "b4e3d844-d3b4-41d8-921d-c1cb3af343f8", // ONS
+  "Steam Vents": "054f2276-2dd5-43da-bb26-c57c560861fe", // GPT
+  "Sower of Temptation": "2f5320da-7214-4348-84d8-74bf951c9f2f", // LRW
+  "Chill": "5a7bd777-6f11-441e-887f-9cee1ef96035", // TMP
+  "Firespout": "13454f69-1458-4c03-ab02-bd697a32eb17", // SHM
+  "Threads of Disloyalty": "999440a5-9659-4218-8594-1950f1155975", // BOK
+  "Meekstone": "13a68a17-22ee-47c9-870a-83e911862b94", // LEA
   "Umezawa's Jitte": "3b6e5956-f795-451b-bb24-56462d1ced27", // BOK
   "Back to Basics": "fab4cd7e-b56f-4408-a0e9-c07e040cc38f", // USG
   "Cursecatcher": "20f2bfa5-bc30-46a4-b114-9d8c5b62e197", // SHM
@@ -159,7 +174,7 @@ test("every decklist image uses the card's first paper printing", () => {
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(100);
+  expect(deckCardNames).toHaveLength(119);
   for (const name of deckCardNames) {
     const id = firstPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();

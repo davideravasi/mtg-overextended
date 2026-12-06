@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-r
 import { ArrowLeft } from "lucide-react";
 import { z } from "zod";
 import { DeckWidget } from "@/components/deck-widget";
-import { deckSlug, findDeckBySlug } from "@/lib/format-data";
+import { decks, deckSlug, findDeckBySlug } from "@/lib/format-data";
 
 export const Route = createFileRoute("/decks")({
   // An unknown or missing value simply falls back to the first deck.
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/decks")({
       { property: "og:title", content: "Example Decklists — Overextended MTG" },
       {
         property: "og:description",
-        content: "Browse Eternal Garden, Aluren, Enduring Ideal, and Merfolk in visual or text decklist views.",
+        content: `Browse ${decks.map((deck) => deck.name).join(", ")} in visual or text decklist views.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
