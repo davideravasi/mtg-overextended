@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks, legalSets } from "@/lib/format-data";
-import formatCover from "@/assets/overextended-first-print-artwork-mosaic.webp.asset.json";
+import formatCover from "@/assets/overextended-artwork-mosaic-shadowed.webp.asset.json";
 
 const socialCoverUrl = `https://overextended-deck-compass.lovable.app${formatCover.url}`;
 

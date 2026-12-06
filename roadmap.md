@@ -14,3 +14,6 @@
 - [x] Inspect the original Overextended cover and replace card frames with cropped first-print artwork.
 - [x] Create an artwork-only mosaic with varied tile sizes and update the homepage cover.
 - [x] Verify the revised cover on desktop and mobile, then save the change.
+
+- [x] Replace the mosaic's white dividers with layered shadows and refined edges.
+- [x] Verify the updated artwork and homepage on desktop and mobile, then save the change.
