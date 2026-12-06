@@ -37,17 +37,25 @@ function formatDecklist(deck: Deck) {
   return `${deck.name}\n${deck.archetype} · ${deck.colors}\n\n${formatSection("Main deck", deck.main)}\n\n${formatSection("Sideboard", deck.side)}`;
 }
 
-export function DeckWidget() {
+type DeckWidgetProps = {
+  /** Deck selected by the URL; falls back to the first deck when missing or unknown. */
+  deck?: Deck | undefined;
+  /** Called when the visitor picks another deck, so the route can put it in the URL. */
+  onSelect?: (deck: Deck) => void;
+};
+
+export function DeckWidget({ deck: selectedDeck, onSelect }: DeckWidgetProps) {
   const firstDeck: Deck = decks[0] ?? { name: "", archetype: "", colors: "", main: [], side: [] };
   const [selectedName, setSelectedName] = useState(firstDeck.name);
   const [view, setView] = useState<"visual" | "list">("visual");
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
 
-  const deck = decks.find((item) => item.name === selectedName) ?? firstDeck;
+  const deck = selectedDeck ?? decks.find((item) => item.name === selectedName) ?? firstDeck;
   const coverCard = deck.cover ?? deck.main[0]?.[1] ?? "";
 
   function selectDeck(nextDeck: Deck) {
     setSelectedName(nextDeck.name);
+    onSelect?.(nextDeck);
     setCopyState("idle");
   }
 

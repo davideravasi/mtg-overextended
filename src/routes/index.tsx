@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { cardImages, cardLink } from "@/lib/card-images";
-import { bannedCards, decks, legalSets } from "@/lib/format-data";
+import { bannedCards, deckSlug, decks, legalSets } from "@/lib/format-data";
 import formatCover from "@/assets/overextended-artwork-mosaic-orange.webp.asset.json";
 import mobileFormatCover from "@/assets/overextended-artwork-mosaic-mobile-orange.webp.asset.json";
 import titleImage from "@/assets/overextended-title-forest-halo-v7.png.asset.json";
@@ -152,13 +152,19 @@ function Index() {
             {decks.map((deck) => {
               const featuredCard = deck.cover ?? deck.main[0]?.[1] ?? "";
               return (
-                <div key={deck.name} className="flex items-center gap-5 rounded-sm border border-border bg-card p-5">
+                <Link
+                  key={deck.name}
+                  to="/decks"
+                  search={{ deck: deckSlug(deck.name) }}
+                  className="group flex items-center gap-5 rounded-sm border border-border bg-card p-5 transition-colors hover:border-primary/60 hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
                   <img src={img(featuredCard)} alt={featuredCard} loading="lazy" className="w-16 shrink-0 rounded-[4.5%] shadow-card" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs tracking-widest text-muted-foreground">{deck.archetype.toUpperCase()} · {deck.colors}</p>
                     <h3 className="font-display text-xl text-primary">{deck.name}</h3>
                   </div>
-                </div>
+                  <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" aria-hidden="true" />
+                </Link>
               );
             })}
           </div>

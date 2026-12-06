@@ -1,4 +1,12 @@
-import { decks } from "@/lib/format-data";
+import { decks, deckSlug, findDeckBySlug } from "@/lib/format-data";
+
+test("deck slugs are URL-friendly and resolve back to their deck", () => {
+  expect(deckSlug("Eternal Garden")).toBe("eternal-garden");
+  expect(findDeckBySlug("eternal-garden")?.name).toBe("Eternal Garden");
+  expect(findDeckBySlug("aluren")?.name).toBe("Aluren");
+  expect(findDeckBySlug("not-a-deck")).toBeUndefined();
+  expect(findDeckBySlug(undefined)).toBeUndefined();
+});
 
 test("example decks contain only the refined Eternal Garden and Aluren lists", () => {
   expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren"]);

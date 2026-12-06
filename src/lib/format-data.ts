@@ -56,3 +56,11 @@ const typeGroups: Record<CardType, string[]> = {
 export const cardTypes: Record<string, CardType> = Object.fromEntries(
   cardTypeOrder.flatMap((type) => typeGroups[type].map((name) => [name, type])),
 );
+
+/** URL-friendly deck identifier used by the /decks?deck=… search param. */
+export const deckSlug = (name: string) =>
+  name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+/** Deck matching a /decks?deck=… value, or undefined when it matches none. */
+export const findDeckBySlug = (slug: string | undefined) =>
+  slug === undefined ? undefined : decks.find((deck) => deckSlug(deck.name) === slug);

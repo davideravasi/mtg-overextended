@@ -2,8 +2,26 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { DeckWidget } from "./deck-widget";
 import { cardImages } from "@/lib/card-images";
+import { decks } from "@/lib/format-data";
 
 afterEach(cleanup);
+
+describe("deck selection", () => {
+  it("shows the deck chosen by the URL and reports clicks so the route can update it", () => {
+    const aluren = decks.find((item) => item.name === "Aluren");
+    if (!aluren) throw new Error("Aluren deck missing");
+    const picked: string[] = [];
+    render(<DeckWidget deck={aluren} onSelect={(deck) => picked.push(deck.name)} />);
+    expect(screen.getByRole("img", { name: "Aluren" })).toHaveAttribute("src", cardImages["Aluren"]);
+    fireEvent.click(screen.getByRole("button", { name: /Eternal Garden/ }));
+    expect(picked).toEqual(["Eternal Garden"]);
+  });
+
+  it("falls back to the first deck when the URL names no deck", () => {
+    render(<DeckWidget />);
+    expect(screen.getByRole("img", { name: "Manabond" })).toBeTruthy();
+  });
+});
 
 describe("deck cover", () => {
   it("keeps Manabond as Eternal Garden's cover when visual cards are hovered or focused", () => {

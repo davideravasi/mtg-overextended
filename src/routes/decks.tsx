@@ -1,8 +1,12 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
+import { z } from "zod";
 import { DeckWidget } from "@/components/deck-widget";
+import { deckSlug, findDeckBySlug } from "@/lib/format-data";
 
 export const Route = createFileRoute("/decks")({
+  // An unknown or missing value simply falls back to the first deck.
+  validateSearch: z.object({ deck: z.string().optional() }),
   head: () => ({
     meta: [
       { title: "Example Decklists — Overextended MTG" },
@@ -13,7 +17,7 @@ export const Route = createFileRoute("/decks")({
       { property: "og:title", content: "Example Decklists — Overextended MTG" },
       {
         property: "og:description",
-        content: "Browse Eternal Garden, Psychatog, Red Deck Wins, and Affinity in visual or text decklist views.",
+        content: "Browse Eternal Garden and Aluren in visual or text decklist views.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -25,6 +29,9 @@ export const Route = createFileRoute("/decks")({
 const ext = "text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary";
 
 function DecksPage() {
+  const search = useSearch({ from: "/decks" });
+  const navigate = useNavigate({ from: "/decks" });
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <main className="mx-auto max-w-7xl px-5 py-14 sm:py-20">
@@ -43,7 +50,10 @@ function DecksPage() {
             and <a className={ext} href="https://mtgtop8.com/format?f=EX&meta=23&a=" target="_blank" rel="noreferrer">Invasion to Lorwyn</a>.
           </p>
         </div>
-        <DeckWidget />
+        <DeckWidget
+          deck={findDeckBySlug(search.deck)}
+          onSelect={(deck) => navigate({ to: "/decks", search: { deck: deckSlug(deck.name) } })}
+        />
       </main>
     </div>
   );
