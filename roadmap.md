@@ -10,3 +10,7 @@
 - [x] Gather the nine requested cards in their first paper printings.
 - [x] Create and add a wide first-print card collage to the homepage cover.
 - [x] Verify the cover on desktop and mobile, including image loading and social metadata.
+
+- [x] Inspect the original Overextended cover and replace card frames with cropped first-print artwork.
+- [x] Create an artwork-only mosaic with varied tile sizes and update the homepage cover.
+- [x] Verify the revised cover on desktop and mobile, then save the change.
