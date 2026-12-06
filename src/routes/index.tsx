@@ -72,7 +72,13 @@ function Index() {
             <Block title="What is Overextended?">
               <p>Overextended is an unofficial Magic: The Gathering format, created in 2026, that uses cards from <em>Tempest</em> through <em>Eventide</em>, free from the vast majority of cards on the <a className={ext} href="https://scryfall.com/search?q=is%3Areserved" target="_blank" rel="noreferrer">reserved list</a>. It covers the game up to the Lorwyn block to recreate the feeling of the core Extended blocks of the decade 1997–2008.</p>
               <p>Judge Gift Cards 2005 are also included to bring <strong>Regrowth</strong> and <strong>Mishra's Factory</strong> into the format — Regrowth in particular sees almost zero play anywhere else.</p>
-              <p>The format has some unique constraints: no Swords to Plowshares or Path to Exile, and no Hydroblast/Pyroblast or Blue/Red Elemental Blast.</p>
+              <p>The format doesn't have:</p>
+              <ul className="list-none space-y-2">
+                <Rule>Swords to Plowshares</Rule>
+                <Rule>Path to Exile</Rule>
+                <Rule>Lightning Bolt</Rule>
+                <Rule>Hydroblast/Pyroblast — Blue/Red Elemental Blast</Rule>
+              </ul>
             </Block>
             <Block title="Design philosophy">
               <p>A format with a similar card pool already exists — formerly named <a className={ext} href="https://classiclegacymtg.com/" target="_blank" rel="noreferrer">Classic Legacy</a> — but Overextended follows the design philosophy behind <a className={ext} href="https://premodernmagic.com/" target="_blank" rel="noreferrer">Premodern</a>.</p>
