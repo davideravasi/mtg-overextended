@@ -1,5 +1,5 @@
 # Roadmap
 
-- [x] Move full example decklists off the homepage and link to a dedicated Decks page.
-- [x] Build the visual stacked-card deck widget with deck switching, text view, and copy action.
-- [x] Verify navigation, card counts, interactions, responsive layout, and build output.
+- [ ] Pack visual decklists into card-type groups and piles of at most four cards.
+- [ ] Make every card in a mixed pile hoverable, focusable, and linked individually.
+- [ ] Test pile counts and grouping, then verify hover previews and responsive layout.
