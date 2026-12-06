@@ -35,12 +35,14 @@ function Index() {
       <section id="top" className="relative overflow-hidden border-b border-border bg-background">
         <div className="mx-auto max-w-6xl px-5 py-14 sm:py-16">
           <p className="mb-5 text-xs tracking-[0.4em] text-muted-foreground">TEMPEST · 1997 — EVENTIDE · 2008</p>
-          <h1 className="max-w-xl">
-            <img src={titleImage.url} alt="Overextended" width={1258} height={868} fetchPriority="high" className="block h-auto w-full" />
-          </h1>
-          <p className="mt-5 max-w-2xl text-xl text-muted-foreground">
-            An unofficial Magic: The Gathering format recreating the feeling of the classic Extended era — ten years of cards, one table.
-          </p>
+          <div className="grid items-center gap-5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-8 lg:gap-12">
+            <h1 className="min-w-0 max-w-xl">
+              <img src={titleImage.url} alt="Overextended" width={1258} height={868} fetchPriority="high" className="block h-auto w-full" />
+            </h1>
+            <p className="min-w-0 max-w-2xl text-xl text-muted-foreground">
+              An unofficial Magic: The Gathering format recreating the feeling of the classic Extended era — ten years of cards, one table.
+            </p>
+          </div>
           <div className="mt-10 flex flex-wrap gap-3">
             <Button asChild size="lg"><a href="#banlist">View banlist</a></Button>
             <Button asChild size="lg" variant="outline"><Link to="/decks">Example decks</Link></Button>
