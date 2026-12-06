@@ -19,15 +19,14 @@ function formatDecklist(deck: Deck) {
 export function DeckWidget() {
   const firstDeck: Deck = decks[0] ?? { name: "", archetype: "", colors: "", main: [], side: [] };
   const [selectedName, setSelectedName] = useState(firstDeck.name);
-  const [activeCard, setActiveCard] = useState(firstDeck.main[0]?.[1] ?? "");
   const [view, setView] = useState<"visual" | "list">("visual");
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
 
   const deck = decks.find((item) => item.name === selectedName) ?? firstDeck;
+  const coverCard = deck.main[0]?.[1] ?? "";
 
   function selectDeck(nextDeck: Deck) {
     setSelectedName(nextDeck.name);
-    setActiveCard(nextDeck.main[0]?.[1] ?? "");
     setCopyState("idle");
   }
 
@@ -70,8 +69,8 @@ export function DeckWidget() {
         <header className="border-b border-border bg-secondary/25 p-5 sm:p-7">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
             <img
-              src={cardImage(activeCard)}
-              alt={activeCard}
+              src={cardImage(coverCard)}
+              alt={coverCard}
               className="w-24 shrink-0 rounded-[4.5%] shadow-card sm:w-28"
             />
             <div className="min-w-0 flex-1">
@@ -127,15 +126,15 @@ export function DeckWidget() {
 
         {view === "visual" ? (
           <div className="bg-background/35 p-4 sm:p-7">
-            <DeckSection label="Main deck" list={deck.main} onPreview={setActiveCard} />
+            <DeckSection label="Main deck" list={deck.main} />
             <div className="mt-12 border-t border-border pt-8">
-              <DeckSection label="Sideboard" list={deck.side} onPreview={setActiveCard} />
+              <DeckSection label="Sideboard" list={deck.side} />
             </div>
           </div>
         ) : (
           <div className="grid gap-10 p-5 sm:p-7 md:grid-cols-2">
-            <TextDeckSection label="Main deck" list={deck.main} onPreview={setActiveCard} />
-            <TextDeckSection label="Sideboard" list={deck.side} onPreview={setActiveCard} />
+            <TextDeckSection label="Main deck" list={deck.main} />
+            <TextDeckSection label="Sideboard" list={deck.side} />
           </div>
         )}
       </article>
@@ -146,10 +145,9 @@ export function DeckWidget() {
 type SectionProps = {
   label: string;
   list: [number, string][];
-  onPreview: (name: string) => void;
 };
 
-function DeckSection({ label, list, onPreview }: SectionProps) {
+function DeckSection({ label, list }: SectionProps) {
   const groups = buildPiles(list);
   return (
     <section aria-label={label}>
@@ -172,8 +170,6 @@ function DeckSection({ label, list, onPreview }: SectionProps) {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`${name} — view on Scryfall`}
-                      onMouseEnter={() => onPreview(name)}
-                      onFocus={() => onPreview(name)}
                       className="deck-stack-card"
                       style={{ "--copy": copy } as CSSProperties}
                     >
@@ -190,7 +186,7 @@ function DeckSection({ label, list, onPreview }: SectionProps) {
   );
 }
 
-function TextDeckSection({ label, list, onPreview }: SectionProps) {
+function TextDeckSection({ label, list }: SectionProps) {
   return (
     <section aria-label={label}>
       <h3 className="mb-4 border-b border-border pb-3 font-display text-sm tracking-[0.25em] text-primary">
@@ -203,8 +199,6 @@ function TextDeckSection({ label, list, onPreview }: SectionProps) {
               href={cardLink(name)}
               target="_blank"
               rel="noreferrer"
-              onMouseEnter={() => onPreview(name)}
-              onFocus={() => onPreview(name)}
               className="flex gap-3 rounded-sm px-2 py-1 hover:bg-primary/5 hover:text-primary"
             >
               <span className="w-6 shrink-0 text-right text-muted-foreground">{quantity}</span>
