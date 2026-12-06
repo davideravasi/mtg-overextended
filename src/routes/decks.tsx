@@ -12,12 +12,12 @@ export const Route = createFileRoute("/decks")({
       { title: "Example Decklists — Overextended MTG" },
       {
         name: "description",
-        content: "Explore example Overextended decklists with visual card stacks, complete 60-card main decks, 15-card sideboards, and copyable text lists.",
+        content: "Explore example Overextended decklists with visual card stacks, complete main decks, 15-card sideboards, and copyable text lists.",
       },
       { property: "og:title", content: "Example Decklists — Overextended MTG" },
       {
         property: "og:description",
-        content: "Browse Eternal Garden, Aluren, and Enduring Ideal in visual or text decklist views.",
+        content: "Browse Eternal Garden, Aluren, Enduring Ideal, and Merfolk in visual or text decklist views.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

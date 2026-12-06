@@ -2,6 +2,20 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks } from "@/lib/format-data";
 
 const firstPrintingIds: Record<string, string> = {
+  "Back to Basics": "fab4cd7e-b56f-4408-a0e9-c07e040cc38f", // USG
+  "Cursecatcher": "20f2bfa5-bc30-46a4-b114-9d8c5b62e197", // SHM
+  "Daze": "d03bff25-0d5e-4dcf-8d75-6df846afea3b", // NEM
+  "Lord of Atlantis": "210c4a90-fc7a-4c76-aeaa-20a005e45386", // LEA
+  "Merrow Reejerey": "b57434d9-6fa5-43a6-98b9-044d2259d699", // LRW
+  "Silvergill Adept": "9e07a38a-2d88-4b01-9634-f24cbc8d96d6", // LRW
+  "Stifle": "2d7643c0-b2db-478f-944e-b27b77bad3eb", // SCG
+  "Tidal Warrior": "ab89a30a-ac4d-4a5e-bbff-a02366bc9cf6", // STH
+  "Tidings": "7fcb93dc-503e-45fa-99da-1597a8a0ab4e", // S99
+  "Kira, Great Glass-Spinner": "fc73a66f-4745-40c2-9c90-96396f6e7bce", // BOK
+  "Riptide Pilferer": "4bcc3c1a-edb5-4534-aafa-5e078d503e64", // PLC
+  "Mirrorweave": "dea002c6-d15f-4536-9349-92c77ae5021a", // SHM
+  "Psionic Blast": "a6a86e6e-bfff-46af-9d36-c912901fea92", // LEA
+  "Thorn of Amethyst": "e472d4f5-add4-4de3-8718-31a47a35277c", // LRW
   "Orim's Chant": "055afa78-b969-498f-a3ad-c792426e5ee6", // PLS
   "Seething Song": "9213d580-7953-455f-abbe-99d3db2705cf", // MRD
   "Lotus Bloom": "73127ee0-9a0c-48fa-9c60-b4c600ace8f7", // TSP
@@ -144,7 +158,7 @@ test("every decklist image uses the card's first paper printing", () => {
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(85);
+  expect(deckCardNames).toHaveLength(100);
   for (const name of deckCardNames) {
     const id = firstPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();

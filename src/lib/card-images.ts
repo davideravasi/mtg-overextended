@@ -1,6 +1,20 @@
 // Direct Scryfall image URLs (avoid hitting the rate-limited API per image).
 // Decklist cards use their first paper printing; banlist-specific art choices stay pinned.
 export const cardImages: Record<string, string> = {
+  "Back to Basics": "https://cards.scryfall.io/normal/front/f/a/fab4cd7e-b56f-4408-a0e9-c07e040cc38f.jpg", // USG
+  "Cursecatcher": "https://cards.scryfall.io/normal/front/2/0/20f2bfa5-bc30-46a4-b114-9d8c5b62e197.jpg", // SHM
+  "Daze": "https://cards.scryfall.io/normal/front/d/0/d03bff25-0d5e-4dcf-8d75-6df846afea3b.jpg", // NEM
+  "Lord of Atlantis": "https://cards.scryfall.io/normal/front/2/1/210c4a90-fc7a-4c76-aeaa-20a005e45386.jpg", // LEA
+  "Merrow Reejerey": "https://cards.scryfall.io/normal/front/b/5/b57434d9-6fa5-43a6-98b9-044d2259d699.jpg", // LRW
+  "Silvergill Adept": "https://cards.scryfall.io/normal/front/9/e/9e07a38a-2d88-4b01-9634-f24cbc8d96d6.jpg", // LRW
+  "Stifle": "https://cards.scryfall.io/normal/front/2/d/2d7643c0-b2db-478f-944e-b27b77bad3eb.jpg", // SCG
+  "Tidal Warrior": "https://cards.scryfall.io/normal/front/a/b/ab89a30a-ac4d-4a5e-bbff-a02366bc9cf6.jpg", // STH
+  "Tidings": "https://cards.scryfall.io/normal/front/7/f/7fcb93dc-503e-45fa-99da-1597a8a0ab4e.jpg", // S99
+  "Kira, Great Glass-Spinner": "https://cards.scryfall.io/normal/front/f/c/fc73a66f-4745-40c2-9c90-96396f6e7bce.jpg", // BOK
+  "Riptide Pilferer": "https://cards.scryfall.io/normal/front/4/b/4bcc3c1a-edb5-4534-aafa-5e078d503e64.jpg", // PLC
+  "Mirrorweave": "https://cards.scryfall.io/normal/front/d/e/dea002c6-d15f-4536-9349-92c77ae5021a.jpg", // SHM
+  "Psionic Blast": "https://cards.scryfall.io/normal/front/a/6/a6a86e6e-bfff-46af-9d36-c912901fea92.jpg", // LEA
+  "Thorn of Amethyst": "https://cards.scryfall.io/normal/front/e/4/e472d4f5-add4-4de3-8718-31a47a35277c.jpg", // LRW
   "Orim's Chant": "https://cards.scryfall.io/normal/front/0/5/055afa78-b969-498f-a3ad-c792426e5ee6.jpg", // PLS
   "Seething Song": "https://cards.scryfall.io/normal/front/9/2/9213d580-7953-455f-abbe-99d3db2705cf.jpg", // MRD
   "Lotus Bloom": "https://cards.scryfall.io/normal/front/7/3/73127ee0-9a0c-48fa-9c60-b4c600ace8f7.jpg", // TSP

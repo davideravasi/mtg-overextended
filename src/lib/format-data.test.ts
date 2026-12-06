@@ -1,4 +1,4 @@
-import { decks, deckSlug, findDeckBySlug } from "@/lib/format-data";
+import { decks, deckSlug, findDeckBySlug, cardTypes } from "@/lib/format-data";
 
 test("deck slugs are URL-friendly and resolve back to their deck", () => {
   expect(deckSlug("Eternal Garden")).toBe("eternal-garden");
@@ -8,8 +8,8 @@ test("deck slugs are URL-friendly and resolve back to their deck", () => {
   expect(findDeckBySlug(undefined)).toBeUndefined();
 });
 
-test("example decks contain the three owner-supplied lists", () => {
-  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal"]);
+test("example decks contain the owner-supplied lists", () => {
+  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk"]);
 });
 
 test("Eternal Garden preserves the supplied main deck with Kor Haven and Prahv, Spires of Order", () => {
@@ -45,4 +45,25 @@ test("Enduring Ideal preserves the supplied 15-card sideboard", () => {
   const deck = findDeckBySlug("enduring-ideal");
   expect(deck?.side).toEqual([[1, "Enduring Ideal"], [4, "Leyline of the Void"], [3, "Sphere of Law"], [2, "Tormod's Crypt"], [1, "Cranial Extraction"], [1, "Vindicate"], [1, "Pyroclasm"], [1, "Morningtide"], [1, "Shatterstorm"]]);
   expect(deck?.side.reduce((total, [quantity]) => total + quantity, 0)).toBe(15);
+});
+
+
+test("Merfolk preserves the supplied 61-card main deck", () => {
+  const deck = findDeckBySlug("merfolk");
+  expect(deck?.main).toEqual([[3,"Back to Basics"],[4,"Ponder"],[4,"Cursecatcher"],[4,"Daze"],[4,"Counterspell"],[12,"Island"],[4,"Lord of Atlantis"],[4,"Merrow Reejerey"],[4,"Polluted Delta"],[4,"Silvergill Adept"],[4,"Stifle"],[3,"Tidal Warrior"],[1,"Tidings"],[1,"Kira, Great Glass-Spinner"],[1,"Riptide Pilferer"],[4,"Wasteland"]]);
+  expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(61);
+});
+
+test("Merfolk preserves the supplied 15-card sideboard with Tormod's Crypt", () => {
+  const deck = findDeckBySlug("merfolk");
+  expect(deck?.side).toEqual([[1,"Back to Basics"],[2,"Engineered Explosives"],[1,"Mirrorweave"],[2,"Pithing Needle"],[4,"Psionic Blast"],[1,"Tormod's Crypt"],[4,"Thorn of Amethyst"]]);
+  expect(deck?.side.reduce((total, [quantity]) => total + quantity, 0)).toBe(15);
+});
+
+test("Merfolk's cards have their correct visual grouping", () => {
+  for (const name of ["Cursecatcher", "Lord of Atlantis", "Merrow Reejerey", "Silvergill Adept", "Tidal Warrior", "Kira, Great Glass-Spinner", "Riptide Pilferer"]) expect(cardTypes[name], name).toBe("Creatures");
+  for (const name of ["Daze", "Counterspell", "Stifle", "Mirrorweave", "Psionic Blast"]) expect(cardTypes[name], name).toBe("Instants");
+  for (const name of ["Ponder", "Tidings"]) expect(cardTypes[name], name).toBe("Sorceries");
+  expect(cardTypes["Back to Basics"]).toBe("Enchantments");
+  expect(cardTypes["Thorn of Amethyst"]).toBe("Artifacts");
 });

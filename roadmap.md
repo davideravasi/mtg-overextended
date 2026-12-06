@@ -34,3 +34,6 @@
 - [x] Apply Source Code Pro throughout the site.
 - [x] Link every legal set to its Scryfall set page, including Judge Gift Cards 2005.
 - [x] Verify font loading, set links, and desktop/mobile layouts.
+
+- [x] Add Merfolk with the supplied main deck and sideboard, first-print artwork, and card-type grouping.
+- [x] Verify deck totals, matching printing links, and homepage-to-deck navigation on desktop and mobile.
