@@ -3,8 +3,8 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks, legalSets } from "@/lib/format-data";
-import formatCover from "@/assets/overextended-first-print-artwork-mosaic.webp.asset.json";
-import mobileFormatCover from "@/assets/overextended-artwork-mosaic-mobile.webp.asset.json";
+import formatCover from "@/assets/overextended-artwork-mosaic-psychatog.webp.asset.json";
+import mobileFormatCover from "@/assets/overextended-artwork-mosaic-mobile-psychatog.webp.asset.json";
 import titleImage from "@/assets/overextended-title-eternal-witness.png.asset.json";
 
 const socialCoverUrl = `https://overextended-deck-compass.lovable.app${formatCover.url}`;
@@ -56,7 +56,7 @@ function Index() {
             />
             <img
               src={formatCover.url}
-              alt="Artwork mosaic from the first printings of Isochron Scepter, Eternal Witness, Aluren, Life from the Loam, Enduring Ideal, Gifts Ungiven, Death Cloud, Loxodon Hierarch, and Keldon Marauders"
+              alt="Artwork mosaic from the first printings of Isochron Scepter, Psychatog, Aluren, Life from the Loam, Enduring Ideal, Gifts Ungiven, Death Cloud, Loxodon Hierarch, and Keldon Marauders"
               width={2560}
               height={960}
               fetchPriority="high"
