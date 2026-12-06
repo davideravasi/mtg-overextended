@@ -3,8 +3,8 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks, legalSets } from "@/lib/format-data";
-import formatCover from "@/assets/overextended-artwork-mosaic-psychatog.webp.asset.json";
-import mobileFormatCover from "@/assets/overextended-artwork-mosaic-mobile-psychatog.webp.asset.json";
+import formatCover from "@/assets/overextended-artwork-mosaic-orange.webp.asset.json";
+import mobileFormatCover from "@/assets/overextended-artwork-mosaic-mobile-orange.webp.asset.json";
 import titleImage from "@/assets/overextended-title-eternal-witness.png.asset.json";
 
 const socialCoverUrl = `https://overextended-deck-compass.lovable.app${formatCover.url}`;
