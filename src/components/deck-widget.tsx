@@ -1,13 +1,11 @@
 import { useState, type CSSProperties } from "react";
 import { Check, Copy, LayoutGrid, List } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cardImages } from "@/lib/card-images";
+import { cardImages, cardLink } from "@/lib/card-images";
 import { buildPiles } from "@/lib/deck-piles";
 import { decks, type Deck } from "@/lib/format-data";
 
 const cardImage = (name: string) => cardImages[name] ?? "";
-const cardLink = (name: string) =>
-  `https://scryfall.com/search?q=${encodeURIComponent(`!"${name}"`)}`;
 const cardTotal = (list: [number, string][]) =>
   list.reduce((total, [quantity]) => total + quantity, 0);
 

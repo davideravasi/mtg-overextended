@@ -1,5 +1,5 @@
-import { cardImages } from "@/lib/card-images";
-import { decks } from "@/lib/format-data";
+import { cardImages, cardLink } from "@/lib/card-images";
+import { bannedCards, decks } from "@/lib/format-data";
 
 const firstPrintingIds: Record<string, string> = {
   "Accumulated Knowledge": "ab061406-38f4-40e7-a9ea-e3cbcaabc127",
@@ -79,4 +79,23 @@ test("deck image updates preserve the explicitly selected banlist printings", ()
   expect(cardImages["Flash"]).toContain("f4e2f44d-74a9-4635-bf10-bf4cf179cab5");
   expect(cardImages["Goblin Recruiter"]).toContain("61bd1548-2ffa-4705-ba88-913f37d4ce92");
   expect(cardImages["Sol Ring"]).toContain("1a5b855b-f391-4963-a3d9-47880e084a7f");
+});
+
+test("deck links open the same first printing as the displayed card", () => {
+  for (const name of new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, card]) => card)))) {
+    expect(firstPrintingIds[name], name).toBeDefined();
+    expect(cardLink(name), name).toBe(`https://scryfall.com/card/${firstPrintingIds[name]}`);
+  }
+});
+
+test("banlist links open their pictured printing, including the selected exceptions", () => {
+  for (const name of bannedCards) {
+    const id = cardImages[name]?.split("/").pop()?.replace(".jpg", "");
+    expect(id, name).toMatch(/^[0-9a-f-]{36}$/);
+    expect(cardLink(name), name).toBe(`https://scryfall.com/card/${id}`);
+  }
+  expect(cardLink("Dark Ritual")).toBe("https://scryfall.com/card/bf4708e8-2149-4990-987c-2ea55fc6c508");
+  expect(cardLink("Flash")).toBe("https://scryfall.com/card/f4e2f44d-74a9-4635-bf10-bf4cf179cab5");
+  expect(cardLink("Goblin Recruiter")).toBe("https://scryfall.com/card/61bd1548-2ffa-4705-ba88-913f37d4ce92");
+  expect(cardLink("Sol Ring")).toBe("https://scryfall.com/card/1a5b855b-f391-4963-a3d9-47880e084a7f");
 });

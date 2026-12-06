@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import { cardImages } from "@/lib/card-images";
+import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks, legalSets } from "@/lib/format-data";
 
 export const Route = createFileRoute("/")({
@@ -19,7 +19,6 @@ export const Route = createFileRoute("/")({
 });
 
 const img = (name: string) => cardImages[name] ?? "";
-const link = (name: string) => `https://scryfall.com/search?q=${encodeURIComponent(`!"${name}"`)}`;
 
 const ext = "text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary";
 
@@ -96,7 +95,7 @@ function Index() {
           <SectionTitle kicker={`${bannedCards.length} cards`} title="Banned Cards" />
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
             {bannedCards.map((c) => (
-              <a key={c} href={link(c)} target="_blank" rel="noreferrer" className="group block">
+              <a key={c} href={cardLink(c)} target="_blank" rel="noreferrer" className="group block">
                 <div className="aspect-[488/680] overflow-hidden rounded-[4.5%] bg-muted shadow-card transition duration-300 group-hover:-translate-y-1 group-hover:rotate-1">
                   <img src={img(c)} alt={c} loading="lazy" className="h-full w-full object-cover" />
                 </div>

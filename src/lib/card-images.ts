@@ -83,3 +83,12 @@ export const cardImages: Record<string, string> = {
   "Yawgmoth's Bargain": "https://cards.scryfall.io/normal/front/8/6/86901bf2-7722-43f8-b879-7a30630371fa.jpg",
   "Yawgmoth's Will": "https://cards.scryfall.io/normal/front/6/d/6d3e3c3a-d351-4d91-8884-312d4b6f540d.jpg",
 };
+
+// Scryfall resolves a printing UUID to its canonical set/collector-number page.
+// Derive it from the displayed image so artwork and destination cannot drift.
+export function cardLink(name: string): string {
+  const id = cardImages[name]?.match(/\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.jpg(?:\?.*)?$/i)?.[1];
+  return id
+    ? `https://scryfall.com/card/${id}`
+    : `https://scryfall.com/search?q=${encodeURIComponent(`!"${name}"`)}`;
+}
