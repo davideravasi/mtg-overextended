@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks, legalSets } from "@/lib/format-data";
-import formatCover from "@/assets/overextended-artwork-mosaic-shadowed.webp.asset.json";
+import formatCover from "@/assets/overextended-first-print-artwork-mosaic.webp.asset.json";
+import mobileFormatCover from "@/assets/overextended-artwork-mosaic-mobile.webp.asset.json";
 
 const socialCoverUrl = `https://overextended-deck-compass.lovable.app${formatCover.url}`;
 
@@ -41,14 +42,22 @@ function Index() {
             <Button asChild size="lg"><a href="#banlist">View banlist</a></Button>
             <Button asChild size="lg" variant="outline"><Link to="/decks">Example decks</Link></Button>
           </div>
-          <img
-            src={formatCover.url}
-            alt="Artwork mosaic from the first printings of Isochron Scepter, Eternal Witness, Aluren, Life from the Loam, Enduring Ideal, Gifts Ungiven, Death Cloud, Loxodon Hierarch, and Keldon Marauders"
-            width={2560}
-            height={960}
-            fetchPriority="high"
-            className="mt-12 block w-full rounded-sm border border-border shadow-card"
-          />
+          <picture>
+            <source
+              media="(max-width: 639px)"
+              srcSet={mobileFormatCover.url}
+              width={1200}
+              height={1320}
+            />
+            <img
+              src={formatCover.url}
+              alt="Artwork mosaic from the first printings of Isochron Scepter, Eternal Witness, Aluren, Life from the Loam, Enduring Ideal, Gifts Ungiven, Death Cloud, Loxodon Hierarch, and Keldon Marauders"
+              width={2560}
+              height={960}
+              fetchPriority="high"
+              className="mt-12 block w-full rounded-sm border border-border shadow-card"
+            />
+          </picture>
         </div>
       </section>
 

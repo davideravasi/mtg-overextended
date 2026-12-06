@@ -17,3 +17,7 @@
 
 - [x] Replace the mosaic's white dividers with layered shadows and refined edges.
 - [x] Verify the updated artwork and homepage on desktop and mobile, then save the change.
+
+- [x] Restore the previous white-divider desktop mosaic.
+- [x] Create a taller 3×3 mobile mosaic and serve it only on small screens.
+- [x] Verify both cover versions and their breakpoints, then save the change.
