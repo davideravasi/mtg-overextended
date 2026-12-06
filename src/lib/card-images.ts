@@ -14,7 +14,7 @@ export const cardImages: Record<string, string> = {
   "Wasteland": "https://cards.scryfall.io/normal/front/9/9/99ff731b-8399-40c8-b539-ba6ba5783771.jpg", // TMP
   "Tranquil Thicket": "https://cards.scryfall.io/normal/front/a/f/afcb7cef-8aeb-4c84-88e9-6df17768e292.jpg", // ONS
   "Kor Haven": "https://cards.scryfall.io/normal/front/3/d/3d5529ca-5c20-4dfd-8595-96d6dfa6debe.jpg", // NEM
-  "Vitu-Ghazi, the City-Tree": "https://cards.scryfall.io/normal/front/a/f/afc35026-a29e-4fb0-931f-5e90faf41802.jpg", // RAV
+  "Desert": "https://cards.scryfall.io/normal/front/f/b/fb89de70-d0e6-49ec-8aa9-1d31d3df1646.jpg", // TSB (Time Spiral timeshifted)
   "Quicksand": "https://cards.scryfall.io/normal/front/1/1/11370658-8d80-4d2f-afa5-ec6df6dee369.jpg", // VIS
   "Kher Keep": "https://cards.scryfall.io/normal/front/d/d/dde3b332-5bc3-47bc-ba24-5437f04c21a0.jpg", // TSP
   "Barbarian Ring": "https://cards.scryfall.io/normal/front/1/8/1809361e-ae1a-4c47-8464-e6496e94d962.jpg", // ODY

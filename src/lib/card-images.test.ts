@@ -15,7 +15,7 @@ const firstPrintingIds: Record<string, string> = {
   "Wasteland": "99ff731b-8399-40c8-b539-ba6ba5783771", // TMP
   "Tranquil Thicket": "afcb7cef-8aeb-4c84-88e9-6df17768e292", // ONS
   "Kor Haven": "3d5529ca-5c20-4dfd-8595-96d6dfa6debe", // NEM
-  "Vitu-Ghazi, the City-Tree": "afc35026-a29e-4fb0-931f-5e90faf41802", // RAV
+  "Desert": "fb89de70-d0e6-49ec-8aa9-1d31d3df1646", // TSB (Time Spiral timeshifted)
   "Quicksand": "11370658-8d80-4d2f-afa5-ec6df6dee369", // VIS
   "Kher Keep": "dde3b332-5bc3-47bc-ba24-5437f04c21a0", // TSP
   "Barbarian Ring": "1809361e-ae1a-4c47-8464-e6496e94d962", // ODY
