@@ -5,7 +5,7 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks, legalSets } from "@/lib/format-data";
 import formatCover from "@/assets/overextended-artwork-mosaic-orange.webp.asset.json";
 import mobileFormatCover from "@/assets/overextended-artwork-mosaic-mobile-orange.webp.asset.json";
-import titleImage from "@/assets/overextended-title-eternal-witness.png.asset.json";
+import titleImage from "@/assets/overextended-title-forest-halo.png.asset.json";
 
 const socialCoverUrl = `https://overextended-deck-compass.lovable.app${formatCover.url}`;
 
@@ -37,7 +37,7 @@ function Index() {
           <p className="mb-5 text-xs tracking-[0.4em] text-muted-foreground">TEMPEST · 1997 — EVENTIDE · 2008</p>
           <div className="grid items-center gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-8 lg:gap-12">
             <h1 className="min-w-0 max-w-xl md:order-2">
-              <img src={titleImage.url} alt="Overextended" width={1258} height={1050} fetchPriority="high" className="block h-auto w-full" />
+              <img src={titleImage.url} alt="Overextended" width={1355} height={1094} fetchPriority="high" className="block h-auto w-full" />
             </h1>
             <p className="min-w-0 max-w-2xl text-xl text-muted-foreground md:order-1">
               An unofficial Magic: The Gathering format recreating the feeling of the classic Extended era — ten years of cards, one table.
