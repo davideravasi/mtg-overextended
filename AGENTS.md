@@ -36,3 +36,4 @@ use the editor.
 - Legal-set links use the set code, with an optional scryfallCode override when the display icon is generic, so links still reach the actual set.
 - Visual decklists group cards by type (cardTypes in format-data.ts) and pack them into piles of max 4 via src/lib/deck-piles.ts; each card in a pile is its own link so mixed piles stay usable.
 - Theme colors and typography are controlled by semantic tokens in src/styles.css, with the font loaded in the root head; page headings use foreground rather than decorative gradient utilities so theme changes stay consistent.
+- The homepage title is an uploaded image with accessible alternative text and its original aspect ratio; do not recreate its lettering with fonts or effects.
