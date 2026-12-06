@@ -50,7 +50,7 @@ test("Enduring Ideal preserves the supplied 15-card sideboard", () => {
 
 test("Merfolk has 60 main-deck cards with two Tidal Warriors", () => {
   const deck = findDeckBySlug("merfolk");
-  expect(deck?.main).toEqual([[3,"Back to Basics"],[4,"Ponder"],[4,"Cursecatcher"],[4,"Daze"],[4,"Counterspell"],[12,"Island"],[4,"Lord of Atlantis"],[4,"Merrow Reejerey"],[4,"Polluted Delta"],[4,"Silvergill Adept"],[4,"Stifle"],[2,"Tidal Warrior"],[1,"Tidings"],[1,"Kira, Great Glass-Spinner"],[1,"Riptide Pilferer"],[4,"Wasteland"]]);
+  expect(deck?.main).toEqual([[3,"Back to Basics"],[4,"Ponder"],[4,"Cursecatcher"],[4,"Daze"],[4,"Counterspell"],[12,"Island"],[4,"Lord of Atlantis"],[4,"Merrow Reejerey"],[4,"Polluted Delta"],[4,"Silvergill Adept"],[3,"Stifle"],[2,"Tidal Warrior"],[1,"Tidings"],[1,"Kira, Great Glass-Spinner"],[2,"Umezawa's Jitte"],[4,"Wasteland"]]);
   expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
 });
 
@@ -66,4 +66,13 @@ test("Merfolk's cards have their correct visual grouping", () => {
   for (const name of ["Ponder", "Tidings"]) expect(cardTypes[name], name).toBe("Sorceries");
   expect(cardTypes["Back to Basics"]).toBe("Enchantments");
   expect(cardTypes["Thorn of Amethyst"]).toBe("Artifacts");
+});
+
+
+test("Merfolk replaces one Stifle and Riptide Pilferer with two Jittes", () => {
+  const deck = findDeckBySlug("merfolk");
+  expect(deck?.main.find(([, name]) => name === "Stifle")).toEqual([3, "Stifle"]);
+  expect(deck?.main.some(([, name]) => name === "Riptide Pilferer")).toBe(false);
+  expect(deck?.main.find(([, name]) => name === "Umezawa's Jitte")).toEqual([2, "Umezawa's Jitte"]);
+  expect(cardTypes["Umezawa's Jitte"]).toBe("Artifacts");
 });

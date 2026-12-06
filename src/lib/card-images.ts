@@ -1,6 +1,7 @@
 // Direct Scryfall image URLs (avoid hitting the rate-limited API per image).
 // Decklist cards use their first paper printing; banlist-specific art choices stay pinned.
 export const cardImages: Record<string, string> = {
+  "Umezawa's Jitte": "https://cards.scryfall.io/normal/front/3/b/3b6e5956-f795-451b-bb24-56462d1ced27.jpg", // BOK
   "Back to Basics": "https://cards.scryfall.io/normal/front/f/a/fab4cd7e-b56f-4408-a0e9-c07e040cc38f.jpg", // USG
   "Cursecatcher": "https://cards.scryfall.io/normal/front/2/0/20f2bfa5-bc30-46a4-b114-9d8c5b62e197.jpg", // SHM
   "Daze": "https://cards.scryfall.io/normal/front/d/0/d03bff25-0d5e-4dcf-8d75-6df846afea3b.jpg", // NEM

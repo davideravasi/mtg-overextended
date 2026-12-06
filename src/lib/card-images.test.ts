@@ -2,6 +2,7 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks } from "@/lib/format-data";
 
 const firstPrintingIds: Record<string, string> = {
+  "Umezawa's Jitte": "3b6e5956-f795-451b-bb24-56462d1ced27", // BOK
   "Back to Basics": "fab4cd7e-b56f-4408-a0e9-c07e040cc38f", // USG
   "Cursecatcher": "20f2bfa5-bc30-46a4-b114-9d8c5b62e197", // SHM
   "Daze": "d03bff25-0d5e-4dcf-8d75-6df846afea3b", // NEM

@@ -45,7 +45,7 @@ export const decks: Deck[] = [
   },
   {
     name: "Merfolk", archetype: "Tempo", colors: "U", cover: "Lord of Atlantis",
-    main: [[3,"Back to Basics"],[4,"Ponder"],[4,"Cursecatcher"],[4,"Daze"],[4,"Counterspell"],[12,"Island"],[4,"Lord of Atlantis"],[4,"Merrow Reejerey"],[4,"Polluted Delta"],[4,"Silvergill Adept"],[4,"Stifle"],[2,"Tidal Warrior"],[1,"Tidings"],[1,"Kira, Great Glass-Spinner"],[1,"Riptide Pilferer"],[4,"Wasteland"]],
+    main: [[3,"Back to Basics"],[4,"Ponder"],[4,"Cursecatcher"],[4,"Daze"],[4,"Counterspell"],[12,"Island"],[4,"Lord of Atlantis"],[4,"Merrow Reejerey"],[4,"Polluted Delta"],[4,"Silvergill Adept"],[3,"Stifle"],[2,"Tidal Warrior"],[1,"Tidings"],[1,"Kira, Great Glass-Spinner"],[2,"Umezawa's Jitte"],[4,"Wasteland"]],
     side: [[1,"Back to Basics"],[2,"Engineered Explosives"],[1,"Mirrorweave"],[2,"Pithing Needle"],[4,"Psionic Blast"],[1,"Tormod's Crypt"],[4,"Thorn of Amethyst"]],
   },
 ];
@@ -59,7 +59,7 @@ const typeGroups: Record<CardType, string[]> = {
   Instants: ["Daze", "Stifle", "Mirrorweave", "Psionic Blast", "Orim's Chant", "Seething Song", "Brainstorm", "Intuition", "Krosan Grip", "Ray of Revelation", "Accumulated Knowledge", "Coffin Purge", "Counterspell", "Cunning Wish", "Echoing Truth", "Fact or Fiction", "Incinerate", "Lava Dart", "Mana Leak", "Moment's Peace", "Shatter", "Smother"],
   Sorceries: ["Ponder", "Tidings", "Burning Wish", "Enduring Ideal", "Cranial Extraction", "Vindicate", "Pyroclasm", "Morningtide", "Shatterstorm", "Cabal Therapy", "Living Wish", "Life from the Loam", "Gamble", "Chainer's Edict", "Deep Analysis", "Duress", "Firebolt", "Haunting Echoes", "Molten Rain", "Rift Bolt", "Thoughtcast"],
   Enchantments: ["Back to Basics", "Form of the Dragon", "Solitary Confinement", "Dovescape", "Honden of Seeing Winds", "Sphere of Law", "Aluren", "Manabond", "Exploration", "Leyline of the Void", "Seismic Assault", "Pernicious Deed", "Seal of Fire", "Sulfuric Vortex"],
-  Artifacts: ["Thorn of Amethyst", "Lotus Bloom", "Pentad Prism", "Tormod's Crypt", "Scroll Rack", "Masticore", "Crucible of Worlds", "Mox Diamond", "Chalice of the Void", "Chromatic Sphere", "Cranial Plating", "Engineered Explosives", "Pithing Needle", "Welding Jar"],
+  Artifacts: ["Umezawa's Jitte", "Thorn of Amethyst", "Lotus Bloom", "Pentad Prism", "Tormod's Crypt", "Scroll Rack", "Masticore", "Crucible of Worlds", "Mox Diamond", "Chalice of the Void", "Chromatic Sphere", "Cranial Plating", "Engineered Explosives", "Pithing Needle", "Welding Jar"],
   Lands: ["Tinder Farm", "Ancient Spring", "Sacred Foundry", "Sulfur Vent", "Godless Shrine", "Boseiju, Who Shelters All", "City of Brass", "Mikokoro, Center of the Sea", "Plains", "Overgrown Tomb", "Forest", "Havenwood Battleground", "Yavimaya Coast", "Mishra's Factory", "Treetop Village", "Nantuko Monastery", "Rishadan Port", "Wasteland", "Tranquil Thicket", "Kor Haven", "Prahv, Spires of Order", "Desert", "Quicksand", "Kher Keep", "Petrified Field", "Barbarian Ring", "Nomad Stadium", "Academy Ruins", "Stomping Ground", "Temple Garden", "Breeding Pool", "Windswept Heath", "Wooded Foothills", "Blinkmoth Nexus", "Darksteel Citadel", "Darkwater Catacombs", "Glimmervoid", "Great Furnace", "Island", "Mountain", "Polluted Delta", "Seat of the Synod", "Swamp", "Underground River", "Vault of Whispers", "Watery Grave"],
 };
 
