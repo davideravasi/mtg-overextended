@@ -33,3 +33,4 @@ use the editor.
 - Card images use direct cards.scryfall.io URLs from src/lib/card-images.ts (banlist entries pinned to first printings); never per-image Scryfall API calls (429). Set icons come from svgs.scryfall.io via CSS mask.
 - Format content (banlist, legal sets, decks) lives in src/lib/format-data.ts; the page reads from there.
 - Visual decklists group cards by type (cardTypes in format-data.ts) and pack them into piles of max 4 via src/lib/deck-piles.ts; each card in a pile is its own link so mixed piles stay usable.
+- Theme colors and typography are controlled by semantic tokens in src/styles.css, with the font loaded in the root head; page headings use foreground rather than decorative gradient utilities so theme changes stay consistent.

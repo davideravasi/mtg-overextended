@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from "react";
 import { Check, Copy, LayoutGrid, List } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { cardImages } from "@/lib/card-images";
 import { buildPiles } from "@/lib/deck-piles";
 import { decks, type Deck } from "@/lib/format-data";
@@ -18,7 +19,7 @@ function formatDecklist(deck: Deck) {
 }
 
 export function DeckWidget() {
-  const firstDeck = decks[0]!;
+  const firstDeck: Deck = decks[0] ?? { name: "", archetype: "", colors: "", main: [], side: [] };
   const [selectedName, setSelectedName] = useState(firstDeck.name);
   const [activeCard, setActiveCard] = useState(firstDeck.main[0]?.[1] ?? "");
   const [view, setView] = useState<"visual" | "list">("visual");
@@ -47,12 +48,12 @@ export function DeckWidget() {
         {decks.map((item) => {
           const selected = item.name === deck.name;
           return (
-            <button
+            <Button variant="ghost"
               key={item.name}
               type="button"
               aria-pressed={selected}
               onClick={() => selectDeck(item)}
-              className={`rounded-sm border px-5 py-4 text-left transition-colors ${
+              className={`h-auto justify-start whitespace-normal rounded-sm border px-5 py-4 text-left transition-colors block ${
                 selected
                   ? "border-primary bg-primary/10"
                   : "border-border bg-card hover:border-primary/60 hover:bg-primary/5"
@@ -62,7 +63,7 @@ export function DeckWidget() {
               <span className="mt-1 block text-xs tracking-widest text-muted-foreground">
                 {item.archetype.toUpperCase()} · {item.colors}
               </span>
-            </button>
+            </Button>
           );
         })}
       </div>
@@ -79,14 +80,14 @@ export function DeckWidget() {
               <p className="text-xs tracking-[0.3em] text-muted-foreground">
                 {deck.archetype.toUpperCase()} · {deck.colors}
               </p>
-              <h2 className="mt-1 font-display text-3xl text-gold sm:text-4xl">{deck.name}</h2>
+              <h2 className="mt-1 font-display text-3xl text-foreground sm:text-4xl">{deck.name}</h2>
               <p className="mt-2 text-muted-foreground">
                 {cardTotal(deck.main)} main deck · {cardTotal(deck.side)} sideboard
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
               <div className="flex rounded-sm border border-border p-1" aria-label="Decklist view">
-                <button
+                <Button variant={view === "visual" ? "default" : "ghost"}
                   type="button"
                   aria-pressed={view === "visual"}
                   onClick={() => setView("visual")}
@@ -95,8 +96,8 @@ export function DeckWidget() {
                   }`}
                 >
                   <LayoutGrid className="h-4 w-4" aria-hidden="true" /> Visual
-                </button>
-                <button
+                </Button>
+                <Button variant={view === "list" ? "default" : "ghost"}
                   type="button"
                   aria-pressed={view === "list"}
                   onClick={() => setView("list")}
@@ -105,16 +106,16 @@ export function DeckWidget() {
                   }`}
                 >
                   <List className="h-4 w-4" aria-hidden="true" /> List
-                </button>
+                </Button>
               </div>
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={copyDecklist}
                 className="flex items-center gap-2 rounded-sm border border-primary/50 px-4 py-2 text-sm text-primary hover:bg-primary/10"
               >
                 {copyState === "copied" ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
                 {copyState === "copied" ? "Copied" : "Copy decklist"}
-              </button>
+              </Button>
             </div>
           </div>
           <p className="sr-only" aria-live="polite">
@@ -131,9 +132,6 @@ export function DeckWidget() {
             <div className="mt-12 border-t border-border pt-8">
               <DeckSection label="Sideboard" list={deck.side} onPreview={setActiveCard} />
             </div>
-            <p className="mt-10 text-center text-sm italic text-muted-foreground">
-              Hover any card in a pile to bring it forward. Click it to view the card on Scryfall.
-            </p>
           </div>
         ) : (
           <div className="grid gap-10 p-5 sm:p-7 md:grid-cols-2">

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { cardImages } from "@/lib/card-images";
 import { bannedCards, decks, legalSets } from "@/lib/format-data";
@@ -25,22 +26,22 @@ const ext = "text-primary underline decoration-primary/40 underline-offset-4 hov
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <section id="top" className="hero-bg relative overflow-hidden border-b border-border">
-        <div className="mx-auto max-w-6xl px-5 py-24 text-center sm:py-32">
+      <section id="top" className="relative overflow-hidden border-b border-border bg-background">
+        <div className="mx-auto max-w-6xl px-5 py-14 sm:py-16">
           <p className="mb-5 text-xs tracking-[0.4em] text-muted-foreground">TEMPEST · 1997 — EVENTIDE · 2008</p>
-          <h1 className="font-display text-5xl text-gold sm:text-7xl md:text-8xl">Overextended</h1>
-          <p className="mx-auto mt-6 max-w-2xl text-xl italic text-muted-foreground">
+          <h1 className="font-display text-5xl text-foreground sm:text-7xl">Overextended</h1>
+          <p className="mt-5 max-w-2xl text-xl text-muted-foreground">
             An unofficial Magic: The Gathering format recreating the feeling of the classic Extended era — ten years of cards, one table.
           </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <a href="#banlist" className="rounded-sm bg-primary px-6 py-3 font-display text-sm tracking-widest text-primary-foreground hover:opacity-90">VIEW BANLIST</a>
-            <Link to="/decks" className="rounded-sm border border-primary/50 px-6 py-3 font-display text-sm tracking-widest text-primary hover:bg-primary/10">EXAMPLE DECKS</Link>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Button asChild size="lg"><a href="#banlist">View banlist</a></Button>
+            <Button asChild size="lg" variant="outline"><Link to="/decks">Example decks</Link></Button>
           </div>
         </div>
       </section>
 
       <main className="mx-auto max-w-6xl px-5">
-        <section id="format" className="grid gap-12 py-20 md:grid-cols-[1fr_320px]">
+        <section id="format" className="grid gap-12 py-16 md:grid-cols-[1fr_320px]">
           <div className="space-y-10 text-lg leading-relaxed">
             <Block title="What is Overextended?">
               <p>Overextended is an unofficial Magic: The Gathering format, created in 2026, that uses cards from <em>Tempest</em> through <em>Eventide</em>, free from the vast majority of cards on the <a className={ext} href="https://scryfall.com/search?q=is%3Areserved" target="_blank" rel="noreferrer">reserved list</a>. It covers the game up to the Lorwyn block to recreate the feeling of the core Extended blocks of the decade 1997–2008.</p>
@@ -59,7 +60,7 @@ function Index() {
               </ul>
             </Block>
           </div>
-          <aside className="h-fit space-y-6 rounded-sm border border-border bg-card p-6">
+          <aside className="h-fit space-y-6 border-l-2 border-primary pl-6">
             <h3 className="font-display text-sm tracking-widest text-primary">AT A GLANCE</h3>
             <Stat k="Card pool" v="Tempest → Eventide" />
             <Stat k="Deck size" v="60 + 15 sideboard" />
@@ -72,7 +73,7 @@ function Index() {
           </aside>
         </section>
 
-        <section id="sets" className="border-t border-border py-20">
+        <section id="sets" className="border-t border-border py-16">
           <SectionTitle kicker="The card pool" title="Legal Sets" />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {legalSets.map((b) => (
@@ -91,7 +92,7 @@ function Index() {
           </div>
         </section>
 
-        <section id="banlist" className="border-t border-border py-20">
+        <section id="banlist" className="border-t border-border py-16">
           <SectionTitle kicker={`${bannedCards.length} cards`} title="Banned Cards" />
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
             {bannedCards.map((c) => (
@@ -105,7 +106,7 @@ function Index() {
           </div>
         </section>
 
-        <section id="decks" className="border-t border-border py-20">
+        <section id="decks" className="border-t border-border py-16">
           <SectionTitle kicker="Get inspired" title="Example Decklists" />
           <div className="grid gap-5 md:grid-cols-3">
             {decks.map((deck) => {
@@ -121,9 +122,9 @@ function Index() {
               );
             })}
           </div>
-          <Link to="/decks" className="mt-8 inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3 font-display text-sm tracking-widest text-primary-foreground hover:opacity-90">
-            BROWSE THE DECKLISTS <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <Button asChild size="lg" className="mt-8"><Link to="/decks">
+            Browse the decklists <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link></Button>
         </section>
       </main>
     </div>
@@ -133,7 +134,7 @@ function Index() {
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="mb-4 font-display text-2xl text-primary">{title}</h2>
+      <h2 className="mb-4 font-display text-2xl text-foreground">{title}</h2>
       <div className="space-y-4 text-foreground/90">{children}</div>
     </div>
   );
@@ -146,9 +147,9 @@ function Stat({ k, v }: { k: string; v: string }) {
 }
 function SectionTitle({ kicker, title }: { kicker: string; title: string }) {
   return (
-    <div className="mb-12">
+    <div className="mb-8">
       <p className="mb-2 text-xs tracking-[0.35em] text-muted-foreground">{kicker.toUpperCase()}</p>
-      <h2 className="font-display text-4xl text-gold sm:text-5xl">{title}</h2>
+      <h2 className="font-display text-3xl text-foreground sm:text-4xl">{title}</h2>
     </div>
   );
 }

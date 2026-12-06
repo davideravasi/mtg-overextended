@@ -33,7 +33,7 @@ function DecksPage() {
         </Link>
         <div className="mb-12 max-w-3xl">
           <p className="mb-3 text-xs tracking-[0.35em] text-muted-foreground">GET INSPIRED</p>
-          <h1 className="font-display text-5xl text-gold sm:text-6xl">Example Decklists</h1>
+          <h1 className="font-display text-4xl text-foreground sm:text-5xl">Example Decklists</h1>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
             Three starting points for exploring Overextended. Every list includes a 60-card main deck and a 15-card sideboard.
           </p>
