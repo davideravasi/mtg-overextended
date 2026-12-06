@@ -239,10 +239,14 @@ test("banned Skullclamp uses its Darksteel first printing and matching link", ()
   expect(cardLink("Skullclamp")).toBe("https://scryfall.com/card/55318397-de3c-47ea-a088-72a24df5c8fa");
 });
 
-test("banned Reanimate uses its Tempest first printing and matching link", () => {
-  expect(bannedCards.filter((name) => name === "Reanimate")).toHaveLength(1);
-  expect(cardImages["Reanimate"]).toBe("https://cards.scryfall.io/normal/front/a/e/ae1ef31c-8ca5-444c-8f39-e1d1827318f5.jpg");
-  expect(cardLink("Reanimate")).toBe("https://scryfall.com/card/ae1ef31c-8ca5-444c-8f39-e1d1827318f5");
+test("Reanimate is no longer banned", () => {
+  expect(bannedCards).not.toContain("Reanimate");
+});
+
+test("banned Entomb and Frantic Search use their first printings and matching links", () => {
+  expect(cardLink("Entomb")).toBe("https://scryfall.com/card/f60a2091-fb97-4f04-911b-fce9b6351044");
+  expect(cardLink("Frantic Search")).toBe("https://scryfall.com/card/1904db14-6df7-424f-afa5-e3dfab31300a");
+  expect(bannedCards).toEqual(expect.arrayContaining(["Entomb", "Frantic Search"]));
 });
 
 test("banned Disciple of the Vault uses its Mirrodin first printing and matching link", () => {

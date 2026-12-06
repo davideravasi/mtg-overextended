@@ -173,7 +173,8 @@ const cardPrintingIds: Record<string, string> = {
   "Polluted Delta": "0f7585c8-9e21-4eef-afc1-2852de23db2f",
   "Psychatog": "6757bf0e-489f-4be2-9e41-463b59f00dd1",
   "Ravenous Baloth": "c98182d6-5b25-4493-9286-f29633e1bec4",
-  "Reanimate": "ae1ef31c-8ca5-444c-8f39-e1d1827318f5", // TMP (first printing)
+  "Entomb": "f60a2091-fb97-4f04-911b-fce9b6351044", // ODY (first printing)
+  "Frantic Search": "1904db14-6df7-424f-afa5-e3dfab31300a", // ULG (first printing)
   "Replenish": "7fd2fe13-bbc0-42b7-bc42-3b51910ce118",
   "Rift Bolt": "88dde96e-6824-4d26-9fb5-86b9f3c50959",
   "Seal of Fire": "37eaf1f6-4bdc-4669-9a15-50b65e016ccf",
