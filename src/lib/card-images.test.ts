@@ -81,7 +81,6 @@ const firstPrintingIds: Record<string, string> = {
   "Maggot Carrier": "ab2c3dc4-bb49-4ec3-a6c8-4256d1939326",
   "Masticore": "908a2215-7231-43a4-8fec-5d1e4233c028",
   "Stern Proctor": "7042fdc8-e2dd-4f9a-97b9-00d95c9eae74",
-  "Brainstorm": "8d42d7aa-7f53-4cfc-842a-086aab2448d1",
   "Ponder": "ba6b6fc5-5077-4812-b8e9-906783dbaf67", // LRW
   "Manabond": "212ca7e7-5ba3-4da7-a2f0-16c721004bac", // EXO
   "Exploration": "2f09e451-0246-45a2-8bfd-07d3c65ddfe6", // USG
@@ -190,7 +189,6 @@ test("newly banned cards are listed and shown with their first paper printing", 
   const firstPrintings: Record<string, string> = {
     "Academy Rector": "4367bc78-0912-4abd-8edd-bc792558d01a", // Urza's Destiny
     "Aether Vial": "741c479b-5e92-4837-9673-9bc72aa11d26", // Darksteel
-    Brainstorm: "8d42d7aa-7f53-4cfc-842a-086aab2448d1", // Ice Age
     "Show and Tell": "4b851c17-55ed-4671-b471-dc7b34944432", // Urza's Saga
   };
   for (const [name, id] of Object.entries(firstPrintings)) {
@@ -224,4 +222,23 @@ test("banlist links open their pictured printing, including the selected excepti
   expect(cardLink("Flash")).toBe("https://scryfall.com/card/f4e2f44d-74a9-4635-bf10-bf4cf179cab5");
   expect(cardLink("Goblin Recruiter")).toBe("https://scryfall.com/card/61bd1548-2ffa-4705-ba88-913f37d4ce92");
   expect(cardLink("Sol Ring")).toBe("https://scryfall.com/card/1a5b855b-f391-4963-a3d9-47880e084a7f");
+});
+
+
+test("banned Mox Diamond uses its Stronghold first printing and matching link", () => {
+  expect(bannedCards.filter((name) => name === "Mox Diamond")).toHaveLength(1);
+  expect(cardImages["Mox Diamond"]).toBe("https://cards.scryfall.io/normal/front/2/8/28028830-83ed-45e2-b495-3b9ad9d3e988.jpg");
+  expect(cardLink("Mox Diamond")).toBe("https://scryfall.com/card/28028830-83ed-45e2-b495-3b9ad9d3e988");
+});
+
+test("banned Skullclamp uses its Darksteel first printing and matching link", () => {
+  expect(bannedCards.filter((name) => name === "Skullclamp")).toHaveLength(1);
+  expect(cardImages["Skullclamp"]).toBe("https://cards.scryfall.io/normal/front/5/5/55318397-de3c-47ea-a088-72a24df5c8fa.jpg");
+  expect(cardLink("Skullclamp")).toBe("https://scryfall.com/card/55318397-de3c-47ea-a088-72a24df5c8fa");
+});
+
+test("banned Brainstorm uses the selected Mercadian Masques art and matching link", () => {
+  expect(bannedCards).toContain("Brainstorm");
+  expect(cardImages["Brainstorm"]).toBe("https://cards.scryfall.io/normal/front/9/f/9ff71d13-c4b7-4125-ab10-db4abbb7a074.jpg");
+  expect(cardLink("Brainstorm")).toBe("https://scryfall.com/card/9ff71d13-c4b7-4125-ab10-db4abbb7a074");
 });

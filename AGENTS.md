@@ -31,7 +31,7 @@ use the editor.
 
 ## Project rules
 - Card images use direct cards.scryfall.io URLs from src/lib/card-images.ts (banlist entries pinned to first printings); never per-image Scryfall API calls (429). Set icons come from svgs.scryfall.io via CSS mask.
-- All card-specific Scryfall links use cardLink from src/lib/card-images.ts, deriving the printing UUID from the displayed image URL so destinations and artwork stay matched without API requests.
+- All card-specific Scryfall links use cardLink from src/lib/card-images.ts, building both the image URL and destination from one pinned printing UUID so they stay matched without API requests.
 - Format content (banlist, legal sets, decks) lives in src/lib/format-data.ts; the page reads from there.
 - Store optional deck descriptions with the deck data and display them in the selected deck header so each deck can have its own introduction.
 - Use the deck's optional cover card, falling back to its first main-deck card, for both homepage teasers and deck-header artwork; keep it independent of hover or focus so deck identity stays consistent.

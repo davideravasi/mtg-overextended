@@ -41,3 +41,6 @@
 - [x] Add Painter with the supplied list, Painter's Servant cover, first-print artwork, and card-type grouping.
 - [x] Verify totals and homepage-to-deck navigation on desktop and mobile.
 - [x] Replace Painter's four banned Brainstorms with four Accumulated Knowledges.
+
+- [x] Add Mox Diamond and Skullclamp to the banlist and use Mercadian Masques Brainstorm artwork.
+- [ ] Replace Eternal Garden’s three now-banned Mox Diamonds — awaiting the owner’s replacement cards.
