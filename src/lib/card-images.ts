@@ -10,7 +10,7 @@ export const cardImages: Record<string, string> = {
   "Muddle the Mixture": "https://cards.scryfall.io/normal/front/4/c/4cc785b0-0a77-4b02-b0b4-2bda2fc621cc.jpg", // RAV
   "Repeal": "https://cards.scryfall.io/normal/front/9/e/9e7dd929-4bba-46a6-86c9-b8ed853eb721.jpg", // GPT
   "Spell Snare": "https://cards.scryfall.io/normal/front/3/5/35554fdf-c70a-4baa-a35a-414caa9978be.jpg", // DIS
-  "Jace Baleren": "https://cards.scryfall.io/normal/front/c/d/cdffb058-1af0-41bb-956a-ae10e092c389.jpg", // LRW
+  "Jace Baleren": "https://cards.scryfall.io/normal/front/3/9/39a89c44-1aa7-4f2e-909b-d821ec2b7948.jpg", // PMEI promo
   "Flooded Strand": "https://cards.scryfall.io/normal/front/b/4/b4e3d844-d3b4-41d8-921d-c1cb3af343f8.jpg", // ONS
   "Steam Vents": "https://cards.scryfall.io/normal/front/0/5/054f2276-2dd5-43da-bb26-c57c560861fe.jpg", // GPT
   "Sower of Temptation": "https://cards.scryfall.io/normal/front/2/f/2f5320da-7214-4348-84d8-74bf951c9f2f.jpg", // LRW
