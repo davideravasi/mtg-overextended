@@ -3,6 +3,9 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks, legalSets } from "@/lib/format-data";
+import formatCover from "@/assets/overextended-first-print-cover.webp.asset.json";
+
+const socialCoverUrl = `https://overextended-deck-compass.lovable.app${formatCover.url}`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -12,7 +15,9 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Overextended — An Extended Pre-Modern MTG Format" },
       { property: "og:description", content: "Cards from Tempest through Eventide. Rules, legal sets, banlist and decklists." },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: socialCoverUrl },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: socialCoverUrl },
     ],
   }),
   component: Index,
@@ -36,6 +41,14 @@ function Index() {
             <Button asChild size="lg"><a href="#banlist">View banlist</a></Button>
             <Button asChild size="lg" variant="outline"><Link to="/decks">Example decks</Link></Button>
           </div>
+          <img
+            src={formatCover.url}
+            alt="First-print collage of Isochron Scepter, Eternal Witness, Aluren, Life from the Loam, Enduring Ideal, Gifts Ungiven, Death Cloud, Loxodon Hierarch, and Keldon Marauders"
+            width={2560}
+            height={950}
+            fetchPriority="high"
+            className="mt-12 block w-full rounded-sm border border-border shadow-card"
+          />
         </div>
       </section>
 

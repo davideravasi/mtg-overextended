@@ -6,3 +6,7 @@
 
 - [x] Apply the classic tournament palette and typography across both pages.
 - [x] Verify desktop/mobile appearance and existing deck interactions.
+
+- [x] Gather the nine requested cards in their first paper printings.
+- [x] Create and add a wide first-print card collage to the homepage cover.
+- [x] Verify the cover on desktop and mobile, including image loading and social metadata.
