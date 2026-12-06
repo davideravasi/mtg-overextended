@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from "react";
 import { Check, Copy, LayoutGrid, List } from "lucide-react";
 import { cardImages } from "@/lib/card-images";
+import { buildPiles } from "@/lib/deck-piles";
 import { decks, type Deck } from "@/lib/format-data";
 
 const cardImage = (name: string) => cardImages[name] ?? "";
@@ -131,7 +132,7 @@ export function DeckWidget() {
               <DeckSection label="Sideboard" list={deck.side} onPreview={setActiveCard} />
             </div>
             <p className="mt-10 text-center text-sm italic text-muted-foreground">
-              Hover or focus a card stack to preview it. Select a stack to view the card on Scryfall.
+              Hover any card in a pile to bring it forward. Click it to view the card on Scryfall.
             </p>
           </div>
         ) : (
@@ -152,36 +153,40 @@ type SectionProps = {
 };
 
 function DeckSection({ label, list, onPreview }: SectionProps) {
+  const groups = buildPiles(list);
   return (
     <section aria-label={label}>
       <h3 className="mb-6 font-display text-sm tracking-[0.25em] text-primary">
         {label.toUpperCase()} <span className="text-muted-foreground">({cardTotal(list)})</span>
       </h3>
-      <div className="grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-        {list.map(([quantity, name]) => (
-          <a
-            key={name}
-            href={cardLink(name)}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`${quantity} ${name} — view on Scryfall`}
-            onMouseEnter={() => onPreview(name)}
-            onFocus={() => onPreview(name)}
-            className="deck-stack group"
-            style={{ "--copies": quantity } as CSSProperties}
-          >
-            {Array.from({ length: quantity }, (_, copy) => (
-              <span
-                key={copy}
-                className="deck-stack-card"
-                style={{ "--copy": copy } as CSSProperties}
-                aria-hidden="true"
-              >
-                <img src={cardImage(name)} alt="" loading="lazy" className="h-full w-full rounded-[4.5%] object-cover shadow-card" />
-              </span>
-            ))}
-            <span className="deck-stack-quantity">×{quantity}</span>
-          </a>
+      <div className="space-y-8">
+        {groups.map((group) => (
+          <div key={group.type}>
+            <p className="mb-3 text-xs tracking-widest text-muted-foreground">
+              {group.type.toUpperCase()} ({group.count})
+            </p>
+            <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+              {group.piles.map((pile, pileIndex) => (
+                <div key={pileIndex} className="deck-stack" style={{ "--copies": pile.length } as CSSProperties}>
+                  {pile.map((name, copy) => (
+                    <a
+                      key={copy}
+                      href={cardLink(name)}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${name} — view on Scryfall`}
+                      onMouseEnter={() => onPreview(name)}
+                      onFocus={() => onPreview(name)}
+                      className="deck-stack-card"
+                      style={{ "--copy": copy } as CSSProperties}
+                    >
+                      <img src={cardImage(name)} alt="" loading="lazy" className="h-full w-full rounded-[4.5%] object-cover shadow-card" />
+                    </a>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
         ))}
       </div>
     </section>

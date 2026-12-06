@@ -41,3 +41,21 @@ export const decks: Deck[] = [
     side: [[3,"Duress"],[4,"Echoing Truth"],[4,"Pithing Needle"],[4,"Chalice of the Void"]],
   },
 ];
+
+export type CardType = "Creatures" | "Instants" | "Sorceries" | "Enchantments" | "Artifacts" | "Lands";
+
+export const cardTypeOrder: CardType[] = ["Creatures", "Instants", "Sorceries", "Enchantments", "Artifacts", "Lands"];
+
+const typeGroups: Record<CardType, string[]> = {
+  Creatures: ["Arcbound Ravager", "Atog", "Blistering Firecat", "Disciple of the Vault", "Flametongue Kavu", "Frogmite", "Grim Lavamancer", "Keldon Marauders", "Myr Enforcer", "Psychatog", "Ravenous Baloth", "Somber Hoverguard", "Spark Elemental"],
+  Instants: ["Accumulated Knowledge", "Coffin Purge", "Counterspell", "Cunning Wish", "Echoing Truth", "Fact or Fiction", "Incinerate", "Lava Dart", "Mana Leak", "Moment's Peace", "Shatter", "Smother"],
+  Sorceries: ["Chainer's Edict", "Deep Analysis", "Duress", "Firebolt", "Haunting Echoes", "Molten Rain", "Rift Bolt", "Thoughtcast"],
+  Enchantments: ["Pernicious Deed", "Seal of Fire", "Sulfuric Vortex"],
+  Artifacts: ["Chalice of the Void", "Chromatic Sphere", "Cranial Plating", "Engineered Explosives", "Pithing Needle", "Welding Jar"],
+  Lands: ["Blinkmoth Nexus", "Darksteel Citadel", "Darkwater Catacombs", "Glimmervoid", "Great Furnace", "Island", "Mountain", "Polluted Delta", "Seat of the Synod", "Swamp", "Underground River", "Vault of Whispers", "Watery Grave"],
+};
+
+/** Card type used to group visual decklists. Add new deck cards here. */
+export const cardTypes: Record<string, CardType> = Object.fromEntries(
+  cardTypeOrder.flatMap((type) => typeGroups[type].map((name) => [name, type])),
+);
