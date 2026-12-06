@@ -245,6 +245,12 @@ test("banned Reanimate uses its Tempest first printing and matching link", () =>
   expect(cardLink("Reanimate")).toBe("https://scryfall.com/card/ae1ef31c-8ca5-444c-8f39-e1d1827318f5");
 });
 
+test("banned Disciple of the Vault uses its Mirrodin first printing and matching link", () => {
+  expect(bannedCards.filter((name) => name === "Disciple of the Vault")).toHaveLength(1);
+  expect(cardImages["Disciple of the Vault"]).toBe("https://cards.scryfall.io/normal/front/6/4/644359dc-3c4c-4291-876d-7390dc466877.jpg");
+  expect(cardLink("Disciple of the Vault")).toBe("https://scryfall.com/card/644359dc-3c4c-4291-876d-7390dc466877");
+});
+
 test("banned Brainstorm uses the selected Mercadian Masques art and matching link", () => {
   expect(bannedCards).toContain("Brainstorm");
   expect(cardImages["Brainstorm"]).toBe("https://cards.scryfall.io/normal/front/9/f/9ff71d13-c4b7-4125-ab10-db4abbb7a074.jpg");

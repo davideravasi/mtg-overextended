@@ -45,3 +45,4 @@
 - [x] Add Mox Diamond and Skullclamp to the banlist and use Mercadian Masques Brainstorm artwork.
 - [x] Replace Eternal Garden’s three now-banned Mox Diamonds with Intuition, Mindslaver and Ensnaring Bridge.
 - [x] Add Reanimate to the banlist with its Tempest first printing and matching link.
+- [x] Add Disciple of the Vault to the banlist with its Mirrodin first printing and matching link.
