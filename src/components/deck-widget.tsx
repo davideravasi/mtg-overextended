@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { Check, Copy, LayoutGrid, List } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cardImages, cardLink } from "@/lib/card-images";
@@ -8,6 +8,27 @@ import { decks, type Deck } from "@/lib/format-data";
 const cardImage = (name: string) => cardImages[name] ?? "";
 const cardTotal = (list: [number, string][]) =>
   list.reduce((total, [quantity]) => total + quantity, 0);
+
+const externalLink = "text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary";
+const markdownLink = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+
+/** Renders deck copy, turning [label](url) markers into links so the URL itself stays hidden. */
+function RichText({ text }: { text: string }) {
+  const parts: ReactNode[] = [];
+  let last = 0;
+  for (const match of text.matchAll(markdownLink)) {
+    const start = match.index ?? 0;
+    if (start > last) parts.push(text.slice(last, start));
+    parts.push(
+      <a key={start} className={externalLink} href={match[2]} target="_blank" rel="noreferrer">
+        {match[1]}
+      </a>,
+    );
+    last = start + match[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return <>{parts}</>;
+}
 
 function formatDecklist(deck: Deck) {
   const formatSection = (label: string, list: [number, string][]) =>
@@ -115,7 +136,15 @@ export function DeckWidget() {
               </Button>
             </div>
           </div>
-          {deck.description && <p className="mt-6 max-w-4xl leading-relaxed text-muted-foreground">{deck.description}</p>}
+          {deck.description && (
+            <div className="mt-6 max-w-4xl space-y-4 leading-relaxed text-muted-foreground">
+              {deck.description.split("\n\n").map((paragraph, index) => (
+                <p key={index}>
+                  <RichText text={paragraph} />
+                </p>
+              ))}
+            </div>
+          )}
           <p className="sr-only" aria-live="polite">
             {copyState === "copied" ? `${deck.name} copied to clipboard.` : copyState === "error" ? "The decklist could not be copied." : ""}
           </p>

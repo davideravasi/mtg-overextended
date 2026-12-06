@@ -44,4 +44,13 @@ describe("deck cover", () => {
       expect(cover).toHaveAttribute("alt", "Manabond");
     }
   });
+
+  it("links the Aluren article on the word 'article' without showing the URL", () => {
+    render(<DeckWidget />);
+    fireEvent.click(screen.getByRole("button", { name: /Aluren/ }));
+    const link = screen.getByRole("link", { name: "article" });
+    expect(link).toHaveAttribute("href", "https://articles.starcitygames.com/articles/innovations-innovator-aluren-quite-possibly-the-most-powerful-deck-in-legacy/");
+    expect(screen.getByText(/Imperial Recruiter is not legal in Overextended/)).toBeTruthy();
+    expect(document.body.textContent).not.toContain("articles.starcitygames.com");
+  });
 });
