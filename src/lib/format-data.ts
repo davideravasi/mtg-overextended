@@ -26,7 +26,7 @@ export type Deck = { name: string; archetype: string; colors: string; descriptio
 
 export const decks: Deck[] = [
   {
-    name: "Eternal Garden", archetype: "Lands", colors: "RGUW",
+    name: "Eternal Garden", archetype: "Prison", colors: "RGUW",
     description: 'Eternal Garden, or “Lands”, is a famous Legacy archetype that started seeing play with the printing of Life from the Loam. Without access to many of Magic: The Gathering’s earliest sets, the deck loses part of its oppressive prison power, but it remains playable thanks to alternative ways to lock down the combat step.',
     main: [[4,"Manabond"],[4,"Exploration"],[4,"Life from the Loam"],[1,"Crucible of Worlds"],[3,"Gamble"],[2,"Intuition"],[1,"Engineered Explosives"],[4,"Mishra's Factory"],[1,"Treetop Village"],[1,"Nantuko Monastery"],[4,"Rishadan Port"],[4,"Wasteland"],[4,"Tranquil Thicket"],[1,"Kor Haven"],[1,"Prahv, Spires of Order"],[2,"Quicksand"],[1,"Kher Keep"],[1,"Petrified Field"],[1,"Barbarian Ring"],[1,"Nomad Stadium"],[1,"Academy Ruins"],[3,"Mox Diamond"],[3,"Stomping Ground"],[1,"Temple Garden"],[3,"Breeding Pool"],[2,"Windswept Heath"],[2,"Wooded Foothills"]],
     side: [[4,"Leyline of the Void"],[1,"Pithing Needle"],[1,"Seismic Assault"],[3,"Krosan Grip"],[4,"Chalice of the Void"],[1,"Ray of Revelation"],[1,"Firebolt"]],
