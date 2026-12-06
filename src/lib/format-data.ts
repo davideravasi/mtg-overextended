@@ -51,7 +51,7 @@ export const decks: Deck[] = [
   },
   {
     name: "Painter", archetype: "Combo", colors: "URG", cover: "Painter's Servant",
-    main: [[3,"Painter's Servant"],[4,"Trinket Mage"],[2,"Engineered Explosives"],[2,"Grindstone"],[1,"Tormod's Crypt"],[3,"Vedalken Shackles"],[4,"Brainstorm"],[4,"Counterspell"],[2,"Mana Leak"],[3,"Muddle the Mixture"],[3,"Repeal"],[3,"Spell Snare"],[3,"Jace Baleren"],[1,"Academy Ruins"],[11,"Island"],[1,"Mountain"],[3,"Flooded Strand"],[3,"Polluted Delta"],[1,"Seat of the Synod"],[2,"Breeding Pool"],[1,"Steam Vents"]],
+    main: [[3,"Painter's Servant"],[4,"Trinket Mage"],[2,"Engineered Explosives"],[2,"Grindstone"],[1,"Tormod's Crypt"],[3,"Vedalken Shackles"],[4,"Accumulated Knowledge"],[4,"Counterspell"],[2,"Mana Leak"],[3,"Muddle the Mixture"],[3,"Repeal"],[3,"Spell Snare"],[3,"Jace Baleren"],[1,"Academy Ruins"],[11,"Island"],[1,"Mountain"],[3,"Flooded Strand"],[3,"Polluted Delta"],[1,"Seat of the Synod"],[2,"Breeding Pool"],[1,"Steam Vents"]],
     side: [[1,"Sower of Temptation"],[4,"Chill"],[2,"Spell Snare"],[3,"Firespout"],[1,"Threads of Disloyalty"],[1,"Meekstone"],[3,"Tormod's Crypt"]],
   },
 ];

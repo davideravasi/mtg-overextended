@@ -40,4 +40,4 @@
 
 - [x] Add Painter with the supplied list, Painter's Servant cover, first-print artwork, and card-type grouping.
 - [x] Verify totals and homepage-to-deck navigation on desktop and mobile.
-- [ ] Resolve Painter's four banned Brainstorms (awaiting the owner's replacement choice).
+- [x] Replace Painter's four banned Brainstorms with four Accumulated Knowledges.
