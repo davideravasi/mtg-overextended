@@ -25,18 +25,6 @@ const ext = "text-primary underline decoration-primary/40 underline-offset-4 hov
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-20 border-b border-border bg-background/85 backdrop-blur">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-          <a href="#top" className="font-display text-lg tracking-widest text-primary">OVEREXTENDED</a>
-          <div className="flex gap-4 text-sm sm:gap-7">
-            <a href="#format" className="hover:text-primary">Format</a>
-            <a href="#sets" className="hover:text-primary">Legal sets</a>
-            <a href="#banlist" className="hover:text-primary">Banlist</a>
-            <a href="#decks" className="hover:text-primary">Decks</a>
-          </div>
-        </nav>
-      </header>
-
       <section id="top" className="hero-bg relative overflow-hidden border-b border-border">
         <div className="mx-auto max-w-6xl px-5 py-24 text-center sm:py-32">
           <p className="mb-5 text-xs tracking-[0.4em] text-muted-foreground">TEMPEST · 1997 — EVENTIDE · 2008</p>
@@ -46,7 +34,7 @@ function Index() {
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <a href="#banlist" className="rounded-sm bg-primary px-6 py-3 font-display text-sm tracking-widest text-primary-foreground hover:opacity-90">VIEW BANLIST</a>
-            <a href="#decks" className="rounded-sm border border-primary/50 px-6 py-3 font-display text-sm tracking-widest text-primary hover:bg-primary/10">EXAMPLE DECKS</a>
+            <Link to="/decks" className="rounded-sm border border-primary/50 px-6 py-3 font-display text-sm tracking-widest text-primary hover:bg-primary/10">EXAMPLE DECKS</Link>
           </div>
         </div>
       </section>
@@ -119,16 +107,25 @@ function Index() {
 
         <section id="decks" className="border-t border-border py-20">
           <SectionTitle kicker="Get inspired" title="Example Decklists" />
-          <p className="-mt-6 mb-10 max-w-3xl text-lg text-muted-foreground">
-            For more ideas, browse the historic Extended metagames on MTGTop8: <a className={ext} href="https://mtgtop8.com/format?f=EX&meta=7&a=" target="_blank" rel="noreferrer">Tempest to Kamigawa</a> and <a className={ext} href="https://mtgtop8.com/format?f=EX&meta=23&a=" target="_blank" rel="noreferrer">Invasion to Lorwyn</a>.
-          </p>
-          <div className="grid gap-6 lg:grid-cols-3">{decks.map((d) => <DeckCard key={d.name} deck={d} />)}</div>
+          <div className="grid gap-5 md:grid-cols-3">
+            {decks.map((deck) => {
+              const featuredCard = deck.main[0]?.[1] ?? "";
+              return (
+                <div key={deck.name} className="flex items-center gap-5 rounded-sm border border-border bg-card p-5">
+                  <img src={img(featuredCard)} alt={featuredCard} loading="lazy" className="w-16 shrink-0 rounded-[4.5%] shadow-card" />
+                  <div>
+                    <p className="text-xs tracking-widest text-muted-foreground">{deck.archetype.toUpperCase()} · {deck.colors}</p>
+                    <h3 className="font-display text-xl text-primary">{deck.name}</h3>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <Link to="/decks" className="mt-8 inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3 font-display text-sm tracking-widest text-primary-foreground hover:opacity-90">
+            BROWSE THE DECKLISTS <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </section>
       </main>
-
-      <footer className="border-t border-border py-10 text-center text-sm text-muted-foreground">
-        Overextended is an unofficial fan format, not affiliated with Wizards of the Coast. Card images via Scryfall.
-      </footer>
     </div>
   );
 }
@@ -153,35 +150,5 @@ function SectionTitle({ kicker, title }: { kicker: string; title: string }) {
       <p className="mb-2 text-xs tracking-[0.35em] text-muted-foreground">{kicker.toUpperCase()}</p>
       <h2 className="font-display text-4xl text-gold sm:text-5xl">{title}</h2>
     </div>
-  );
-}
-
-function DeckCard({ deck }: { deck: Deck }) {
-  const [hover, setHover] = useState(deck.main[0]?.[1] ?? "");
-  const total = (l: [number, string][]) => l.reduce((a, [n]) => a + n, 0);
-  return (
-    <article className="flex flex-col rounded-sm border border-border bg-card">
-      <div className="flex items-center gap-4 border-b border-border p-5">
-        <img src={img(hover)} alt={hover} loading="lazy" className="w-20 shrink-0 rounded-[4.5%] shadow-card" />
-        <div className="min-w-0">
-          <p className="text-xs tracking-widest text-muted-foreground">{deck.archetype.toUpperCase()} · {deck.colors}</p>
-          <h3 className="font-display text-2xl text-primary">{deck.name}</h3>
-        </div>
-      </div>
-      <div className="grid gap-5 p-5 text-sm">
-        {([["Main deck", deck.main], ["Sideboard", deck.side]] as const).map(([label, list]) => (
-          <div key={label}>
-            <p className="mb-2 text-xs tracking-widest text-muted-foreground">{label.toUpperCase()} ({total(list)})</p>
-            <ul className="space-y-0.5">
-              {list.map(([n, c]) => (
-                <li key={c} onMouseEnter={() => setHover(c)}>
-                  <a href={link(c)} target="_blank" rel="noreferrer" className="hover:text-primary"><span className="inline-block w-6 text-muted-foreground">{n}</span>{c}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </article>
   );
 }
