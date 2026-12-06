@@ -23,7 +23,7 @@ export function DeckWidget() {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
 
   const deck = decks.find((item) => item.name === selectedName) ?? firstDeck;
-  const coverCard = deck.main[0]?.[1] ?? "";
+  const coverCard = deck.cover ?? deck.main[0]?.[1] ?? "";
 
   function selectDeck(nextDeck: Deck) {
     setSelectedName(nextDeck.name);

@@ -18,6 +18,19 @@ describe("deck cover", () => {
     expect(cover).toHaveAttribute("alt", "Manabond");
   });
 
+  it("uses Aluren as the Aluren deck's cover and keeps it while cards are hovered", () => {
+    render(<DeckWidget />);
+    fireEvent.click(screen.getByRole("button", { name: /Aluren/ }));
+    const cover = screen.getByRole("img", { name: "Aluren" });
+    expect(cover).toHaveAttribute("src", cardImages["Aluren"]);
+    const card = screen.getAllByRole("link", { name: "Intuition — view on Scryfall" }).at(-1);
+    if (!card) throw new Error("Intuition card missing");
+    fireEvent.mouseEnter(card);
+    fireEvent.focus(card);
+    expect(cover).toHaveAttribute("src", cardImages["Aluren"]);
+    expect(cover).toHaveAttribute("alt", "Aluren");
+  });
+
   it("keeps Manabond as Eternal Garden's cover when main-deck and sideboard text links are hovered", () => {
     render(<DeckWidget />);
     fireEvent.click(screen.getByRole("button", { name: /Eternal Garden/ }));

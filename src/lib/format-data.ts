@@ -22,7 +22,7 @@ export const legalSets: { block: string; sets: { name: string; code: string; scr
   { block: "Extras", sets: [{ name: "Judge Gift Cards 2005", code: "star", scryfallCode: "j05" }] },
 ];
 
-export type Deck = { name: string; archetype: string; colors: string; description?: string; main: [number, string][]; side: [number, string][] };
+export type Deck = { name: string; archetype: string; colors: string; description?: string; cover?: string; main: [number, string][]; side: [number, string][] };
 
 export const decks: Deck[] = [
   {
@@ -32,7 +32,7 @@ export const decks: Deck[] = [
     side: [[4,"Leyline of the Void"],[1,"Pithing Needle"],[1,"Seismic Assault"],[3,"Krosan Grip"],[4,"Chalice of the Void"],[1,"Ray of Revelation"],[1,"Firebolt"]],
   },
   {
-    name: "Aluren", archetype: "Combo", colors: "UGB",
+    name: "Aluren", archetype: "Combo", colors: "UGB", cover: "Aluren",
     description: "Aluren is a blue-green-black combo deck built around the card of the same name. The goal is to get Aluren into play with Cavern Harpy, Man-o'-War and Spike Feeder in hand. In Overextended, Vampiric Tutor, Brainstorm and Intuition help the deck find its key pieces.",
     main: [[4,"Breeding Pool"],[1,"Overgrown Tomb"],[4,"Forest"],[4,"Havenwood Battleground"],[3,"Island"],[4,"Polluted Delta"],[1,"Swamp"],[2,"Yavimaya Coast"],[1,"Auriok Champion"],[4,"Birds of Paradise"],[3,"Cavern Harpy"],[1,"Cloud of Faeries"],[1,"Eternal Witness"],[3,"Raven Familiar"],[4,"Wall of Blossoms"],[4,"Brainstorm"],[4,"Intuition"],[4,"Cabal Therapy"],[4,"Living Wish"],[4,"Aluren"]],
     side: [[1,"Auriok Champion"],[1,"Cavern Harpy"],[3,"Eternal Witness"],[1,"Genesis"],[1,"Gilded Drake"],[1,"Maggot Carrier"],[1,"Masticore"],[1,"Raven Familiar"],[1,"Stern Proctor"],[4,"Pernicious Deed"]],
