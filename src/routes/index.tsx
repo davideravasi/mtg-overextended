@@ -79,6 +79,7 @@ function Index() {
                 <Rule>Lightning Bolt</Rule>
                 <Rule>Hydroblast/Pyroblast — Blue/Red Elemental Blast</Rule>
               </ul>
+              <p>That is the format's unique selling point: without these staples, games play out very differently from any other card pool.</p>
             </Block>
             <Block title="Design philosophy">
               <p>A format with a similar card pool already exists — formerly named <a className={ext} href="https://classiclegacymtg.com/" target="_blank" rel="noreferrer">Classic Legacy</a> — but Overextended follows the design philosophy behind <a className={ext} href="https://premodernmagic.com/" target="_blank" rel="noreferrer">Premodern</a>.</p>
