@@ -174,7 +174,11 @@ section[id] { scroll-margin-top: 4rem; }
 }
 
 .format-wordmark-initial {
-  font-family: var(--font-wordmark-initial);
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  object-fit: contain;
+  vertical-align: -0.06em;
 }
 
 .format-wordmark-stretched {

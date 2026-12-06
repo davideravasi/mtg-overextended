@@ -5,6 +5,7 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks, legalSets } from "@/lib/format-data";
 import formatCover from "@/assets/overextended-first-print-artwork-mosaic.webp.asset.json";
 import mobileFormatCover from "@/assets/overextended-artwork-mosaic-mobile.webp.asset.json";
+import fireLogo from "@/assets/overextended-fire-o-logo.png.asset.json";
 
 const socialCoverUrl = `https://overextended-deck-compass.lovable.app${formatCover.url}`;
 
@@ -35,7 +36,7 @@ function Index() {
         <div className="mx-auto max-w-6xl px-5 py-14 sm:py-16">
           <p className="mb-5 text-xs tracking-[0.4em] text-muted-foreground">TEMPEST · 1997 — EVENTIDE · 2008</p>
           <h1 aria-label="Overextended" className="format-wordmark font-display text-[30px] text-foreground sm:text-6xl lg:text-7xl">
-            <span aria-hidden="true"><span className="format-wordmark-initial">O</span>ver</span>
+            <span aria-hidden="true"><img src={fireLogo.url} alt="" width={544} height={544} className="format-wordmark-initial" />ver</span>
             <span aria-hidden="true" className="format-wordmark-extension">
               <span className="format-wordmark-stretched">extended</span>
               <svg className="format-wordmark-divider" viewBox="0 0 480 36" fill="none" aria-hidden="true" focusable="false">
