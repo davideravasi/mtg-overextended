@@ -45,7 +45,7 @@ export const decks: Deck[] = [
   },
   {
     name: "Merfolk", archetype: "Tempo", colors: "U", cover: "Lord of Atlantis",
-    main: [[3,"Back to Basics"],[4,"Ponder"],[4,"Cursecatcher"],[4,"Daze"],[4,"Counterspell"],[12,"Island"],[4,"Lord of Atlantis"],[4,"Merrow Reejerey"],[4,"Polluted Delta"],[4,"Silvergill Adept"],[4,"Stifle"],[3,"Tidal Warrior"],[1,"Tidings"],[1,"Kira, Great Glass-Spinner"],[1,"Riptide Pilferer"],[4,"Wasteland"]],
+    main: [[3,"Back to Basics"],[4,"Ponder"],[4,"Cursecatcher"],[4,"Daze"],[4,"Counterspell"],[12,"Island"],[4,"Lord of Atlantis"],[4,"Merrow Reejerey"],[4,"Polluted Delta"],[4,"Silvergill Adept"],[4,"Stifle"],[2,"Tidal Warrior"],[1,"Tidings"],[1,"Kira, Great Glass-Spinner"],[1,"Riptide Pilferer"],[4,"Wasteland"]],
     side: [[1,"Back to Basics"],[2,"Engineered Explosives"],[1,"Mirrorweave"],[2,"Pithing Needle"],[4,"Psionic Blast"],[1,"Tormod's Crypt"],[4,"Thorn of Amethyst"]],
   },
 ];

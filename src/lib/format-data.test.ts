@@ -48,10 +48,10 @@ test("Enduring Ideal preserves the supplied 15-card sideboard", () => {
 });
 
 
-test("Merfolk preserves the supplied 61-card main deck", () => {
+test("Merfolk has 60 main-deck cards with two Tidal Warriors", () => {
   const deck = findDeckBySlug("merfolk");
-  expect(deck?.main).toEqual([[3,"Back to Basics"],[4,"Ponder"],[4,"Cursecatcher"],[4,"Daze"],[4,"Counterspell"],[12,"Island"],[4,"Lord of Atlantis"],[4,"Merrow Reejerey"],[4,"Polluted Delta"],[4,"Silvergill Adept"],[4,"Stifle"],[3,"Tidal Warrior"],[1,"Tidings"],[1,"Kira, Great Glass-Spinner"],[1,"Riptide Pilferer"],[4,"Wasteland"]]);
-  expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(61);
+  expect(deck?.main).toEqual([[3,"Back to Basics"],[4,"Ponder"],[4,"Cursecatcher"],[4,"Daze"],[4,"Counterspell"],[12,"Island"],[4,"Lord of Atlantis"],[4,"Merrow Reejerey"],[4,"Polluted Delta"],[4,"Silvergill Adept"],[4,"Stifle"],[2,"Tidal Warrior"],[1,"Tidings"],[1,"Kira, Great Glass-Spinner"],[1,"Riptide Pilferer"],[4,"Wasteland"]]);
+  expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
 });
 
 test("Merfolk preserves the supplied 15-card sideboard with Tormod's Crypt", () => {
