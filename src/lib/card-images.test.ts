@@ -2,6 +2,34 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks } from "@/lib/format-data";
 
 const firstPrintingIds: Record<string, string> = {
+  "Orim's Chant": "055afa78-b969-498f-a3ad-c792426e5ee6", // PLS
+  "Seething Song": "9213d580-7953-455f-abbe-99d3db2705cf", // MRD
+  "Lotus Bloom": "73127ee0-9a0c-48fa-9c60-b4c600ace8f7", // TSP
+  "Tinder Farm": "989b5901-aeb0-4a48-8c53-3b0ec0e0deba", // INV
+  "Pentad Prism": "672b9b16-daef-44e6-9a3a-cfd9f3c78bc7", // 5DN
+  "Burning Wish": "1c9b692a-e832-4612-a6ec-93b52f6a0410", // JUD
+  "Enduring Ideal": "7dc7091e-0c98-434d-9190-dcab813d3e14", // SOK
+  "Ancient Spring": "004eefa4-947b-45fc-b45c-5263bfd763bc", // INV
+  "Sacred Foundry": "168ef687-5797-4b45-b75b-393d8117cebd", // RAV
+  "Form of the Dragon": "2058bcb4-50ac-4323-ab49-3b80a5891894", // SCG
+  "Sulfur Vent": "22c66ed6-55fb-4c65-aac4-26d9cc3053b8", // INV
+  "Solitary Confinement": "e7a8eb7a-eb3f-405e-8f44-d8ea64d76386", // JUD
+  "Godless Shrine": "be010c2f-06db-47e3-80bd-df3f2a21ca34", // GPT
+  "Dovescape": "b6e3d6e6-ac17-4d73-acac-089442de4af6", // DIS
+  "Boseiju, Who Shelters All": "0180d9a8-992c-4d55-8ac4-33a587786993", // CHK
+  "City of Brass": "f4e32327-380d-471e-813b-4c27477787ce", // ARN
+  "Honden of Seeing Winds": "ad732186-eeb9-4edb-a17a-51f8bac71802", // CHK
+  "Mikokoro, Center of the Sea": "7ef72797-328e-4303-8ffb-9686086648b8", // SOK
+  "Plains": "b1623d57-4729-4796-b3f7-f1837a05c6ed", // LEA
+  "Sphere of Law": "f3451ddf-efec-474b-884c-64288e5552d2", // ODY
+  "Tormod's Crypt": "0f9668ba-d26d-4484-b4b8-6fb91fbfb617", // DRK
+  "Cranial Extraction": "a8cad7a3-777e-4c84-b404-5f504844ab3b", // CHK
+  "Vindicate": "2a1bfefd-dae8-49e9-9d56-cc852e3dc93b", // APC
+  "Pyroclasm": "88040748-ad76-4b9a-bd4e-87e5980e9816", // ICE
+  "Morningtide": "a62e17a7-3602-45af-bdb6-fa5f2a9f1155", // TOR
+  "Shatterstorm": "0987461a-45c0-4956-8627-cd27a7e038d0", // ATQ
+  "Scroll Rack": "5f7346d8-1aef-4618-88e6-74bd8865e0f3", // TMP
+
   "Overgrown Tomb": "fce07335-cc78-4683-b2f0-9c98a06ea1d8",
   "Forest": "6f1c8cb0-38eb-408b-94e8-16db83999b3b",
   "Havenwood Battleground": "9028f200-80dd-4c53-877f-ea380ff417cb",
@@ -116,7 +144,7 @@ test("every decklist image uses the card's first paper printing", () => {
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(58);
+  expect(deckCardNames).toHaveLength(85);
   for (const name of deckCardNames) {
     const id = firstPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();

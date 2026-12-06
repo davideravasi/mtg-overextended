@@ -17,7 +17,7 @@ export const Route = createFileRoute("/decks")({
       { property: "og:title", content: "Example Decklists — Overextended MTG" },
       {
         property: "og:description",
-        content: "Browse Eternal Garden and Aluren in visual or text decklist views.",
+        content: "Browse Eternal Garden, Aluren, and Enduring Ideal in visual or text decklist views.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

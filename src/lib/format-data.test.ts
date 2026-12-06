@@ -8,8 +8,8 @@ test("deck slugs are URL-friendly and resolve back to their deck", () => {
   expect(findDeckBySlug(undefined)).toBeUndefined();
 });
 
-test("example decks contain only the refined Eternal Garden and Aluren lists", () => {
-  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren"]);
+test("example decks contain the three owner-supplied lists", () => {
+  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal"]);
 });
 
 test("Eternal Garden preserves the supplied main deck with Kor Haven and Prahv, Spires of Order", () => {
@@ -32,4 +32,17 @@ test("Aluren has 60 main-deck and 15 sideboard cards", () => {
   const deck = decks.find((item) => item.name === "Aluren");
   expect(deck?.main.reduce((t, [q]) => t + q, 0)).toBe(60);
   expect(deck?.side.reduce((t, [q]) => t + q, 0)).toBe(15);
+});
+
+test("Enduring Ideal preserves the supplied main deck with four Scroll Racks replacing Top", () => {
+  const deck = findDeckBySlug("enduring-ideal");
+  expect(deck?.main).toEqual([[4, "Orim's Chant"], [4, "Seething Song"], [4, "Lotus Bloom"], [4, "Tinder Farm"], [4, "Windswept Heath"], [4, "Pentad Prism"], [4, "Burning Wish"], [4, "Scroll Rack"], [3, "Enduring Ideal"], [3, "Ancient Spring"], [3, "Sacred Foundry"], [3, "Form of the Dragon"], [3, "Sulfur Vent"], [3, "Solitary Confinement"], [2, "Godless Shrine"], [2, "Dovescape"], [1, "Pernicious Deed"], [1, "Boseiju, Who Shelters All"], [1, "City of Brass"], [1, "Honden of Seeing Winds"], [1, "Mikokoro, Center of the Sea"], [1, "Plains"]]);
+  expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
+  expect(deck?.cover).toBe("Enduring Ideal");
+});
+
+test("Enduring Ideal preserves the supplied 15-card sideboard", () => {
+  const deck = findDeckBySlug("enduring-ideal");
+  expect(deck?.side).toEqual([[1, "Enduring Ideal"], [4, "Leyline of the Void"], [3, "Sphere of Law"], [2, "Tormod's Crypt"], [1, "Cranial Extraction"], [1, "Vindicate"], [1, "Pyroclasm"], [1, "Morningtide"], [1, "Shatterstorm"]]);
+  expect(deck?.side.reduce((total, [quantity]) => total + quantity, 0)).toBe(15);
 });

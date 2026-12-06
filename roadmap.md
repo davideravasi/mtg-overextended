@@ -1,8 +1,12 @@
 # Roadmap
 
+- [x] Add Enduring Ideal with its supplied 60-card main deck, 15-card sideboard, description, and Enduring Ideal cover.
+- [x] Replace the four Sensei's Divining Tops with four Scroll Racks.
+- [x] Verify first-print artwork, card grouping, and homepage-to-deck navigation.
+
 - [x] Add Eternal Garden with first-printing images, card types, and its description.
 - [x] Use two Kor Havens and verify the 60-card main deck and 15-card sideboard.
-- [ ] Confirm the owner's choice for Glacial Chasm, Misty Rainforest, and Mindbreak Trap (awaiting clarification; deck list preserved, legal sets unchanged).
+- [x] Replace Glacial Chasm, Misty Rainforest, and Mindbreak Trap with the owner's chosen legal cards.
 - [x] Test deck quantities, printing links, and the deck page on desktop and mobile.
 
 - [x] Pack visual decklists into card-type groups and piles of at most four cards.
