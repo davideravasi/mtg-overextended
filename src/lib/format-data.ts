@@ -33,8 +33,8 @@ export const decks: Deck[] = [
   },
   {
     name: "Aluren", archetype: "Combo", colors: "UGB", cover: "Aluren",
-    description: "Aluren is a blue-green-black combo deck built around the card of the same name. The goal is to get Aluren into play with Cavern Harpy, Man-o'-War and Spike Feeder in hand. In Overextended, Vampiric Tutor, Brainstorm and Intuition help the deck find its key pieces.",
-    main: [[4,"Breeding Pool"],[1,"Overgrown Tomb"],[4,"Forest"],[4,"Havenwood Battleground"],[3,"Island"],[4,"Polluted Delta"],[1,"Swamp"],[2,"Yavimaya Coast"],[1,"Auriok Champion"],[4,"Birds of Paradise"],[3,"Cavern Harpy"],[1,"Cloud of Faeries"],[1,"Eternal Witness"],[3,"Raven Familiar"],[4,"Wall of Blossoms"],[4,"Brainstorm"],[4,"Intuition"],[4,"Cabal Therapy"],[4,"Living Wish"],[4,"Aluren"]],
+    description: "Aluren is a blue-green-black combo deck built around the card of the same name. The goal is to get Aluren into play with Cavern Harpy, Man-o'-War and Spike Feeder in hand. In Overextended, Vampiric Tutor and Intuition help the deck find its key pieces.",
+    main: [[4,"Breeding Pool"],[1,"Overgrown Tomb"],[4,"Forest"],[4,"Havenwood Battleground"],[3,"Island"],[4,"Polluted Delta"],[1,"Swamp"],[2,"Yavimaya Coast"],[1,"Auriok Champion"],[4,"Birds of Paradise"],[3,"Cavern Harpy"],[1,"Cloud of Faeries"],[1,"Eternal Witness"],[3,"Raven Familiar"],[4,"Wall of Blossoms"],[4,"Ponder"],[4,"Intuition"],[4,"Cabal Therapy"],[4,"Living Wish"],[4,"Aluren"]],
     side: [[1,"Auriok Champion"],[1,"Cavern Harpy"],[3,"Eternal Witness"],[1,"Genesis"],[1,"Gilded Drake"],[1,"Maggot Carrier"],[1,"Masticore"],[1,"Raven Familiar"],[1,"Stern Proctor"],[4,"Pernicious Deed"]],
   },
   {
@@ -60,7 +60,7 @@ export const cardTypeOrder: CardType[] = ["Creatures", "Instants", "Sorceries", 
 
 const typeGroups: Record<CardType, string[]> = {
   Creatures: ["Auriok Champion", "Birds of Paradise", "Cavern Harpy", "Cloud of Faeries", "Eternal Witness", "Raven Familiar", "Wall of Blossoms", "Genesis", "Gilded Drake", "Maggot Carrier", "Stern Proctor", "Arcbound Ravager", "Atog", "Blistering Firecat", "Disciple of the Vault", "Flametongue Kavu", "Frogmite", "Grim Lavamancer", "Keldon Marauders", "Myr Enforcer", "Psychatog", "Ravenous Baloth", "Somber Hoverguard", "Spark Elemental"],
-  Instants: ["Brainstorm", "Intuition", "Krosan Grip", "Ray of Revelation", "Accumulated Knowledge", "Coffin Purge", "Counterspell", "Cunning Wish", "Echoing Truth", "Fact or Fiction", "Incinerate", "Lava Dart", "Mana Leak", "Moment's Peace", "Shatter", "Smother"],
+  Instants: ["Brainstorm", "Ponder", "Intuition", "Krosan Grip", "Ray of Revelation", "Accumulated Knowledge", "Coffin Purge", "Counterspell", "Cunning Wish", "Echoing Truth", "Fact or Fiction", "Incinerate", "Lava Dart", "Mana Leak", "Moment's Peace", "Shatter", "Smother"],
   Sorceries: ["Cabal Therapy", "Living Wish", "Life from the Loam", "Gamble", "Chainer's Edict", "Deep Analysis", "Duress", "Firebolt", "Haunting Echoes", "Molten Rain", "Rift Bolt", "Thoughtcast"],
   Enchantments: ["Aluren", "Manabond", "Exploration", "Leyline of the Void", "Seismic Assault", "Pernicious Deed", "Seal of Fire", "Sulfuric Vortex"],
   Artifacts: ["Masticore", "Crucible of Worlds", "Mox Diamond", "Chalice of the Void", "Chromatic Sphere", "Cranial Plating", "Engineered Explosives", "Pithing Needle", "Welding Jar"],

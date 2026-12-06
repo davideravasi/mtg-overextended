@@ -22,6 +22,7 @@ const firstPrintingIds: Record<string, string> = {
   "Masticore": "908a2215-7231-43a4-8fec-5d1e4233c028",
   "Stern Proctor": "7042fdc8-e2dd-4f9a-97b9-00d95c9eae74",
   "Brainstorm": "8d42d7aa-7f53-4cfc-842a-086aab2448d1",
+  "Ponder": "ba6b6fc5-5077-4812-b8e9-906783dbaf67", // LRW
   "Manabond": "212ca7e7-5ba3-4da7-a2f0-16c721004bac", // EXO
   "Exploration": "2f09e451-0246-45a2-8bfd-07d3c65ddfe6", // USG
   "Life from the Loam": "7ac16d09-8bc7-407c-a757-666f4707bc90", // RAV
