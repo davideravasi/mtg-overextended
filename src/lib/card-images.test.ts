@@ -74,6 +74,19 @@ test("every decklist image uses the card's first paper printing", () => {
   }
 });
 
+test("newly banned cards are listed and shown with their first paper printing", () => {
+  const firstPrintings: Record<string, string> = {
+    "Academy Rector": "4367bc78-0912-4abd-8edd-bc792558d01a", // Urza's Destiny
+    "Aether Vial": "741c479b-5e92-4837-9673-9bc72aa11d26", // Darksteel
+    Brainstorm: "8d42d7aa-7f53-4cfc-842a-086aab2448d1", // Ice Age
+  };
+  for (const [name, id] of Object.entries(firstPrintings)) {
+    expect(bannedCards, name).toContain(name);
+    expect(cardImages[name], name).toContain(id);
+    expect(cardLink(name), name).toBe(`https://scryfall.com/card/${id}`);
+  }
+});
+
 test("deck image updates preserve the explicitly selected banlist printings", () => {
   expect(cardImages["Dark Ritual"]).toContain("bf4708e8-2149-4990-987c-2ea55fc6c508");
   expect(cardImages["Flash"]).toContain("f4e2f44d-74a9-4635-bf10-bf4cf179cab5");
