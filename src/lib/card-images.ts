@@ -1,6 +1,7 @@
 // Direct Scryfall image URLs (avoid hitting the rate-limited API per image).
 // Decklist cards use their first paper printing; banlist-specific art choices stay pinned.
 export const cardImages: Record<string, string> = {
+  "Thwart": "https://cards.scryfall.io/normal/front/c/1/c12a0717-e9ea-4be3-a29f-179671ed4489.jpg", // MMQ
   "Painter's Servant": "https://cards.scryfall.io/normal/front/b/e/be407a81-b25a-4e5d-845e-be0cc0d18db8.jpg", // SHM
   "Trinket Mage": "https://cards.scryfall.io/normal/front/4/c/4c5a41ab-1840-4abb-a8bb-f0b1e7d1b450.jpg", // 5DN
   "Grindstone": "https://cards.scryfall.io/normal/front/f/4/f4459187-de64-456f-bb66-56dea40d5c3e.jpg", // TMP

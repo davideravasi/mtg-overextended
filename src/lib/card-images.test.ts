@@ -2,6 +2,7 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks } from "@/lib/format-data";
 
 const firstPrintingIds: Record<string, string> = {
+  "Thwart": "c12a0717-e9ea-4be3-a29f-179671ed4489", // MMQ
   "Painter's Servant": "be407a81-b25a-4e5d-845e-be0cc0d18db8", // SHM
   "Trinket Mage": "4c5a41ab-1840-4abb-a8bb-f0b1e7d1b450", // 5DN
   "Grindstone": "f4459187-de64-456f-bb66-56dea40d5c3e", // TMP
