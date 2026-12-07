@@ -152,9 +152,9 @@ test("Welder Midrange preserves the approved 60-card main deck and Goblin Welder
   expect(deck?.archetype).toBe("Midrange");
 });
 
-test("Welder Midrange preserves the supplied 15-card sideboard with corrected names", () => {
+test("Welder Midrange replaces one Blood Moon and one Pithing Needle with two Chokes", () => {
   const deck = findDeckBySlug("welder-midrange");
-  expect(deck?.side).toEqual([[3, "Blood Moon"], [3, "Pithing Needle"], [2, "Tormod's Crypt"], [2, "Sun Droplet"], [2, "Pyroclasm"], [1, "Compost"], [1, "Viridian Shaman"], [1, "Ensnaring Bridge"]]);
+  expect(deck?.side).toEqual([[2, "Blood Moon"], [2, "Pithing Needle"], [2, "Choke"], [2, "Tormod's Crypt"], [2, "Sun Droplet"], [2, "Pyroclasm"], [1, "Compost"], [1, "Viridian Shaman"], [1, "Ensnaring Bridge"]]);
   expect(deck?.side.reduce((total, [quantity]) => total + quantity, 0)).toBe(15);
 });
 
@@ -164,7 +164,7 @@ test("Welder Midrange cards have their correct visual grouping", () => {
   for (const name of ["Chord of Calling"]) expect(cardTypes[name], name).toBe("Instants");
   for (const name of ["Mulch"]) expect(cardTypes[name], name).toBe("Sorceries");
   for (const name of ["Yavimaya Hollow", "Karplusan Forest"]) expect(cardTypes[name], name).toBe("Lands");
-  for (const name of ["Blood Moon", "Compost"]) expect(cardTypes[name], name).toBe("Enchantments");
+  for (const name of ["Choke", "Blood Moon", "Compost"]) expect(cardTypes[name], name).toBe("Enchantments");
 });
 
 

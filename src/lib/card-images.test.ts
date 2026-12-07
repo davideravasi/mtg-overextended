@@ -2,6 +2,7 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks } from "@/lib/format-data";
 
 const firstPrintingIds: Record<string, string> = {
+  "Choke": "e2f85205-3c4f-4411-b09c-d1271be56dde", // TMP
   "Wall of Roots": "aeb151d2-c313-44d2-972e-33487f070c23", // MIR
   "Goblin Welder": "6171e136-1167-4329-acb2-6853d3a814e5", // ULG
   "Myr Servitor": "06127e05-d1d6-4dd5-90e1-a93e3a51b1b0", // 5DN
@@ -205,7 +206,7 @@ test("every decklist image uses its first printing or owner-approved artwork", (
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(143);
+  expect(deckCardNames).toHaveLength(144);
   for (const name of deckCardNames) {
     const id = selectedDeckPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();

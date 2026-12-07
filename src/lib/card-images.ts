@@ -1,6 +1,7 @@
 // Direct Scryfall image URLs (avoid hitting the rate-limited API per image).
 // Decklist cards use their first paper printing; banlist-specific art choices stay pinned.
 const cardPrintingIds: Record<string, string> = {
+  "Choke": "e2f85205-3c4f-4411-b09c-d1271be56dde", // TMP
   "Wall of Roots": "aeb151d2-c313-44d2-972e-33487f070c23", // MIR
   "Goblin Welder": "6171e136-1167-4329-acb2-6853d3a814e5", // ULG
   "Myr Servitor": "06127e05-d1d6-4dd5-90e1-a93e3a51b1b0", // 5DN
