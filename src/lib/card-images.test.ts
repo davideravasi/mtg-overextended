@@ -5,7 +5,7 @@ const firstPrintingIds: Record<string, string> = {
   "Wall of Roots": "aeb151d2-c313-44d2-972e-33487f070c23", // MIR
   "Goblin Welder": "6171e136-1167-4329-acb2-6853d3a814e5", // ULG
   "Myr Servitor": "06127e05-d1d6-4dd5-90e1-a93e3a51b1b0", // 5DN
-  "Quirion Ranger": "56efe72c-6d7f-44f6-ac74-01af9305c4b6", // VIS
+  "Scryb Ranger": "3aacabde-f5ec-4519-895d-17f5e48746ee", // TSP
   "Llanowar Elves": "d4f1cc9e-4f99-4c26-ac1b-8ef069fa8ceb", // LEA
   "Razormane Masticore": "b81dbdc0-dffe-4c10-9e81-d66a77eb6c49", // 5DN
   "Solemn Simulacrum": "00f9955f-a522-47bf-b064-92dd21a76b18", // MRD
