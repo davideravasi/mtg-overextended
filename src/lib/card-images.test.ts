@@ -260,3 +260,17 @@ test("banned Brainstorm uses the selected Mercadian Masques art and matching lin
   expect(cardImages["Brainstorm"]).toBe("https://cards.scryfall.io/normal/front/9/f/9ff71d13-c4b7-4125-ab10-db4abbb7a074.jpg");
   expect(cardLink("Brainstorm")).toBe("https://scryfall.com/card/9ff71d13-c4b7-4125-ab10-db4abbb7a074");
 });
+
+test("banned City of Traitors and Dread Return use their first printings and matching links", () => {
+  expect(bannedCards.filter((name) => name === "City of Traitors")).toHaveLength(1);
+  expect(bannedCards.filter((name) => name === "Dread Return")).toHaveLength(1);
+  expect(cardImages["City of Traitors"]).toBe("https://cards.scryfall.io/normal/front/a/7/a7a8b6b8-b95f-4014-b17a-a6d44d965995.jpg");
+  expect(cardLink("City of Traitors")).toBe("https://scryfall.com/card/a7a8b6b8-b95f-4014-b17a-a6d44d965995");
+  expect(cardImages["Dread Return"]).toBe("https://cards.scryfall.io/normal/front/d/7/d7e304fc-0ace-459e-8d2f-376f1899639c.jpg");
+  expect(cardLink("Dread Return")).toBe("https://scryfall.com/card/d7e304fc-0ace-459e-8d2f-376f1899639c");
+});
+
+test("Hypergenesis is no longer banned", () => {
+  expect(bannedCards).not.toContain("Hypergenesis");
+  expect(cardImages["Hypergenesis"]).toBeUndefined();
+});

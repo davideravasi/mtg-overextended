@@ -1,6 +1,6 @@
 export const bannedCards = [
-  "Academy Rector", "Aether Vial", "Ancient Tomb", "Brainstorm", "Dark Ritual", "Disciple of the Vault", "Earthcraft", "Entomb", "Flash", "Frantic Search", "Gaea's Cradle", "Goblin Lackey",
-  "Goblin Recruiter", "Grim Monolith", "Gush", "Hermit Druid", "Hypergenesis", "Lotus Petal",
+  "Academy Rector", "Aether Vial", "Ancient Tomb", "Brainstorm", "City of Traitors", "Dark Ritual", "Disciple of the Vault", "Dread Return", "Earthcraft", "Entomb", "Flash", "Frantic Search", "Gaea's Cradle", "Goblin Lackey",
+  "Goblin Recruiter", "Grim Monolith", "Gush", "Hermit Druid", "Lotus Petal",
   "Memory Jar", "Mox Diamond", "Oath of Druids", "Replenish", "Sensei's Divining Top", "Serra's Sanctum",
   "Show and Tell", "Simian Spirit Guide", "Skullclamp", "Sol Ring", "Survival of the Fittest", "Time Spiral", "Tinker",
   "Tolarian Academy", "Windfall", "Yawgmoth's Bargain", "Yawgmoth's Will",

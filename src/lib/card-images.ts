@@ -127,6 +127,7 @@ const cardPrintingIds: Record<string, string> = {
   "Chainer's Edict": "014af391-3b4a-4aab-a3e9-f60e61016985",
   "Chalice of the Void": "1a02ca71-5e39-4a5f-aaba-a1e3e10a6a3e",
   "Chromatic Sphere": "920cd17f-9274-443e-906f-c9904f0658d5",
+  "City of Traitors": "a7a8b6b8-b95f-4014-b17a-a6d44d965995", // EXO
   "Coffin Purge": "541e06cb-5616-40b4-9d36-89471a795ac8",
   "Counterspell": "0df55e3f-14de-46ef-b6b1-616618724d9e",
   "Cranial Plating": "90ea95d0-9f95-462b-a080-22a5da7b2e97",
@@ -136,6 +137,7 @@ const cardPrintingIds: Record<string, string> = {
   "Darkwater Catacombs": "2583b941-6156-4c4b-a068-0d0ac75a3dd3",
   "Deep Analysis": "01e3c2e9-d8df-4a7a-be86-7be8c6254fa2",
   "Disciple of the Vault": "644359dc-3c4c-4291-876d-7390dc466877",
+  "Dread Return": "d7e304fc-0ace-459e-8d2f-376f1899639c", // TSP
   "Duress": "ca367f49-0f4a-4b7f-8104-851893fbcd8a",
   "Earthcraft": "9dda7531-82a1-4f49-8858-601ddbc6e2bc",
   "Echoing Truth": "4aefedd7-1bf5-4148-9084-d7d8f1138140",
@@ -155,7 +157,6 @@ const cardPrintingIds: Record<string, string> = {
   "Gush": "e755bbef-bf34-49c0-ae72-d70e3599de52",
   "Haunting Echoes": "aca4c571-48b8-4150-93f8-4cb5c8e797c4",
   "Hermit Druid": "3efc0622-ac2c-4722-ba05-961cc98c5940",
-  "Hypergenesis": "da4d6969-e579-4b28-a76b-5a99c7488f15",
   "Incinerate": "9c3f00af-010d-4485-b8b7-47400d99c496",
   "Island": "90a57c0e-fa61-45ef-955d-d296403967d5",
   "Keldon Marauders": "677c28db-34d2-4325-99d1-9b689753802f",
