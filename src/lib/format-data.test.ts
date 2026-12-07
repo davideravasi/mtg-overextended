@@ -9,7 +9,7 @@ test("deck slugs are URL-friendly and resolve back to their deck", () => {
 });
 
 test("example decks contain the owner-supplied lists", () => {
-  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter"]);
+  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter", "Welder Midrange"]);
 });
 
 test("Eternal Garden preserves the supplied main deck with Kor Haven and Prahv, Spires of Order", () => {
@@ -141,4 +141,28 @@ test("Painter replaces one main-deck Spell Snare with Cryptic Command", () => {
   expect(deck?.main.find(([, name]) => name === "Cryptic Command")).toEqual([1, "Cryptic Command"]);
   expect(deck?.side.find(([, name]) => name === "Spell Snare")).toEqual([2, "Spell Snare"]);
   expect(cardTypes["Cryptic Command"]).toBe("Instants");
+});
+
+
+test("Welder Midrange preserves the submitted 61-card main deck and Goblin Welder cover", () => {
+  const deck = findDeckBySlug("welder-midrange");
+  expect(deck?.main).toEqual([[4, "Birds of Paradise"], [4, "Wall of Roots"], [4, "Goblin Welder"], [4, "Myr Servitor"], [2, "Quirion Ranger"], [1, "Llanowar Elves"], [1, "Razormane Masticore"], [1, "Genesis"], [1, "Solemn Simulacrum"], [1, "Sundering Titan"], [1, "Platinum Angel"], [1, "Triskelavus"], [4, "Tangle Wire"], [2, "Trinisphere"], [2, "Smokestack"], [1, "Sword of Fire and Ice"], [4, "Chord of Calling"], [4, "Mulch"], [3, "Mountain"], [4, "Wooded Foothills"], [4, "Stomping Ground"], [1, "Yavimaya Hollow"], [2, "Karplusan Forest"], [5, "Forest"]]);
+  expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(61);
+  expect(deck?.cover).toBe("Goblin Welder");
+  expect(deck?.archetype).toBe("Midrange");
+});
+
+test("Welder Midrange preserves the supplied 15-card sideboard with corrected names", () => {
+  const deck = findDeckBySlug("welder-midrange");
+  expect(deck?.side).toEqual([[3, "Blood Moon"], [3, "Pithing Needle"], [2, "Tormod's Crypt"], [2, "Sun Droplet"], [2, "Pyroclasm"], [1, "Compost"], [1, "Viridian Shaman"], [1, "Ensnaring Bridge"]]);
+  expect(deck?.side.reduce((total, [quantity]) => total + quantity, 0)).toBe(15);
+});
+
+test("Welder Midrange cards have their correct visual grouping", () => {
+  for (const name of ["Wall of Roots", "Goblin Welder", "Myr Servitor", "Quirion Ranger", "Llanowar Elves", "Razormane Masticore", "Solemn Simulacrum", "Sundering Titan", "Platinum Angel", "Triskelavus", "Viridian Shaman"]) expect(cardTypes[name], name).toBe("Creatures");
+  for (const name of ["Tangle Wire", "Trinisphere", "Smokestack", "Sword of Fire and Ice", "Sun Droplet"]) expect(cardTypes[name], name).toBe("Artifacts");
+  for (const name of ["Chord of Calling"]) expect(cardTypes[name], name).toBe("Instants");
+  for (const name of ["Mulch"]) expect(cardTypes[name], name).toBe("Sorceries");
+  for (const name of ["Yavimaya Hollow", "Karplusan Forest"]) expect(cardTypes[name], name).toBe("Lands");
+  for (const name of ["Blood Moon", "Compost"]) expect(cardTypes[name], name).toBe("Enchantments");
 });

@@ -1,6 +1,29 @@
 // Direct Scryfall image URLs (avoid hitting the rate-limited API per image).
 // Decklist cards use their first paper printing; banlist-specific art choices stay pinned.
 const cardPrintingIds: Record<string, string> = {
+  "Wall of Roots": "aeb151d2-c313-44d2-972e-33487f070c23", // MIR
+  "Goblin Welder": "6171e136-1167-4329-acb2-6853d3a814e5", // ULG
+  "Myr Servitor": "06127e05-d1d6-4dd5-90e1-a93e3a51b1b0", // 5DN
+  "Quirion Ranger": "56efe72c-6d7f-44f6-ac74-01af9305c4b6", // VIS
+  "Llanowar Elves": "d4f1cc9e-4f99-4c26-ac1b-8ef069fa8ceb", // LEA
+  "Razormane Masticore": "b81dbdc0-dffe-4c10-9e81-d66a77eb6c49", // 5DN
+  "Solemn Simulacrum": "00f9955f-a522-47bf-b064-92dd21a76b18", // MRD
+  "Sundering Titan": "3e4bd552-e629-41a4-868f-d656187317b7", // DST
+  "Platinum Angel": "59bb5aee-b334-4c24-875b-56751d4add02", // MRD
+  "Triskelavus": "978d11e7-cfb7-41bf-bb98-deb79549a074", // TSP
+  "Tangle Wire": "ad62f313-8a8a-4ffa-ada2-b12b76288729", // NEM
+  "Trinisphere": "d465597a-362e-4bd0-b547-f11d8807e597", // DST
+  "Smokestack": "6a37ab2d-094f-431e-878f-93aef0360413", // USG
+  "Sword of Fire and Ice": "8eb613ee-8b8b-4a34-886c-6592b27672b3", // DST
+  "Chord of Calling": "e064174b-8f07-4fea-9eef-c3b5d0220b1a", // RAV
+  "Mulch": "4cf9e9a9-325a-4010-acb8-1406adcaeca9", // STH
+  "Yavimaya Hollow": "47dd5c4b-5972-43e1-ae2a-ebf275006458", // UDS
+  "Karplusan Forest": "ba6f1263-d598-49fb-b5f8-09f11822ebd0", // ICE
+  "Blood Moon": "78373616-e2d6-4ccf-998f-09f02bea45b4", // DRK
+  "Sun Droplet": "9bdd01de-2ac6-4393-ad53-d52df137bc08", // MRD
+  "Compost": "2523c403-0025-48c7-8ff1-e66ca27ee585", // UDS
+  "Viridian Shaman": "932bf583-efd3-42e9-8a7b-7b3fe07fbcf0", // MRD
+
   "Cryptic Command": "829e3d6e-5d7c-4cc4-a7a6-7cbf5a7442ba", // LRW
   "Thwart": "c12a0717-e9ea-4be3-a29f-179671ed4489", // MMQ
   "Painter's Servant": "be407a81-b25a-4e5d-845e-be0cc0d18db8", // SHM
