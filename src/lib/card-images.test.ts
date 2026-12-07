@@ -195,14 +195,19 @@ const firstPrintingIds: Record<string, string> = {
   "Welding Jar": "42b7b73b-4800-4fc7-9a5c-93e00ea88498",
 };
 
-test("every decklist image uses the card's first paper printing", () => {
+const selectedDeckPrintingIds: Record<string, string> = {
+  ...firstPrintingIds,
+  "Solemn Simulacrum": "246d2ce1-6926-4acc-810a-4894dc346b8b", // M12 owner-approved exception
+};
+
+test("every decklist image uses its first printing or owner-approved artwork", () => {
   const deckCardNames = [
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
   expect(deckCardNames).toHaveLength(143);
   for (const name of deckCardNames) {
-    const id = firstPrintingIds[name];
+    const id = selectedDeckPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();
     if (!id) continue;
     const expectedUrl = `https://cards.scryfall.io/normal/front/${id[0]}/${id[1]}/${id}.jpg`;
@@ -230,10 +235,10 @@ test("deck image updates preserve the explicitly selected banlist printings", ()
   expect(cardImages["Sol Ring"]).toContain("1a5b855b-f391-4963-a3d9-47880e084a7f");
 });
 
-test("deck links open the same first printing as the displayed card", () => {
+test("deck links open the same selected printing as the displayed card", () => {
   for (const name of new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, card]) => card)))) {
-    expect(firstPrintingIds[name], name).toBeDefined();
-    expect(cardLink(name), name).toBe(`https://scryfall.com/card/${firstPrintingIds[name]}`);
+    expect(selectedDeckPrintingIds[name], name).toBeDefined();
+    expect(cardLink(name), name).toBe(`https://scryfall.com/card/${selectedDeckPrintingIds[name]}`);
   }
 });
 
@@ -296,4 +301,10 @@ test("banned City of Traitors and Dread Return use their first printings and mat
 test("Hypergenesis is no longer banned", () => {
   expect(bannedCards).not.toContain("Hypergenesis");
   expect(cardImages["Hypergenesis"]).toBeUndefined();
+});
+
+
+test("Solemn Simulacrum uses the requested M12 artwork and matching link", () => {
+  expect(cardImages["Solemn Simulacrum"]).toBe("https://cards.scryfall.io/normal/front/2/4/246d2ce1-6926-4acc-810a-4894dc346b8b.jpg");
+  expect(cardLink("Solemn Simulacrum")).toBe("https://scryfall.com/card/246d2ce1-6926-4acc-810a-4894dc346b8b");
 });

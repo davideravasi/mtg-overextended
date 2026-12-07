@@ -144,10 +144,10 @@ test("Painter replaces one main-deck Spell Snare with Cryptic Command", () => {
 });
 
 
-test("Welder Midrange preserves the submitted 61-card main deck and Goblin Welder cover", () => {
+test("Welder Midrange preserves the approved 60-card main deck and Goblin Welder cover", () => {
   const deck = findDeckBySlug("welder-midrange");
-  expect(deck?.main).toEqual([[4, "Birds of Paradise"], [4, "Wall of Roots"], [4, "Goblin Welder"], [4, "Myr Servitor"], [2, "Scryb Ranger"], [1, "Llanowar Elves"], [1, "Razormane Masticore"], [1, "Genesis"], [1, "Solemn Simulacrum"], [1, "Sundering Titan"], [1, "Platinum Angel"], [1, "Triskelavus"], [4, "Tangle Wire"], [2, "Trinisphere"], [2, "Smokestack"], [1, "Sword of Fire and Ice"], [4, "Chord of Calling"], [4, "Mulch"], [3, "Mountain"], [4, "Wooded Foothills"], [4, "Stomping Ground"], [1, "Yavimaya Hollow"], [2, "Karplusan Forest"], [5, "Forest"]]);
-  expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(61);
+  expect(deck?.main).toEqual([[4, "Birds of Paradise"], [4, "Wall of Roots"], [4, "Goblin Welder"], [4, "Myr Servitor"], [1, "Scryb Ranger"], [1, "Llanowar Elves"], [1, "Razormane Masticore"], [1, "Genesis"], [1, "Solemn Simulacrum"], [1, "Sundering Titan"], [1, "Platinum Angel"], [1, "Triskelavus"], [4, "Tangle Wire"], [2, "Trinisphere"], [2, "Smokestack"], [1, "Sword of Fire and Ice"], [4, "Chord of Calling"], [4, "Mulch"], [3, "Mountain"], [4, "Wooded Foothills"], [4, "Stomping Ground"], [1, "Yavimaya Hollow"], [2, "Karplusan Forest"], [5, "Forest"]]);
+  expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
   expect(deck?.cover).toBe("Goblin Welder");
   expect(deck?.archetype).toBe("Midrange");
 });
@@ -168,8 +168,8 @@ test("Welder Midrange cards have their correct visual grouping", () => {
 });
 
 
-test("Welder Midrange replaces both Quirion Rangers with Scryb Rangers", () => {
+test("Welder Midrange keeps one Scryb Ranger and no Quirion Rangers", () => {
   const deck = findDeckBySlug("welder-midrange");
-  expect(deck?.main.find(([, name]) => name === "Scryb Ranger")).toEqual([2, "Scryb Ranger"]);
+  expect(deck?.main.find(([, name]) => name === "Scryb Ranger")).toEqual([1, "Scryb Ranger"]);
   expect(deck?.main.some(([, name]) => name === "Quirion Ranger")).toBe(false);
 });

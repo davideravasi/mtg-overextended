@@ -7,7 +7,7 @@ const cardPrintingIds: Record<string, string> = {
   "Scryb Ranger": "3aacabde-f5ec-4519-895d-17f5e48746ee", // TSP
   "Llanowar Elves": "d4f1cc9e-4f99-4c26-ac1b-8ef069fa8ceb", // LEA
   "Razormane Masticore": "b81dbdc0-dffe-4c10-9e81-d66a77eb6c49", // 5DN
-  "Solemn Simulacrum": "00f9955f-a522-47bf-b064-92dd21a76b18", // MRD
+  "Solemn Simulacrum": "246d2ce1-6926-4acc-810a-4894dc346b8b", // M12 (owner-selected artwork)
   "Sundering Titan": "3e4bd552-e629-41a4-868f-d656187317b7", // DST
   "Platinum Angel": "59bb5aee-b334-4c24-875b-56751d4add02", // MRD
   "Triskelavus": "978d11e7-cfb7-41bf-bb98-deb79549a074", // TSP

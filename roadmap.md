@@ -1,8 +1,9 @@
 # Roadmap
 
 - [x] Add Welder Midrange with the supplied list, description, Goblin Welder cover, first-print artwork, and correct card grouping.
-- [ ] Confirm the 61-card main deck with the owner: the typo heading was not counted; the individual entries total 61, including 19 lands.
+- [x] Remove one Scryb Ranger to finalize Welder Midrange at 60 main-deck cards and 15 sideboard cards.
 - [x] Replace the two Quirion Rangers with two Scryb Rangers using Time Spiral first-print artwork and matching links.
+- [x] Use the owner-requested M12 Solemn Simulacrum artwork and matching link.
 - [x] Verify deck totals, exact printing links, and homepage-to-deck navigation.
 
 - [x] Add Enduring Ideal with its supplied 60-card main deck, 15-card sideboard, description, and Enduring Ideal cover.
