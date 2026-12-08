@@ -120,6 +120,7 @@ const cardPrintingIds: Record<string, string> = {
   "Rishadan Port": "477a1f53-5cdf-4b45-b584-2e36b31a3fdb", // MMQ
   "Wasteland": "99ff731b-8399-40c8-b539-ba6ba5783771", // TMP
   "Tranquil Thicket": "afcb7cef-8aeb-4c84-88e9-6df17768e292", // ONS
+  "Maze of Ith": "42dcceee-2a47-4eaa-a6a3-2931b3d50244", // DRK (first printing)
   "Kor Haven": "3d5529ca-5c20-4dfd-8595-96d6dfa6debe", // NEM
   "Desert": "fb89de70-d0e6-49ec-8aa9-1d31d3df1646", // TSB (Time Spiral timeshifted)
   "Quicksand": "11370658-8d80-4d2f-afa5-ec6df6dee369", // VIS

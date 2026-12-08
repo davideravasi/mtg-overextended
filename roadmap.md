@@ -57,3 +57,5 @@
 - [x] Expand Extras to the twelve linked Judge promo sets, with matching Scryfall links and symbols.
 - [x] Update format summaries for Judge Gift Cards 1998–2009 and remove the outdated Lightning Bolt exclusion.
 - [x] Verify the legal-set list and links on desktop and mobile.
+
+- [x] Replace Eternal Garden’s Kor Haven, Petrified Field and Kher Keep with three Maze of Ith; verify first-print artwork, links and 60/15 totals.

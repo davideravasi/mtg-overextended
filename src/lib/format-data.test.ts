@@ -19,9 +19,9 @@ test("example decks contain the owner-supplied lists", () => {
   expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter", "Welder Midrange"]);
 });
 
-test("Eternal Garden preserves the supplied main deck with Kor Haven and Prahv, Spires of Order", () => {
+test("Eternal Garden preserves the approved main deck with three Maze of Ith", () => {
   const deck = decks.find((item) => item.name === "Eternal Garden");
-  expect(deck?.main).toEqual([[4,"Manabond"],[4,"Exploration"],[4,"Life from the Loam"],[1,"Crucible of Worlds"],[3,"Gamble"],[3,"Intuition"],[1,"Engineered Explosives"],[4,"Mishra's Factory"],[1,"Treetop Village"],[1,"Nantuko Monastery"],[4,"Rishadan Port"],[4,"Wasteland"],[4,"Tranquil Thicket"],[1,"Kor Haven"],[1,"Prahv, Spires of Order"],[2,"Quicksand"],[1,"Kher Keep"],[1,"Petrified Field"],[1,"Barbarian Ring"],[1,"Nomad Stadium"],[1,"Academy Ruins"],[1,"Mindslaver"],[1,"Ensnaring Bridge"],[3,"Stomping Ground"],[1,"Temple Garden"],[3,"Breeding Pool"],[2,"Windswept Heath"],[2,"Wooded Foothills"]]);
+  expect(deck?.main).toEqual([[4,"Manabond"],[4,"Exploration"],[4,"Life from the Loam"],[1,"Crucible of Worlds"],[3,"Gamble"],[3,"Intuition"],[1,"Engineered Explosives"],[4,"Mishra's Factory"],[1,"Treetop Village"],[1,"Nantuko Monastery"],[4,"Rishadan Port"],[4,"Wasteland"],[4,"Tranquil Thicket"],[3,"Maze of Ith"],[1,"Prahv, Spires of Order"],[2,"Quicksand"],[1,"Barbarian Ring"],[1,"Nomad Stadium"],[1,"Academy Ruins"],[1,"Mindslaver"],[1,"Ensnaring Bridge"],[3,"Stomping Ground"],[1,"Temple Garden"],[3,"Breeding Pool"],[2,"Windswept Heath"],[2,"Wooded Foothills"]]);
   expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
 });
 
@@ -179,4 +179,16 @@ test("Welder Midrange keeps one Scryb Ranger and no Quirion Rangers", () => {
   const deck = findDeckBySlug("welder-midrange");
   expect(deck?.main.find(([, name]) => name === "Scryb Ranger")).toEqual([1, "Scryb Ranger"]);
   expect(deck?.main.some(([, name]) => name === "Quirion Ranger")).toBe(false);
+});
+
+
+test("Eternal Garden replaces Kor Haven, Petrified Field and Kher Keep with three Maze of Ith", () => {
+  const deck = findDeckBySlug("eternal-garden");
+  expect(deck?.main.find(([, name]) => name === "Maze of Ith")).toEqual([3, "Maze of Ith"]);
+  for (const name of ["Kor Haven", "Petrified Field", "Kher Keep"]) {
+    expect(deck?.main.some(([, card]) => card === name)).toBe(false);
+  }
+  expect(cardTypes["Maze of Ith"]).toBe("Lands");
+  expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
+  expect(deck?.side.reduce((total, [quantity]) => total + quantity, 0)).toBe(15);
 });
