@@ -110,9 +110,9 @@ function Index() {
           <SectionTitle kicker="The card pool" title="Legal Sets" />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {legalSets.map((b) => (
-              <div key={b.block} className="rounded-sm border border-border bg-card p-5">
+              <div key={b.block} className={`rounded-sm border border-border bg-card p-5 ${b.block === "Extras" ? "sm:col-span-2 lg:col-span-3" : ""}`}>
                 <h3 className="mb-2 font-display text-sm tracking-widest text-primary">{b.block.toUpperCase()}</h3>
-                <ul className="space-y-2 text-base">
+                <ul className={b.block === "Extras" ? "grid gap-2 text-base sm:grid-cols-2 lg:grid-cols-3" : "space-y-2 text-base"}>
                   {b.sets.map((s) => (
                     <li key={s.scryfallCode ?? s.code}>
                       <a
