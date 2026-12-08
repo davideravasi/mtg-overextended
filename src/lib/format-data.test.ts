@@ -16,7 +16,7 @@ test("deck slugs are URL-friendly and resolve back to their deck", () => {
 });
 
 test("example decks contain the owner-supplied lists", () => {
-  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter", "Welder Midrange"]);
+  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter", "Welder Midrange", "Rock"]);
 });
 
 test("Eternal Garden preserves the approved main deck with three Maze of Ith", () => {
@@ -191,4 +191,26 @@ test("Eternal Garden replaces Kor Haven, Petrified Field and Kher Keep with thre
   expect(cardTypes["Maze of Ith"]).toBe("Lands");
   expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
   expect(deck?.side.reduce((total, [quantity]) => total + quantity, 0)).toBe(15);
+});
+
+
+test("Rock has the supplied main deck plus two Sakura-Tribe Elders", () => {
+  const deck = findDeckBySlug("rock");
+  expect(deck?.main).toEqual([[3, "Eternal Witness"], [2, "Sakura-Tribe Elder"], [2, "Kitchen Finks"], [1, "Deranged Hermit"], [1, "Withered Wretch"], [4, "Birds of Paradise"], [2, "Wall of Blossoms"], [1, "Kodama of the North Tree"], [2, "Vampiric Tutor"], [2, "Smother"], [4, "Cabal Therapy"], [2, "Thoughtseize"], [4, "Pernicious Deed"], [2, "Putrefy"], [1, "Regrowth"], [2, "Recurring Nightmare"], [2, "Scrabbling Claws"], [1, "Phyrexian Arena"], [4, "Treetop Village"], [4, "Overgrown Tomb"], [5, "Forest"], [4, "Swamp"], [1, "Twilight Mire"], [2, "Bloodstained Mire"], [1, "Volrath's Stronghold"], [1, "Dust Bowl"]]);
+  expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
+});
+
+test("Rock has the supplied sideboard plus one Naturalize", () => {
+  const deck = findDeckBySlug("rock");
+  expect(deck?.side).toEqual([[3, "Engineered Plague"], [2, "Cranial Extraction"], [2, "Kitchen Finks"], [1, "Withered Wretch"], [1, "Choke"], [1, "Diabolic Edict"], [2, "Pithing Needle"], [2, "Duress"], [1, "Naturalize"]]);
+  expect(deck?.side.reduce((total, [quantity]) => total + quantity, 0)).toBe(15);
+});
+
+test("Rock’s new cards have their correct visual grouping", () => {
+  for (const name of ["Sakura-Tribe Elder", "Kitchen Finks", "Deranged Hermit", "Withered Wretch", "Kodama of the North Tree"]) expect(cardTypes[name], name).toBe("Creatures");
+  for (const name of ["Naturalize", "Vampiric Tutor", "Putrefy", "Diabolic Edict"]) expect(cardTypes[name], name).toBe("Instants");
+  for (const name of ["Thoughtseize", "Regrowth"]) expect(cardTypes[name], name).toBe("Sorceries");
+  for (const name of ["Recurring Nightmare", "Phyrexian Arena", "Engineered Plague"]) expect(cardTypes[name], name).toBe("Enchantments");
+  for (const name of ["Scrabbling Claws"]) expect(cardTypes[name], name).toBe("Artifacts");
+  for (const name of ["Twilight Mire", "Bloodstained Mire", "Volrath's Stronghold", "Dust Bowl"]) expect(cardTypes[name], name).toBe("Lands");
 });

@@ -1,6 +1,25 @@
 // Direct Scryfall image URLs (avoid hitting the rate-limited API per image).
 // Decklist cards use their first paper printing; banlist-specific art choices stay pinned.
 const cardPrintingIds: Record<string, string> = {
+  "Sakura-Tribe Elder": "91c7707a-bae0-4196-bf26-d276f57b7369", // CHK
+  "Naturalize": "c0acc41f-b55b-47cb-8803-d39d72788799", // ONS
+  "Kitchen Finks": "7d203208-8a21-4c68-afa2-4efd8726f026", // SHM
+  "Deranged Hermit": "bf0e94c9-61c4-4cc0-b5ce-db62bc2660ee", // ULG
+  "Withered Wretch": "691135e8-1c41-41c4-9426-48bffe23bfd8", // F03
+  "Kodama of the North Tree": "2d9b5c33-63c4-4ddd-9f04-37bb36970b43", // CHK
+  "Vampiric Tutor": "0a07cba3-2e8d-48ec-a6f8-4d2edfcd833d", // VIS
+  "Thoughtseize": "3df8c148-e87d-4043-9d8b-ec72bf8b6d5d", // LRW
+  "Putrefy": "0a16086c-5a74-45d0-8b38-e832cfbc80f7", // RAV
+  "Regrowth": "badc73ec-3728-4246-90c7-5f4eb7051ed5", // LEA
+  "Recurring Nightmare": "c8173030-1c33-417c-b8e9-79231b6a85a7", // EXO
+  "Scrabbling Claws": "415027f8-ccef-4b38-ace2-db4e94f066fe", // MRD
+  "Phyrexian Arena": "84e19975-e3e1-453b-b902-a1b1fc1d8504", // APC
+  "Twilight Mire": "ff619a09-4fe5-4341-9077-88a0a9f4fbf9", // EVE
+  "Bloodstained Mire": "68c72226-6f52-4322-8b14-18737293dfa0", // ONS
+  "Volrath's Stronghold": "43bf015b-152e-4d67-b773-e75fb2487a32", // STH
+  "Dust Bowl": "75b03c30-c2b8-4207-b675-26c59c40a7e5", // MMQ
+  "Engineered Plague": "27e158d5-efb2-4f90-8898-60ede98f7d29", // ULG
+  "Diabolic Edict": "a2ecf2ee-1e2d-4ab2-8b2c-717c794b09b2", // TMP
   "Choke": "e2f85205-3c4f-4411-b09c-d1271be56dde", // TMP
   "Wall of Roots": "aeb151d2-c313-44d2-972e-33487f070c23", // MIR
   "Goblin Welder": "6171e136-1167-4329-acb2-6853d3a814e5", // ULG

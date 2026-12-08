@@ -59,3 +59,7 @@
 - [x] Verify the legal-set list and links on desktop and mobile.
 
 - [x] Replace Eternal Garden’s Kor Haven, Petrified Field and Kher Keep with three Maze of Ith; verify first-print artwork, links and 60/15 totals.
+
+- [x] Add Rock with corrected card names, confirmed Twilight Mire and Engineered Plague, first-print artwork, and type grouping.
+- [x] Add two Sakura-Tribe Elders to Rock’s main deck and one Naturalize to its sideboard to finalize 60/15 totals.
+- [x] Verify Rock’s deck quantities, printing links, and homepage navigation on desktop and mobile.
