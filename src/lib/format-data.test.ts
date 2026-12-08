@@ -16,7 +16,7 @@ test("deck slugs are URL-friendly and resolve back to their deck", () => {
 });
 
 test("example decks contain the owner-supplied lists", () => {
-  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter", "Welder Midrange", "Rock", "Next Level Blue"]);
+  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter", "Welder Midrange", "Rock", "Previous Level Blue"]);
 });
 
 test("Eternal Garden preserves the approved main deck with three Maze of Ith", () => {
@@ -217,33 +217,38 @@ test("Rock’s new cards have their correct visual grouping", () => {
 });
 
 
-test("Next Level Blue preserves the supplied 60-card main deck and Vedalken Shackles cover", () => {
-  const deck = findDeckBySlug("next-level-blue");
+test("Previous Level Blue uses Paul Cheon's 60-card main deck with three Ponders in place of Sensei's Divining Top", () => {
+  const deck = findDeckBySlug("previous-level-blue");
   expect(deck?.cover).toBe("Vedalken Shackles");
-  expect(deck?.main).toEqual([[1, "Rude Awakening"], [1, "Venser, Shaper Savant"], [1, "Academy Ruins"], [1, "Miren, the Moaning Well"], [1, "Tormod's Crypt"], [1, "Steam Vents"], [2, "Watery Grave"], [2, "Tolaria West"], [2, "Engineered Explosives"], [2, "Breeding Pool"], [3, "Scroll Rack"], [3, "Vedalken Shackles"], [3, "Counterbalance"], [3, "Spell Snare"], [3, "Force Spike"], [4, "Ancestral Vision"], [4, "Tarmogoyf"], [4, "Flooded Strand"], [4, "Polluted Delta"], [4, "Counterspell"], [4, "Cryptic Command"], [7, "Snow-Covered Island"]]);
+  expect(deck?.main).toEqual([[4, "Tarmogoyf"], [4, "Ancestral Vision"], [4, "Counterspell"], [4, "Cryptic Command"], [4, "Spell Snare"], [3, "Force Spike"], [3, "Ponder"], [2, "Repeal"], [1, "Rude Awakening"], [3, "Threads of Disloyalty"], [4, "Vedalken Shackles"], [10, "Snow-Covered Island"], [4, "Flooded Strand"], [4, "Polluted Delta"], [2, "Breeding Pool"], [1, "Steam Vents"], [1, "Watery Grave"], [1, "Academy Ruins"], [1, "Miren, the Moaning Well"]]);
   expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
 });
 
-test("Next Level Blue preserves the supplied 15-card sideboard", () => {
-  const deck = findDeckBySlug("next-level-blue");
-  expect(deck?.side).toEqual([[2, "Ancient Grudge"], [3, "Threads of Disloyalty"], [3, "Stifle"], [4, "Leyline of the Void"], [1, "Sower of Temptation"], [2, "Extirpate"]]);
+test("Previous Level Blue preserves the 15-card sideboard", () => {
+  const deck = findDeckBySlug("previous-level-blue");
+  expect(deck?.side).toEqual([[4, "Tormod's Crypt"], [3, "Ancient Grudge"], [3, "Sower of Temptation"], [3, "Tsabo's Decree"], [2, "Yixlid Jailer"]]);
   expect(deck?.side.reduce((total, [quantity]) => total + quantity, 0)).toBe(15);
 });
 
-test("Next Level Blue cards have correct grouping and avoid banned cards", () => {
-  const deck = findDeckBySlug("next-level-blue");
+test("Previous Level Blue cards have correct grouping and avoid banned cards", () => {
+  const deck = findDeckBySlug("previous-level-blue");
   expect(deck).toBeDefined();
   if (!deck) return;
   for (const [, name] of [...deck.main, ...deck.side]) {
     expect(cardTypes[name], name).toBeDefined();
     expect(bannedCards, name).not.toContain(name);
   }
-  for (const name of ["Tarmogoyf", "Venser, Shaper Savant"]) expect(cardTypes[name], name).toBe("Creatures");
-  for (const name of ["Force Spike", "Ancient Grudge", "Extirpate"]) expect(cardTypes[name], name).toBe("Instants");
-  for (const name of ["Rude Awakening", "Ancestral Vision"]) expect(cardTypes[name], name).toBe("Sorceries");
-  for (const name of ["Counterbalance"]) expect(cardTypes[name], name).toBe("Enchantments");
-  for (const name of ["Scroll Rack", "Vedalken Shackles", "Engineered Explosives"]) expect(cardTypes[name], name).toBe("Artifacts");
-  for (const name of ["Tolaria West", "Snow-Covered Island", "Miren, the Moaning Well"]) expect(cardTypes[name], name).toBe("Lands");
+  for (const name of ["Tarmogoyf", "Yixlid Jailer", "Sower of Temptation"]) expect(cardTypes[name], name).toBe("Creatures");
+  for (const name of ["Force Spike", "Ancient Grudge", "Repeal", "Tsabo's Decree"]) expect(cardTypes[name], name).toBe("Instants");
+  for (const name of ["Rude Awakening", "Ancestral Vision", "Ponder"]) expect(cardTypes[name], name).toBe("Sorceries");
+  for (const name of ["Threads of Disloyalty"]) expect(cardTypes[name], name).toBe("Enchantments");
+  for (const name of ["Vedalken Shackles", "Tormod's Crypt"]) expect(cardTypes[name], name).toBe("Artifacts");
+  for (const name of ["Snow-Covered Island", "Miren, the Moaning Well"]) expect(cardTypes[name], name).toBe("Lands");
+});
+
+test("links shared for Next Level Blue still open the renamed deck", () => {
+  expect(findDeckBySlug("next-level-blue")?.name).toBe("Previous Level Blue");
+  expect(findDeckBySlug("unknown-deck")).toBeUndefined();
 });
 
 test("Enduring Ideal tutors are grouped as instants", () => {

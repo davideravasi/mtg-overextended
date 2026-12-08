@@ -44,3 +44,4 @@ use the editor.
 
 - Include planeswalkers in the card-type catalog and visual group order so those cards never fall into Other.
 - Generate the deck-page share roster from the deck catalog so additions remain reflected in shared previews.
+- When a deck is renamed, list its previous ?deck= value in the deck's aliases so links shared earlier keep opening it instead of falling back to the first deck.

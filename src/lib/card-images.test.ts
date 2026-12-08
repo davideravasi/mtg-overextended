@@ -5,6 +5,8 @@ const firstPrintingIds: Record<string, string> = {
   "Mystical Tutor": "5d98101f-e32a-4a4a-a649-faa920d111ee", // MIR
   "Enlightened Tutor": "cbac1d27-15e2-4e2f-82ab-625a16e096cb", // MIR
   "Rude Awakening": "0164e2ed-b722-4a7d-a4fb-5401af008cbf", // 5DN
+  "Tsabo's Decree": "0c1a0ebd-1add-49e6-b5e6-5b26abb1de88", // INV
+  "Yixlid Jailer": "ff6ba6a5-942d-44ff-87a9-3febf0b7e39b", // FUT
   "Venser, Shaper Savant": "0e84fc99-4045-4518-b588-512a675f2933", // FUT
   "Tolaria West": "a9e80f06-ea05-4151-920f-7ddc88952169", // FUT
   "Force Spike": "70e64028-ae96-4950-aa6c-9d347409fad3", // LEG
@@ -248,7 +250,7 @@ test("every decklist image uses its first printing or owner-approved artwork", (
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(177);
+  expect(deckCardNames).toHaveLength(174);
   for (const name of deckCardNames) {
     const id = selectedDeckPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();
