@@ -6,6 +6,7 @@ import { bannedCards, deckSlug, decks, legalSets } from "@/lib/format-data";
 import formatCover from "@/assets/overextended-artwork-mosaic-orange.webp.asset.json";
 import mobileFormatCover from "@/assets/overextended-artwork-mosaic-mobile-orange.webp.asset.json";
 import titleImage from "@/assets/overextended-title-forest-halo-v7.png.asset.json";
+import watercolorWash from "@/assets/overextended-watercolor-wash.webp.asset.json";
 
 const socialCoverUrl = `https://overextended-deck-compass.lovable.app${formatCover.url}`;
 
@@ -39,9 +40,12 @@ function Index() {
             <h1 className="min-w-0 max-w-xl md:order-2">
               <img src={titleImage.url} alt="Overextended" width={1355} height={1154} fetchPriority="high" className="block h-auto w-full" />
             </h1>
-            <p className="min-w-0 max-w-2xl text-xl text-muted-foreground md:order-1">
-              An unofficial Magic: The Gathering format recreating the feeling of the classic Extended era — ten years of cards, one table.
-            </p>
+            <div className="relative isolate min-w-0 max-w-2xl px-4 py-12 md:order-1">
+              <img src={watercolorWash.url} alt="" aria-hidden="true" width={1760} height={880} className="pointer-events-none absolute -left-10 top-1/2 -z-10 h-[calc(100%+5rem)] w-[calc(100%+5rem)] max-w-none -translate-y-1/2 object-fill" />
+              <p className="relative text-xl text-foreground/90">
+                An unofficial Magic: The Gathering format recreating the feeling of the classic Extended era — ten years of cards, one table.
+              </p>
+            </div>
           </div>
           <div className="mt-10 flex flex-wrap gap-3">
             <Button asChild size="lg"><a href="#banlist">View banlist</a></Button>
