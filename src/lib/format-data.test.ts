@@ -1,4 +1,11 @@
-import { decks, deckSlug, findDeckBySlug, cardTypes } from "@/lib/format-data";
+import { decks, deckSlug, findDeckBySlug, cardTypes, legalSets } from "@/lib/format-data";
+
+test("Extras includes exactly the twelve owner-linked Judge promo sets through 2009", () => {
+  const extras = legalSets.find((block) => block.block === "Extras");
+  expect(extras?.sets.map((set) => set.scryfallCode ?? set.code)).toEqual([
+    "jgp", "g99", "g00", "g01", "g02", "g03", "g04", "g05", "g06", "g07", "g08", "g09",
+  ]);
+});
 
 test("deck slugs are URL-friendly and resolve back to their deck", () => {
   expect(deckSlug("Eternal Garden")).toBe("eternal-garden");

@@ -53,3 +53,7 @@
 - [x] Add Reanimate to the banlist with its Tempest first printing and matching link.
 - [x] Add Disciple of the Vault to the banlist with its Mirrodin first printing and matching link.
 - [x] Remove Hypergenesis from the banlist and add City of Traitors (Exodus) and Dread Return (Time Spiral) with their first printings and matching links.
+
+- [x] Expand Extras to the twelve linked Judge promo sets, with matching Scryfall links and symbols.
+- [x] Update format summaries for Judge Gift Cards 1998–2009 and remove the outdated Lightning Bolt exclusion.
+- [x] Verify the legal-set list and links on desktop and mobile.

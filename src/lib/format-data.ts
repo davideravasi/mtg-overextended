@@ -19,7 +19,20 @@ export const legalSets: { block: string; sets: { name: string; code: string; scr
   { block: "Time Spiral block", sets: [{ name: "Time Spiral", code: "tsp" }, { name: "Planar Chaos", code: "plc" }, { name: "Future Sight", code: "fut" }] },
   { block: "Lorwyn & Shadowmoor", sets: [{ name: "Lorwyn", code: "lrw" }, { name: "Morningtide", code: "mor" }, { name: "Shadowmoor", code: "shm" }, { name: "Eventide", code: "eve" }] },
   { block: "Core sets", sets: [{ name: "Sixth Edition", code: "6ed" }, { name: "Seventh Edition", code: "7ed" }, { name: "Eighth Edition", code: "8ed" }, { name: "Ninth Edition", code: "9ed" }, { name: "Tenth Edition", code: "10e" }] },
-  { block: "Extras", sets: [{ name: "Judge Gift Cards 2005", code: "star", scryfallCode: "j05" }] },
+  { block: "Extras", sets: [
+    { name: "Judge Gift Cards 1998", code: "default", scryfallCode: "jgp" },
+    { name: "Judge Gift Cards 1999", code: "default", scryfallCode: "g99" },
+    { name: "Judge Gift Cards 2000", code: "dci", scryfallCode: "g00" },
+    { name: "Judge Gift Cards 2001", code: "dci", scryfallCode: "g01" },
+    { name: "Judge Gift Cards 2002", code: "dci", scryfallCode: "g02" },
+    { name: "Judge Gift Cards 2003", code: "dci", scryfallCode: "g03" },
+    { name: "Judge Gift Cards 2004", code: "dci", scryfallCode: "g04" },
+    { name: "Judge Gift Cards 2005", code: "dci", scryfallCode: "g05" },
+    { name: "Judge Gift Cards 2006", code: "dci", scryfallCode: "g06" },
+    { name: "Judge Gift Cards 2007", code: "dci", scryfallCode: "g07" },
+    { name: "Judge Gift Cards 2008", code: "dci", scryfallCode: "g08" },
+    { name: "Judge Gift Cards 2009", code: "dci", scryfallCode: "g09" },
+  ] },
 ];
 
 export type Deck = { name: string; archetype: string; colors: string; description?: string; cover?: string; main: [number, string][]; side: [number, string][] };
