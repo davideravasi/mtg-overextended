@@ -2,6 +2,8 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks } from "@/lib/format-data";
 
 const firstPrintingIds: Record<string, string> = {
+  "Mystical Tutor": "5d98101f-e32a-4a4a-a649-faa920d111ee", // MIR
+  "Enlightened Tutor": "cbac1d27-15e2-4e2f-82ab-625a16e096cb", // MIR
   "Rude Awakening": "0164e2ed-b722-4a7d-a4fb-5401af008cbf", // 5DN
   "Venser, Shaper Savant": "0e84fc99-4045-4518-b588-512a675f2933", // FUT
   "Tolaria West": "a9e80f06-ea05-4151-920f-7ddc88952169", // FUT
@@ -235,6 +237,8 @@ const firstPrintingIds: Record<string, string> = {
 
 const selectedDeckPrintingIds: Record<string, string> = {
   ...firstPrintingIds,
+  "Mystical Tutor": "1571b584-9007-45ee-a3c3-6c72f227fee2", // 6ED owner-approved exception
+  "Enlightened Tutor": "e869da95-2c47-4796-aadc-50652ebb4d03", // 6ED owner-approved exception
   "Solemn Simulacrum": "246d2ce1-6926-4acc-810a-4894dc346b8b", // M12 owner-approved exception
   "Vampiric Tutor": "c8505bc8-218f-4b56-be78-ebde535ebaa0", // 6ED owner-approved exception
 };
@@ -244,7 +248,7 @@ test("every decklist image uses its first printing or owner-approved artwork", (
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(175);
+  expect(deckCardNames).toHaveLength(177);
   for (const name of deckCardNames) {
     const id = selectedDeckPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();
@@ -351,4 +355,14 @@ test("Solemn Simulacrum uses the requested M12 artwork and matching link", () =>
 test("Vampiric Tutor uses the requested Sixth Edition artwork and matching link", () => {
   expect(cardImages["Vampiric Tutor"]).toBe("https://cards.scryfall.io/normal/front/c/8/c8505bc8-218f-4b56-be78-ebde535ebaa0.jpg");
   expect(cardLink("Vampiric Tutor")).toBe("https://scryfall.com/card/c8505bc8-218f-4b56-be78-ebde535ebaa0");
+});
+
+test("Mystical Tutor uses the requested Sixth Edition artwork and matching link", () => {
+  expect(cardImages["Mystical Tutor"]).toBe("https://cards.scryfall.io/normal/front/1/5/1571b584-9007-45ee-a3c3-6c72f227fee2.jpg");
+  expect(cardLink("Mystical Tutor")).toBe("https://scryfall.com/card/1571b584-9007-45ee-a3c3-6c72f227fee2");
+});
+
+test("Enlightened Tutor uses the requested Sixth Edition artwork and matching link", () => {
+  expect(cardImages["Enlightened Tutor"]).toBe("https://cards.scryfall.io/normal/front/e/8/e869da95-2c47-4796-aadc-50652ebb4d03.jpg");
+  expect(cardLink("Enlightened Tutor")).toBe("https://scryfall.com/card/e869da95-2c47-4796-aadc-50652ebb4d03");
 });

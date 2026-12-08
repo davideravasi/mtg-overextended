@@ -1,6 +1,8 @@
 // Direct Scryfall image URLs (avoid hitting the rate-limited API per image).
 // Decklist cards use their first paper printing; banlist-specific art choices stay pinned.
 const cardPrintingIds: Record<string, string> = {
+  "Mystical Tutor": "1571b584-9007-45ee-a3c3-6c72f227fee2", // 6ED (owner-selected artwork)
+  "Enlightened Tutor": "e869da95-2c47-4796-aadc-50652ebb4d03", // 6ED (owner-selected artwork)
   "Rude Awakening": "0164e2ed-b722-4a7d-a4fb-5401af008cbf", // 5DN
   "Venser, Shaper Savant": "0e84fc99-4045-4518-b588-512a675f2933", // FUT
   "Tolaria West": "a9e80f06-ea05-4151-920f-7ddc88952169", // FUT

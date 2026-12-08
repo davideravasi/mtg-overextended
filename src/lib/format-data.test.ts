@@ -50,9 +50,9 @@ test("Aluren has 60 main-deck and 15 sideboard cards", () => {
   expect(deck?.side.reduce((t, [q]) => t + q, 0)).toBe(15);
 });
 
-test("Enduring Ideal preserves the supplied main deck with four Scroll Racks replacing Top", () => {
+test("Enduring Ideal replaces four Scroll Racks with two Mystical Tutors and two Enlightened Tutors", () => {
   const deck = findDeckBySlug("enduring-ideal");
-  expect(deck?.main).toEqual([[4, "Orim's Chant"], [4, "Seething Song"], [4, "Lotus Bloom"], [4, "Tinder Farm"], [4, "Windswept Heath"], [4, "Pentad Prism"], [4, "Burning Wish"], [4, "Scroll Rack"], [3, "Enduring Ideal"], [3, "Ancient Spring"], [3, "Sacred Foundry"], [3, "Form of the Dragon"], [3, "Sulfur Vent"], [3, "Solitary Confinement"], [2, "Godless Shrine"], [2, "Dovescape"], [1, "Pernicious Deed"], [1, "Boseiju, Who Shelters All"], [1, "City of Brass"], [1, "Honden of Seeing Winds"], [1, "Mikokoro, Center of the Sea"], [1, "Plains"]]);
+  expect(deck?.main).toEqual([[4, "Orim's Chant"], [4, "Seething Song"], [4, "Lotus Bloom"], [4, "Tinder Farm"], [4, "Windswept Heath"], [4, "Pentad Prism"], [4, "Burning Wish"], [2, "Mystical Tutor"], [2, "Enlightened Tutor"], [3, "Enduring Ideal"], [3, "Ancient Spring"], [3, "Sacred Foundry"], [3, "Form of the Dragon"], [3, "Sulfur Vent"], [3, "Solitary Confinement"], [2, "Godless Shrine"], [2, "Dovescape"], [1, "Pernicious Deed"], [1, "Boseiju, Who Shelters All"], [1, "City of Brass"], [1, "Honden of Seeing Winds"], [1, "Mikokoro, Center of the Sea"], [1, "Plains"]]);
   expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
   expect(deck?.cover).toBe("Enduring Ideal");
 });
@@ -244,4 +244,9 @@ test("Next Level Blue cards have correct grouping and avoid banned cards", () =>
   for (const name of ["Counterbalance"]) expect(cardTypes[name], name).toBe("Enchantments");
   for (const name of ["Scroll Rack", "Vedalken Shackles", "Engineered Explosives"]) expect(cardTypes[name], name).toBe("Artifacts");
   for (const name of ["Tolaria West", "Snow-Covered Island", "Miren, the Moaning Well"]) expect(cardTypes[name], name).toBe("Lands");
+});
+
+test("Enduring Ideal tutors are grouped as instants", () => {
+  expect(cardTypes["Mystical Tutor"]).toBe("Instants");
+  expect(cardTypes["Enlightened Tutor"]).toBe("Instants");
 });
