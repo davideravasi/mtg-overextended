@@ -13,9 +13,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Overextended — An Extended Pre-Modern MTG Format" },
-      { name: "description", content: "Overextended is an unofficial Magic: The Gathering format using cards from Tempest through Eventide plus Judge Gift Cards 1998–2009. Rules, legal sets, banlist and decklists." },
+      { name: "description", content: "Overextended is an unofficial Magic: The Gathering format using cards from Tempest through Eventide plus Judge Gift Cards 1998–2008. Rules, legal sets, banlist and decklists." },
       { property: "og:title", content: "Overextended — An Extended Pre-Modern MTG Format" },
-      { property: "og:description", content: "Cards from Tempest through Eventide plus Judge Gift Cards 1998–2009. Rules, legal sets, banlist and decklists." },
+      { property: "og:description", content: "Cards from Tempest through Eventide plus Judge Gift Cards 1998–2008. Rules, legal sets, banlist and decklists." },
       { property: "og:type", content: "website" },
       { property: "og:image", content: socialCoverUrl },
       { name: "twitter:card", content: "summary_large_image" },
@@ -71,7 +71,7 @@ function Index() {
           <div className="space-y-10 text-lg leading-relaxed">
             <Block title="What is Overextended?">
               <p>Overextended is an unofficial Magic: The Gathering format, created in 2026, that uses cards from <em>Tempest</em> through <em>Eventide</em>, free from the vast majority of cards on the <a className={ext} href="https://scryfall.com/search?q=is%3Areserved" target="_blank" rel="noreferrer">reserved list</a>. It covers the game up to the Lorwyn block to recreate the feeling of the core Extended blocks of the decade 1997–2008.</p>
-              <p>During playtesting, we found that without <strong>Lightning Bolt</strong>, mana dorks survived too often, making a turn-one mana dork the most efficient opening play far too consistently. To address this, Judge Gift Cards from 1998 through 2009 are also included, bringing Lightning Bolt and cards such as <strong>Regrowth</strong>, <strong>Mishra's Factory</strong>, and <strong>Maze of Ith</strong> into the format, subject to the banlist below. This small expansion of the card pool improves the balance without changing the format's identity.</p>
+              <p>During playtesting, we found that without <strong>Lightning Bolt</strong>, mana dorks survived too often, making a turn-one mana dork the most efficient opening play far too consistently. To address this, Judge Gift Cards from 1998 through 2008 are also included, bringing Lightning Bolt and cards such as <strong>Regrowth</strong> and <strong>Mishra's Factory</strong> into the format, subject to the banlist below. This small expansion of the card pool improves the balance without changing the format's identity.</p>
               <p>The format doesn't have:</p>
               <ul className="list-none space-y-2">
                 <Rule>Swords to Plowshares</Rule>
@@ -95,7 +95,7 @@ function Index() {
           <aside className="h-fit space-y-6 border-l-2 border-action pl-6">
             <h3 className="font-display text-sm tracking-widest text-primary">AT A GLANCE</h3>
             <Stat k="Card pool" v="Tempest → Eventide" />
-            <Stat k="Extras" v="Judge Gift Cards 1998–2009" />
+            <Stat k="Extras" v="Judge Gift Cards 1998–2008" />
             <Stat k="Deck size" v="60 + 15 sideboard" />
             <Stat k="Banned cards" v={String(bannedCards.length)} />
             <Stat k="Rules" v="Current Standard rules" />

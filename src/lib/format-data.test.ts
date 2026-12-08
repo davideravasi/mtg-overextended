@@ -1,9 +1,9 @@
 import { decks, deckSlug, findDeckBySlug, cardTypes, legalSets, bannedCards } from "@/lib/format-data";
 
-test("Extras includes exactly the twelve owner-linked Judge promo sets through 2009", () => {
+test("Extras includes exactly the eleven owner-linked Judge promo sets through 2008", () => {
   const extras = legalSets.find((block) => block.block === "Extras");
   expect(extras?.sets.map((set) => set.scryfallCode ?? set.code)).toEqual([
-    "jgp", "g99", "g00", "g01", "g02", "g03", "g04", "g05", "g06", "g07", "g08", "g09",
+    "jgp", "g99", "g00", "g01", "g02", "g03", "g04", "g05", "g06", "g07", "g08",
   ]);
 });
 
@@ -19,9 +19,9 @@ test("example decks contain the owner-supplied lists", () => {
   expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter", "Welder Midrange", "Rock", "Previous Level Blue"]);
 });
 
-test("Eternal Garden preserves the approved main deck with three Maze of Ith", () => {
+test("Eternal Garden preserves the approved main deck without Maze of Ith", () => {
   const deck = decks.find((item) => item.name === "Eternal Garden");
-  expect(deck?.main).toEqual([[4,"Manabond"],[4,"Exploration"],[4,"Life from the Loam"],[1,"Crucible of Worlds"],[3,"Gamble"],[3,"Intuition"],[1,"Engineered Explosives"],[4,"Mishra's Factory"],[1,"Treetop Village"],[1,"Nantuko Monastery"],[4,"Rishadan Port"],[4,"Wasteland"],[4,"Tranquil Thicket"],[3,"Maze of Ith"],[1,"Prahv, Spires of Order"],[2,"Quicksand"],[1,"Barbarian Ring"],[1,"Nomad Stadium"],[1,"Academy Ruins"],[1,"Mindslaver"],[1,"Ensnaring Bridge"],[3,"Stomping Ground"],[1,"Temple Garden"],[3,"Breeding Pool"],[2,"Windswept Heath"],[2,"Wooded Foothills"]]);
+  expect(deck?.main).toEqual([[4,"Manabond"],[4,"Exploration"],[4,"Life from the Loam"],[1,"Crucible of Worlds"],[3,"Gamble"],[3,"Intuition"],[1,"Engineered Explosives"],[4,"Mishra's Factory"],[1,"Treetop Village"],[1,"Nantuko Monastery"],[4,"Rishadan Port"],[4,"Wasteland"],[4,"Tranquil Thicket"],[1,"Kor Haven"],[1,"Ghost Quarter"],[1,"Prahv, Spires of Order"],[3,"Quicksand"],[1,"Barbarian Ring"],[1,"Nomad Stadium"],[1,"Academy Ruins"],[1,"Mindslaver"],[1,"Ensnaring Bridge"],[3,"Stomping Ground"],[1,"Temple Garden"],[3,"Breeding Pool"],[2,"Windswept Heath"],[2,"Wooded Foothills"]]);
   expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
 });
 
@@ -39,9 +39,9 @@ test("Eternal Garden replaces the three Mox Diamonds with Intuition, Mindslaver 
   expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
 });
 
-test("Eternal Garden replaces Desert with a second Quicksand", () => {
+test("Eternal Garden keeps three Quicksands and no Desert", () => {
   const deck = decks.find((item) => item.name === "Eternal Garden");
-  expect(deck?.main.find(([, name]) => name === "Quicksand")).toEqual([2, "Quicksand"]);
+  expect(deck?.main.find(([, name]) => name === "Quicksand")).toEqual([3, "Quicksand"]);
   expect(deck?.main.some(([, name]) => name === "Desert")).toBe(false);
 });
 test("Aluren has 60 main-deck and 15 sideboard cards", () => {
@@ -50,9 +50,9 @@ test("Aluren has 60 main-deck and 15 sideboard cards", () => {
   expect(deck?.side.reduce((t, [q]) => t + q, 0)).toBe(15);
 });
 
-test("Enduring Ideal replaces four Scroll Racks with two Mystical Tutors and two Enlightened Tutors", () => {
+test("Enduring Ideal replaces four tutors with two Ponders and two Peer Through Depths", () => {
   const deck = findDeckBySlug("enduring-ideal");
-  expect(deck?.main).toEqual([[4, "Orim's Chant"], [4, "Seething Song"], [4, "Lotus Bloom"], [4, "Tinder Farm"], [4, "Windswept Heath"], [4, "Pentad Prism"], [4, "Burning Wish"], [2, "Mystical Tutor"], [2, "Enlightened Tutor"], [3, "Enduring Ideal"], [3, "Ancient Spring"], [3, "Sacred Foundry"], [3, "Form of the Dragon"], [3, "Sulfur Vent"], [3, "Solitary Confinement"], [2, "Godless Shrine"], [2, "Dovescape"], [1, "Pernicious Deed"], [1, "Boseiju, Who Shelters All"], [1, "City of Brass"], [1, "Honden of Seeing Winds"], [1, "Mikokoro, Center of the Sea"], [1, "Plains"]]);
+  expect(deck?.main).toEqual([[4, "Orim's Chant"], [4, "Seething Song"], [4, "Lotus Bloom"], [4, "Tinder Farm"], [4, "Windswept Heath"], [4, "Pentad Prism"], [4, "Burning Wish"], [2, "Ponder"], [2, "Peer Through Depths"], [3, "Enduring Ideal"], [3, "Ancient Spring"], [3, "Sacred Foundry"], [3, "Form of the Dragon"], [3, "Sulfur Vent"], [3, "Solitary Confinement"], [2, "Godless Shrine"], [2, "Dovescape"], [1, "Pernicious Deed"], [1, "Boseiju, Who Shelters All"], [1, "City of Brass"], [1, "Honden of Seeing Winds"], [1, "Mikokoro, Center of the Sea"], [1, "Plains"]]);
   expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
   expect(deck?.cover).toBe("Enduring Ideal");
 });
@@ -182,13 +182,13 @@ test("Welder Midrange keeps one Scryb Ranger and no Quirion Rangers", () => {
 });
 
 
-test("Eternal Garden replaces Kor Haven, Petrified Field and Kher Keep with three Maze of Ith", () => {
+test("Eternal Garden replaces three Mazes with Kor Haven, Quicksand and Ghost Quarter", () => {
   const deck = findDeckBySlug("eternal-garden");
-  expect(deck?.main.find(([, name]) => name === "Maze of Ith")).toEqual([3, "Maze of Ith"]);
-  for (const name of ["Kor Haven", "Petrified Field", "Kher Keep"]) {
-    expect(deck?.main.some(([, card]) => card === name)).toBe(false);
-  }
-  expect(cardTypes["Maze of Ith"]).toBe("Lands");
+  expect(deck?.main.some(([, name]) => name === "Maze of Ith")).toBe(false);
+  expect(deck?.main.find(([, name]) => name === "Kor Haven")).toEqual([1, "Kor Haven"]);
+  expect(deck?.main.find(([, name]) => name === "Ghost Quarter")).toEqual([1, "Ghost Quarter"]);
+  expect(deck?.main.find(([, name]) => name === "Quicksand")).toEqual([3, "Quicksand"]);
+  for (const name of ["Kor Haven", "Quicksand", "Ghost Quarter"]) expect(cardTypes[name]).toBe("Lands");
   expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
   expect(deck?.side.reduce((total, [quantity]) => total + quantity, 0)).toBe(15);
 });
@@ -251,7 +251,9 @@ test("links shared for Next Level Blue still open the renamed deck", () => {
   expect(findDeckBySlug("unknown-deck")).toBeUndefined();
 });
 
-test("Enduring Ideal tutors are grouped as instants", () => {
-  expect(cardTypes["Mystical Tutor"]).toBe("Instants");
-  expect(cardTypes["Enlightened Tutor"]).toBe("Instants");
+test("Enduring Ideal selection spells have correct types and no tutors remain", () => {
+  expect(cardTypes["Peer Through Depths"]).toBe("Instants");
+  expect(cardTypes["Ponder"]).toBe("Sorceries");
+  const deck = findDeckBySlug("enduring-ideal");
+  expect(deck?.main.some(([, name]) => name === "Mystical Tutor" || name === "Enlightened Tutor")).toBe(false);
 });

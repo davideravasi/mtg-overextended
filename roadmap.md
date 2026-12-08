@@ -69,3 +69,7 @@
 - [x] Add Rock with corrected card names, confirmed Twilight Mire and Engineered Plague, first-print artwork, and type grouping.
 - [x] Add two Sakura-Tribe Elders to Rock’s main deck and one Naturalize to its sideboard to finalize 60/15 totals.
 - [x] Verify Rock’s deck quantities, printing links, and homepage navigation on desktop and mobile.
+
+- [x] Replace Enduring Ideal’s tutors with two Ponder and two Peer Through Depths.
+- [x] Exclude Judge Gift Cards 2009, update all format summaries, and replace Eternal Garden’s Mazes with Kor Haven, Quicksand and Ghost Quarter.
+- [x] Verify first-print images, exact links, and 60/15 deck totals.

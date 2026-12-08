@@ -1,6 +1,8 @@
 // Direct Scryfall image URLs (avoid hitting the rate-limited API per image).
 // Decklist cards use their first paper printing; banlist-specific art choices stay pinned.
 const cardPrintingIds: Record<string, string> = {
+  "Peer Through Depths": "9be02570-b840-46cc-af54-5279463fdcab", // CHK
+  "Ghost Quarter": "893eb7e4-5d8d-477b-aaa7-fb85ef2a54fc", // DIS
   "Mystical Tutor": "1571b584-9007-45ee-a3c3-6c72f227fee2", // 6ED (owner-selected artwork)
   "Enlightened Tutor": "e869da95-2c47-4796-aadc-50652ebb4d03", // 6ED (owner-selected artwork)
   "Rude Awakening": "0164e2ed-b722-4a7d-a4fb-5401af008cbf", // 5DN

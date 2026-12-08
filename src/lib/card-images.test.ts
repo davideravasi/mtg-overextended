@@ -2,6 +2,8 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks } from "@/lib/format-data";
 
 const firstPrintingIds: Record<string, string> = {
+  "Peer Through Depths": "9be02570-b840-46cc-af54-5279463fdcab", // CHK
+  "Ghost Quarter": "893eb7e4-5d8d-477b-aaa7-fb85ef2a54fc", // DIS
   "Mystical Tutor": "5d98101f-e32a-4a4a-a649-faa920d111ee", // MIR
   "Enlightened Tutor": "cbac1d27-15e2-4e2f-82ab-625a16e096cb", // MIR
   "Rude Awakening": "0164e2ed-b722-4a7d-a4fb-5401af008cbf", // 5DN
