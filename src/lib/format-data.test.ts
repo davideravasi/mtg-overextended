@@ -16,7 +16,7 @@ test("deck slugs are URL-friendly and resolve back to their deck", () => {
 });
 
 test("example decks contain the owner-supplied lists", () => {
-  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter", "Welder Midrange", "Rock", "Previous Level Blue"]);
+  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter", "Welder Midrange", "Rock", "Previous Level Blue", "Dark Goblin"]);
 });
 
 test("Eternal Garden preserves the approved main deck without Maze of Ith", () => {
@@ -256,4 +256,40 @@ test("Enduring Ideal selection spells have correct types and no tutors remain", 
   expect(cardTypes["Ponder"]).toBe("Sorceries");
   const deck = findDeckBySlug("enduring-ideal");
   expect(deck?.main.some(([, name]) => name === "Mystical Tutor" || name === "Enlightened Tutor")).toBe(false);
+});
+
+
+test("Dark Goblin preserves the original supplied 60-card main deck without utility additions", () => {
+  const deck = findDeckBySlug("dark-goblin");
+  expect(deck?.main).toEqual([[3, "Gempalm Incinerator"], [4, "Goblin Matron"], [4, "Goblin Piledriver"], [4, "Goblin Ringleader"], [1, "Goblin Sharpshooter"], [4, "Goblin Warchief"], [4, "Mogg Fanatic"], [4, "Mogg War Marshal"], [1, "Siege-Gang Commander"], [4, "Skirk Prospector"], [1, "Tin Street Hooligan"], [4, "Chrome Mox"], [2, "Patriarch's Bidding"], [4, "Auntie's Hovel"], [1, "Blood Crypt"], [4, "Bloodstained Mire"], [4, "Mountain"], [2, "Mutavault"], [1, "Overgrown Tomb"], [1, "Pendelhaven"], [3, "Wooded Foothills"]]);
+  expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
+  expect(deck?.cover).toBe("Patriarch's Bidding");
+});
+
+test("Dark Goblin has 15 sideboard cards with the owner-selected Sharpshooter", () => {
+  const deck = findDeckBySlug("dark-goblin");
+  expect(deck?.side).toEqual([[1, "Goblin Sharpshooter"], [3, "Ancient Grudge"], [2, "Krosan Grip"], [4, "Cabal Therapy"], [1, "Patriarch's Bidding"], [4, "Tormod's Crypt"]]);
+  expect(deck?.side.reduce((total, [quantity]) => total + quantity, 0)).toBe(15);
+});
+
+test("Dark Goblin respects the combined four-copy limit and avoids banned cards", () => {
+  const deck = findDeckBySlug("dark-goblin");
+  expect(deck).toBeDefined();
+  if (!deck) return;
+  const counts: Record<string, number> = {};
+  for (const [quantity, name] of [...deck.main, ...deck.side]) {
+    counts[name] = (counts[name] ?? 0) + quantity;
+    expect(bannedCards, name).not.toContain(name);
+  }
+  expect(counts["Gempalm Incinerator"]).toBe(3);
+  expect(counts["Goblin Sharpshooter"]).toBe(2);
+  for (const [name, quantity] of Object.entries(counts)) expect(quantity, name).toBeLessThanOrEqual(4);
+});
+
+test("Dark Goblin cards use their correct types", () => {
+  for (const name of ["Gempalm Incinerator", "Goblin Matron", "Goblin Piledriver", "Goblin Ringleader", "Goblin Sharpshooter", "Goblin Warchief", "Mogg Fanatic", "Mogg War Marshal", "Siege-Gang Commander", "Skirk Prospector", "Tin Street Hooligan"]) expect(cardTypes[name], name).toBe("Creatures");
+  for (const name of ["Patriarch's Bidding", "Cabal Therapy"]) expect(cardTypes[name], name).toBe("Sorceries");
+  for (const name of ["Ancient Grudge", "Krosan Grip"]) expect(cardTypes[name], name).toBe("Instants");
+  for (const name of ["Chrome Mox", "Tormod's Crypt"]) expect(cardTypes[name], name).toBe("Artifacts");
+  for (const name of ["Auntie's Hovel", "Blood Crypt", "Mutavault", "Pendelhaven", "Bloodstained Mire", "Mountain", "Overgrown Tomb", "Wooded Foothills"]) expect(cardTypes[name], name).toBe("Lands");
 });

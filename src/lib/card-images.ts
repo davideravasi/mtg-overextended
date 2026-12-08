@@ -1,6 +1,22 @@
 // Direct Scryfall image URLs (avoid hitting the rate-limited API per image).
 // Decklist cards use their first paper printing; banlist-specific art choices stay pinned.
 const cardPrintingIds: Record<string, string> = {
+  "Gempalm Incinerator": "2687c311-fd0c-4fe0-bce8-e3f412216796", // LGN (first printing)
+  "Goblin Matron": "f99dc21c-8600-49bf-b0a3-c981f7ec7ac3", // P02 (first printing)
+  "Goblin Piledriver": "f6c4df1f-f148-42ec-8e22-e7114216927d", // ONS (first printing)
+  "Goblin Ringleader": "b6b2cd77-9552-48b1-80cb-26966323c1ea", // APC (first printing)
+  "Goblin Sharpshooter": "7e689df7-b85d-4346-bee8-5e978b5cbbbc", // ONS (first printing)
+  "Goblin Warchief": "66864a4b-8924-40ef-a337-15b12413a158", // SCG (first printing)
+  "Mogg Fanatic": "ca2ecfd4-c874-4468-8601-87aa110d5a00", // TMP (first printing)
+  "Mogg War Marshal": "8b9e0bdb-b615-447a-b80d-d7244c25c56e", // TSP (first printing)
+  "Siege-Gang Commander": "92e78cec-aaf9-4fe8-887b-b7e356d63315", // SCG (first printing)
+  "Skirk Prospector": "eb545dcd-3a7a-46a7-9c35-d28faebc6d17", // ONS (first printing)
+  "Tin Street Hooligan": "ad525bb3-15fd-4887-a3e7-0a036258dcc7", // GPT (first printing)
+  "Patriarch's Bidding": "2deba175-8c02-492d-b404-5d842910c095", // ONS (first printing)
+  "Auntie's Hovel": "098685c9-cd85-4279-a3b5-b495485bba35", // LRW (first printing)
+  "Blood Crypt": "f281e16f-0fe1-4095-bd63-0a4479f75c11", // DIS (first printing)
+  "Mutavault": "8ca3c48b-f104-4292-9a4e-2ce87a65893c", // MOR (first printing)
+  "Pendelhaven": "79427109-c1f3-476d-a029-0049217237b5", // LEG (first printing)
   "Peer Through Depths": "9be02570-b840-46cc-af54-5279463fdcab", // CHK
   "Ghost Quarter": "893eb7e4-5d8d-477b-aaa7-fb85ef2a54fc", // DIS
   "Mystical Tutor": "1571b584-9007-45ee-a3c3-6c72f227fee2", // 6ED (owner-selected artwork)

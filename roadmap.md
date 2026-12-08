@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Add Dark Goblin with the original main deck and approved sideboard Sharpshooter, historical description, and first-print artwork.
+- [x] Correct the earlier main-deck count and undo the utility additions as requested.
+- [x] Verify 60/15 totals, the combined four-copy limit, printing links, and homepage navigation on desktop and mobile.
+
 - [x] Replace Next Level Blue with the supplied 60/15 list and Vienna tournament credit, retaining its cover and verifying original artwork.
 
 - [x] Explain why playtesting led to including Judge Gift Cards and Lightning Bolt.
