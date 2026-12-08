@@ -220,6 +220,7 @@ const firstPrintingIds: Record<string, string> = {
 const selectedDeckPrintingIds: Record<string, string> = {
   ...firstPrintingIds,
   "Solemn Simulacrum": "246d2ce1-6926-4acc-810a-4894dc346b8b", // M12 owner-approved exception
+  "Vampiric Tutor": "c8505bc8-218f-4b56-be78-ebde535ebaa0", // 6ED owner-approved exception
 };
 
 test("every decklist image uses its first printing or owner-approved artwork", () => {
@@ -329,4 +330,9 @@ test("Hypergenesis is no longer banned", () => {
 test("Solemn Simulacrum uses the requested M12 artwork and matching link", () => {
   expect(cardImages["Solemn Simulacrum"]).toBe("https://cards.scryfall.io/normal/front/2/4/246d2ce1-6926-4acc-810a-4894dc346b8b.jpg");
   expect(cardLink("Solemn Simulacrum")).toBe("https://scryfall.com/card/246d2ce1-6926-4acc-810a-4894dc346b8b");
+});
+
+test("Vampiric Tutor uses the requested Sixth Edition artwork and matching link", () => {
+  expect(cardImages["Vampiric Tutor"]).toBe("https://cards.scryfall.io/normal/front/c/8/c8505bc8-218f-4b56-be78-ebde535ebaa0.jpg");
+  expect(cardLink("Vampiric Tutor")).toBe("https://scryfall.com/card/c8505bc8-218f-4b56-be78-ebde535ebaa0");
 });

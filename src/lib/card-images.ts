@@ -8,7 +8,7 @@ const cardPrintingIds: Record<string, string> = {
   "Deranged Hermit": "bf0e94c9-61c4-4cc0-b5ce-db62bc2660ee", // ULG
   "Withered Wretch": "691135e8-1c41-41c4-9426-48bffe23bfd8", // F03
   "Kodama of the North Tree": "2d9b5c33-63c4-4ddd-9f04-37bb36970b43", // CHK
-  "Vampiric Tutor": "0a07cba3-2e8d-48ec-a6f8-4d2edfcd833d", // VIS
+  "Vampiric Tutor": "c8505bc8-218f-4b56-be78-ebde535ebaa0", // 6ED (owner-selected artwork)
   "Thoughtseize": "3df8c148-e87d-4043-9d8b-ec72bf8b6d5d", // LRW
   "Putrefy": "0a16086c-5a74-45d0-8b38-e832cfbc80f7", // RAV
   "Regrowth": "badc73ec-3728-4246-90c7-5f4eb7051ed5", // LEA
