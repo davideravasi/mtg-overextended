@@ -71,7 +71,7 @@ function Index() {
           <div className="space-y-10 text-lg leading-relaxed">
             <Block title="What is Overextended?">
               <p>Overextended is an unofficial Magic: The Gathering format, created in 2026, that uses cards from <em>Tempest</em> through <em>Eventide</em>, free from the vast majority of cards on the <a className={ext} href="https://scryfall.com/search?q=is%3Areserved" target="_blank" rel="noreferrer">reserved list</a>. It covers the game up to the Lorwyn block to recreate the feeling of the core Extended blocks of the decade 1997–2008.</p>
-              <p>Judge Gift Cards from 1998 through 2009 are also included, bringing cards such as <strong>Regrowth</strong>, <strong>Mishra's Factory</strong>, <strong>Lightning Bolt</strong>, and <strong>Maze of Ith</strong> into the format, subject to the banlist below.</p>
+              <p>During playtesting, we found that without <strong>Lightning Bolt</strong>, mana dorks survived too often, making a turn-one mana dork the most efficient opening play far too consistently. To address this, Judge Gift Cards from 1998 through 2009 are also included, bringing Lightning Bolt and cards such as <strong>Regrowth</strong>, <strong>Mishra's Factory</strong>, and <strong>Maze of Ith</strong> into the format, subject to the banlist below. This small expansion of the card pool improves the balance without changing the format's identity.</p>
               <p>The format doesn't have:</p>
               <ul className="list-none space-y-2">
                 <Rule>Swords to Plowshares</Rule>

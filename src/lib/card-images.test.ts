@@ -2,6 +2,15 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks } from "@/lib/format-data";
 
 const firstPrintingIds: Record<string, string> = {
+  "Tarmogoyf": "b6876d9e-0908-43ac-8542-09c7aa02b5ba", // FUT
+  "Chrome Mox": "6a058e68-70af-4a64-859c-c881e5578368", // MRD
+  "Counterbalance": "c329ff2b-0331-4934-a8df-870dd7bf402b", // CSP
+  "Thirst for Knowledge": "0ff1f608-203e-4413-8753-37fc49731c87", // MRD
+  "Tree of Tales": "94db07aa-43d3-41b5-924e-60f1756b9c69", // MRD
+  "Hallowed Fountain": "c28aea19-2a39-4934-afda-909e234fa3ba", // DIS
+  "Miren, the Moaning Well": "53d414f0-15ae-446b-a8d7-56c1b502740c", // SOK
+  "Gaddock Teeg": "32c16e1b-f4ce-409f-928a-42c666adac9d", // LRW
+  "Extirpate": "2608b5fc-3b58-4b02-aef1-35d885b16b01", // PLC
   "Llanowar Wastes": "610b7cd5-5532-45a9-acfe-24a818034d1c", // APC
   "Sakura-Tribe Elder": "91c7707a-bae0-4196-bf26-d276f57b7369", // CHK
   "Naturalize": "c0acc41f-b55b-47cb-8803-d39d72788799", // ONS
@@ -228,7 +237,7 @@ test("every decklist image uses its first printing or owner-approved artwork", (
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(163);
+  expect(deckCardNames).toHaveLength(173);
   for (const name of deckCardNames) {
     const id = selectedDeckPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();

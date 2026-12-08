@@ -1,4 +1,4 @@
-import { decks, deckSlug, findDeckBySlug, cardTypes, legalSets } from "@/lib/format-data";
+import { decks, deckSlug, findDeckBySlug, cardTypes, legalSets, bannedCards } from "@/lib/format-data";
 
 test("Extras includes exactly the twelve owner-linked Judge promo sets through 2009", () => {
   const extras = legalSets.find((block) => block.block === "Extras");
@@ -16,7 +16,7 @@ test("deck slugs are URL-friendly and resolve back to their deck", () => {
 });
 
 test("example decks contain the owner-supplied lists", () => {
-  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter", "Welder Midrange", "Rock"]);
+  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter", "Welder Midrange", "Rock", "Next Level Blue"]);
 });
 
 test("Eternal Garden preserves the approved main deck with three Maze of Ith", () => {
@@ -214,4 +214,33 @@ test("Rock’s new cards have their correct visual grouping", () => {
   for (const name of ["Recurring Nightmare", "Phyrexian Arena", "Engineered Plague"]) expect(cardTypes[name], name).toBe("Enchantments");
   for (const name of ["Scrabbling Claws"]) expect(cardTypes[name], name).toBe("Artifacts");
   for (const name of ["Twilight Mire", "Bloodstained Mire", "Volrath's Stronghold", "Dust Bowl", "Yavimaya Hollow", "Llanowar Wastes"]) expect(cardTypes[name], name).toBe("Lands");
+});
+
+
+test("Next Level Blue preserves the supplied 60-card main deck and Vedalken Shackles cover", () => {
+  const deck = findDeckBySlug("next-level-blue");
+  expect(deck?.cover).toBe("Vedalken Shackles");
+  expect(deck?.main).toEqual([[6, "Island"], [4, "Spell Snare"], [4, "Counterbalance"], [4, "Counterspell"], [4, "Polluted Delta"], [4, "Flooded Strand"], [4, "Chrome Mox"], [4, "Tarmogoyf"], [4, "Scroll Rack"], [3, "Threads of Disloyalty"], [3, "Cryptic Command"], [3, "Vedalken Shackles"], [3, "Thirst for Knowledge"], [2, "Breeding Pool"], [2, "Trinket Mage"], [1, "Tree of Tales"], [1, "Engineered Explosives"], [1, "Hallowed Fountain"], [1, "Miren, the Moaning Well"], [1, "Academy Ruins"], [1, "Watery Grave"]]);
+  expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
+});
+
+test("Next Level Blue preserves the supplied 15-card sideboard", () => {
+  const deck = findDeckBySlug("next-level-blue");
+  expect(deck?.side).toEqual([[1, "Threads of Disloyalty"], [3, "Gaddock Teeg"], [3, "Krosan Grip"], [2, "Extirpate"], [2, "Sower of Temptation"], [2, "Sphere of Law"], [1, "Pithing Needle"], [1, "Tormod's Crypt"]]);
+  expect(deck?.side.reduce((total, [quantity]) => total + quantity, 0)).toBe(15);
+});
+
+test("Next Level Blue cards have correct grouping and avoid banned cards", () => {
+  const deck = findDeckBySlug("next-level-blue");
+  expect(deck).toBeDefined();
+  if (!deck) return;
+  for (const [, name] of [...deck.main, ...deck.side]) {
+    expect(cardTypes[name], name).toBeDefined();
+    expect(bannedCards, name).not.toContain(name);
+  }
+  for (const name of ["Tarmogoyf", "Gaddock Teeg"]) expect(cardTypes[name], name).toBe("Creatures");
+  for (const name of ["Thirst for Knowledge", "Extirpate"]) expect(cardTypes[name], name).toBe("Instants");
+  for (const name of ["Counterbalance"]) expect(cardTypes[name], name).toBe("Enchantments");
+  for (const name of ["Chrome Mox"]) expect(cardTypes[name], name).toBe("Artifacts");
+  for (const name of ["Tree of Tales", "Hallowed Fountain", "Miren, the Moaning Well"]) expect(cardTypes[name], name).toBe("Lands");
 });

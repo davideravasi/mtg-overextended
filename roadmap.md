@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Explain why playtesting led to including Judge Gift Cards and Lightning Bolt.
+- [x] Add Next Level Blue with the supplied 60/15 list, description, Vedalken Shackles cover, and first-print artwork.
+- [x] Verify card grouping, matching printing links, and homepage-to-deck navigation on desktop and mobile.
+
 - [x] Add Welder Midrange with the supplied list, description, Goblin Welder cover, first-print artwork, and correct card grouping.
 - [x] Remove one Scryb Ranger to finalize Welder Midrange at 60 main-deck cards and 15 sideboard cards.
 - [x] Replace the two Quirion Rangers with two Scryb Rangers using Time Spiral first-print artwork and matching links.
