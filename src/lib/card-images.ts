@@ -1,6 +1,7 @@
 // Direct Scryfall image URLs (avoid hitting the rate-limited API per image).
 // Decklist cards use their first paper printing; banlist-specific art choices stay pinned.
 const cardPrintingIds: Record<string, string> = {
+  "Llanowar Wastes": "610b7cd5-5532-45a9-acfe-24a818034d1c", // APC
   "Sakura-Tribe Elder": "91c7707a-bae0-4196-bf26-d276f57b7369", // CHK
   "Naturalize": "c0acc41f-b55b-47cb-8803-d39d72788799", // ONS
   "Kitchen Finks": "7d203208-8a21-4c68-afa2-4efd8726f026", // SHM
