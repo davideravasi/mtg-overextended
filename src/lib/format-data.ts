@@ -75,7 +75,8 @@ export const decks: Deck[] = [
     side: [[2, "Blood Moon"], [2, "Pithing Needle"], [2, "Choke"], [2, "Tormod's Crypt"], [2, "Sun Droplet"], [2, "Pyroclasm"], [1, "Compost"], [1, "Viridian Shaman"], [1, "Ensnaring Bridge"]],
   },
   {
-    name: "Rock", archetype: "Midrange", colors: "BG",
+    name: "Rock", archetype: "Midrange", colors: "BG", cover: "Recurring Nightmare",
+    description: "Rock is a classic midrange archetype from the era. Some versions ran Death Cloud, while others splashed white for Loxodon Hierarch. The list presented here is the classic black-green version built around Recurring Nightmare and Vampiric Tutor that won Grand Prix Seattle in 2005, with a few updates from sets released in the years that followed.",
     main: [[3, "Eternal Witness"], [2, "Kitchen Finks"], [1, "Deranged Hermit"], [1, "Withered Wretch"], [4, "Birds of Paradise"], [2, "Wall of Blossoms"], [1, "Kodama of the North Tree"], [2, "Vampiric Tutor"], [2, "Smother"], [4, "Cabal Therapy"], [2, "Thoughtseize"], [4, "Pernicious Deed"], [2, "Putrefy"], [1, "Regrowth"], [2, "Recurring Nightmare"], [2, "Scrabbling Claws"], [1, "Phyrexian Arena"], [4, "Treetop Village"], [4, "Overgrown Tomb"], [5, "Forest"], [4, "Swamp"], [1, "Twilight Mire"], [2, "Bloodstained Mire"], [1, "Volrath's Stronghold"], [1, "Dust Bowl"], [1, "Yavimaya Hollow"], [1, "Llanowar Wastes"]],
     side: [[3, "Engineered Plague"], [2, "Cranial Extraction"], [2, "Kitchen Finks"], [1, "Withered Wretch"], [1, "Choke"], [1, "Diabolic Edict"], [2, "Pithing Needle"], [2, "Duress"], [1, "Naturalize"]],
   },

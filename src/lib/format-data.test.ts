@@ -196,6 +196,7 @@ test("Eternal Garden replaces Kor Haven, Petrified Field and Kher Keep with thre
 
 test("Rock replaces two Sakura-Tribe Elders with Yavimaya Hollow and Llanowar Wastes", () => {
   const deck = findDeckBySlug("rock");
+  expect(deck?.cover).toBe("Recurring Nightmare");
   expect(deck?.main).toEqual([[3, "Eternal Witness"], [2, "Kitchen Finks"], [1, "Deranged Hermit"], [1, "Withered Wretch"], [4, "Birds of Paradise"], [2, "Wall of Blossoms"], [1, "Kodama of the North Tree"], [2, "Vampiric Tutor"], [2, "Smother"], [4, "Cabal Therapy"], [2, "Thoughtseize"], [4, "Pernicious Deed"], [2, "Putrefy"], [1, "Regrowth"], [2, "Recurring Nightmare"], [2, "Scrabbling Claws"], [1, "Phyrexian Arena"], [4, "Treetop Village"], [4, "Overgrown Tomb"], [5, "Forest"], [4, "Swamp"], [1, "Twilight Mire"], [2, "Bloodstained Mire"], [1, "Volrath's Stronghold"], [1, "Dust Bowl"], [1, "Yavimaya Hollow"], [1, "Llanowar Wastes"]]);
   expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
 });
