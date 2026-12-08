@@ -220,13 +220,13 @@ test("Rock’s new cards have their correct visual grouping", () => {
 test("Next Level Blue preserves the supplied 60-card main deck and Vedalken Shackles cover", () => {
   const deck = findDeckBySlug("next-level-blue");
   expect(deck?.cover).toBe("Vedalken Shackles");
-  expect(deck?.main).toEqual([[6, "Island"], [4, "Spell Snare"], [4, "Counterbalance"], [4, "Counterspell"], [4, "Polluted Delta"], [4, "Flooded Strand"], [4, "Chrome Mox"], [4, "Tarmogoyf"], [4, "Scroll Rack"], [3, "Threads of Disloyalty"], [3, "Cryptic Command"], [3, "Vedalken Shackles"], [3, "Thirst for Knowledge"], [2, "Breeding Pool"], [2, "Trinket Mage"], [1, "Tree of Tales"], [1, "Engineered Explosives"], [1, "Hallowed Fountain"], [1, "Miren, the Moaning Well"], [1, "Academy Ruins"], [1, "Watery Grave"]]);
+  expect(deck?.main).toEqual([[1, "Rude Awakening"], [1, "Venser, Shaper Savant"], [1, "Academy Ruins"], [1, "Miren, the Moaning Well"], [1, "Tormod's Crypt"], [1, "Steam Vents"], [2, "Watery Grave"], [2, "Tolaria West"], [2, "Engineered Explosives"], [2, "Breeding Pool"], [3, "Scroll Rack"], [3, "Vedalken Shackles"], [3, "Counterbalance"], [3, "Spell Snare"], [3, "Force Spike"], [4, "Ancestral Vision"], [4, "Tarmogoyf"], [4, "Flooded Strand"], [4, "Polluted Delta"], [4, "Counterspell"], [4, "Cryptic Command"], [7, "Snow-Covered Island"]]);
   expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
 });
 
 test("Next Level Blue preserves the supplied 15-card sideboard", () => {
   const deck = findDeckBySlug("next-level-blue");
-  expect(deck?.side).toEqual([[1, "Threads of Disloyalty"], [3, "Gaddock Teeg"], [3, "Krosan Grip"], [2, "Extirpate"], [2, "Sower of Temptation"], [2, "Sphere of Law"], [1, "Pithing Needle"], [1, "Tormod's Crypt"]]);
+  expect(deck?.side).toEqual([[2, "Ancient Grudge"], [3, "Threads of Disloyalty"], [3, "Stifle"], [4, "Leyline of the Void"], [1, "Sower of Temptation"], [2, "Extirpate"]]);
   expect(deck?.side.reduce((total, [quantity]) => total + quantity, 0)).toBe(15);
 });
 
@@ -238,9 +238,10 @@ test("Next Level Blue cards have correct grouping and avoid banned cards", () =>
     expect(cardTypes[name], name).toBeDefined();
     expect(bannedCards, name).not.toContain(name);
   }
-  for (const name of ["Tarmogoyf", "Gaddock Teeg"]) expect(cardTypes[name], name).toBe("Creatures");
-  for (const name of ["Thirst for Knowledge", "Extirpate"]) expect(cardTypes[name], name).toBe("Instants");
+  for (const name of ["Tarmogoyf", "Venser, Shaper Savant"]) expect(cardTypes[name], name).toBe("Creatures");
+  for (const name of ["Force Spike", "Ancient Grudge", "Extirpate"]) expect(cardTypes[name], name).toBe("Instants");
+  for (const name of ["Rude Awakening", "Ancestral Vision"]) expect(cardTypes[name], name).toBe("Sorceries");
   for (const name of ["Counterbalance"]) expect(cardTypes[name], name).toBe("Enchantments");
-  for (const name of ["Chrome Mox"]) expect(cardTypes[name], name).toBe("Artifacts");
-  for (const name of ["Tree of Tales", "Hallowed Fountain", "Miren, the Moaning Well"]) expect(cardTypes[name], name).toBe("Lands");
+  for (const name of ["Scroll Rack", "Vedalken Shackles", "Engineered Explosives"]) expect(cardTypes[name], name).toBe("Artifacts");
+  for (const name of ["Tolaria West", "Snow-Covered Island", "Miren, the Moaning Well"]) expect(cardTypes[name], name).toBe("Lands");
 });

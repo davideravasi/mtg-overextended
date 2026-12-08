@@ -2,6 +2,13 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks } from "@/lib/format-data";
 
 const firstPrintingIds: Record<string, string> = {
+  "Rude Awakening": "0164e2ed-b722-4a7d-a4fb-5401af008cbf", // 5DN
+  "Venser, Shaper Savant": "0e84fc99-4045-4518-b588-512a675f2933", // FUT
+  "Tolaria West": "a9e80f06-ea05-4151-920f-7ddc88952169", // FUT
+  "Force Spike": "70e64028-ae96-4950-aa6c-9d347409fad3", // LEG
+  "Ancestral Vision": "bccedc4d-38c7-4bf3-9ca7-4febd6c49d3d", // TSP
+  "Snow-Covered Island": "ad8b77cf-b53e-4da3-9c27-3851b7b25a98", // ICE
+  "Ancient Grudge": "89cbad1f-4f16-4d5f-a485-5bf950565216", // TSP
   "Tarmogoyf": "b6876d9e-0908-43ac-8542-09c7aa02b5ba", // FUT
   "Chrome Mox": "6a058e68-70af-4a64-859c-c881e5578368", // MRD
   "Counterbalance": "c329ff2b-0331-4934-a8df-870dd7bf402b", // CSP
@@ -237,7 +244,7 @@ test("every decklist image uses its first printing or owner-approved artwork", (
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(173);
+  expect(deckCardNames).toHaveLength(175);
   for (const name of deckCardNames) {
     const id = selectedDeckPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();

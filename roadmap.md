@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Replace Next Level Blue with the supplied 60/15 list and Vienna tournament credit, retaining its cover and verifying original artwork.
+
 - [x] Explain why playtesting led to including Judge Gift Cards and Lightning Bolt.
 - [x] Add Next Level Blue with the supplied 60/15 list, description, Vedalken Shackles cover, and first-print artwork.
 - [x] Verify card grouping, matching printing links, and homepage-to-deck navigation on desktop and mobile.
