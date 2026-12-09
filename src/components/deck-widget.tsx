@@ -145,7 +145,7 @@ export function DeckWidget({ deck: selectedDeck, onSelect }: DeckWidgetProps) {
             </div>
           </div>
           {deck.description && (
-            <div className="mt-6 max-w-4xl space-y-4 leading-relaxed text-muted-foreground">
+            <div className="mt-6 space-y-4 leading-relaxed text-muted-foreground">
               {deck.description.split("\n\n").map((paragraph, index) => (
                 <p key={index}>
                   <RichText text={paragraph} />
