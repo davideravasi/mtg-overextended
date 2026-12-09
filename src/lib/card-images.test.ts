@@ -150,6 +150,7 @@ const firstPrintingIds: Record<string, string> = {
   "Auriok Champion": "b9e6bf0b-bb39-4d0f-9035-a276e604f609",
   "Birds of Paradise": "55fe6449-1f23-43dc-adee-d144cd505b5c",
   "Cavern Harpy": "adfb0804-50d6-4bca-8733-72e01030a543",
+  "Dream Stalker": "a0e8fc8e-3b23-4275-b19b-43aa6a307619",
   "Cloud of Faeries": "4e76d04a-0038-4b5b-a026-3056ee940da9",
   "Eternal Witness": "c7e10ca7-1e5d-4224-82cf-798a4d436d72",
   "Raven Familiar": "b104638d-29aa-490c-8cfb-e08fc94efb59",
@@ -266,7 +267,7 @@ test("every decklist image uses its first printing or owner-approved artwork", (
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(188);
+  expect(deckCardNames).toHaveLength(189);
   for (const name of deckCardNames) {
     const id = selectedDeckPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();

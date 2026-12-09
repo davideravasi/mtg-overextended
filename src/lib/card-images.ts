@@ -149,6 +149,7 @@ const cardPrintingIds: Record<string, string> = {
   "Auriok Champion": "b9e6bf0b-bb39-4d0f-9035-a276e604f609", // 5DN
   "Birds of Paradise": "55fe6449-1f23-43dc-adee-d144cd505b5c", // LEA
   "Cavern Harpy": "adfb0804-50d6-4bca-8733-72e01030a543", // PLS
+  "Dream Stalker": "a0e8fc8e-3b23-4275-b19b-43aa6a307619", // TSP
   "Cloud of Faeries": "4e76d04a-0038-4b5b-a026-3056ee940da9", // ULG
   "Eternal Witness": "c7e10ca7-1e5d-4224-82cf-798a4d436d72", // 5DN
   "Raven Familiar": "b104638d-29aa-490c-8cfb-e08fc94efb59", // ULG
