@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { z } from "zod";
 import { DeckWidget } from "@/components/deck-widget";
 import { decks, deckSlug, findDeckBySlug } from "@/lib/format-data";
+import socialPreview from "@/assets/overextended-social-preview.jpg.asset.json";
 
 export const Route = createFileRoute("/decks")({
   // An unknown or missing value simply falls back to the first deck.
@@ -20,7 +21,13 @@ export const Route = createFileRoute("/decks")({
         content: `Browse ${decks.map((deck) => deck.name).join(", ")} in visual or text decklist views.`,
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: `https://overextended-deck-compass.lovable.app${socialPreview.url}` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Overextended Forest Halo logo with the format introduction, Tempest 1997 through Eventide 2008." },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: `https://overextended-deck-compass.lovable.app${socialPreview.url}` },
+      { name: "twitter:image:alt", content: "Overextended Forest Halo logo with the format introduction, Tempest 1997 through Eventide 2008." },
     ],
   }),
   component: DecksPage,

@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Homepage and deck-page share images use a 1200×630 rendition of the existing logo and homepage introduction, keeping social previews readable without changing on-page artwork.
 - Derive square favicon sizes from the existing brand artwork without stretching; declare their sizes in the root head and version their URLs when artwork changes to avoid stale browser caches.
 - Card images use direct cards.scryfall.io URLs from src/lib/card-images.ts (banlist entries pinned to first printings); never per-image Scryfall API calls (429). Set icons come from svgs.scryfall.io via CSS mask.
 - All card-specific Scryfall links use cardLink from src/lib/card-images.ts, building both the image URL and destination from one pinned printing UUID so they stay matched without API requests.

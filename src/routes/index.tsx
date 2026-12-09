@@ -6,8 +6,9 @@ import { bannedCards, deckSlug, decks, legalSets } from "@/lib/format-data";
 import formatCover from "@/assets/overextended-artwork-mosaic-orange.webp.asset.json";
 import mobileFormatCover from "@/assets/overextended-artwork-mosaic-mobile-orange.webp.asset.json";
 import titleImage from "@/assets/overextended-title-forest-halo-v7.png.asset.json";
+import socialPreview from "@/assets/overextended-social-preview.jpg.asset.json";
 
-const socialCoverUrl = `https://overextended-deck-compass.lovable.app${formatCover.url}`;
+const socialCoverUrl = `https://overextended-deck-compass.lovable.app${socialPreview.url}`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,8 +19,12 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Cards from Tempest through Eventide. Rules, legal sets, banlist and decklists." },
       { property: "og:type", content: "website" },
       { property: "og:image", content: socialCoverUrl },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Overextended Forest Halo logo with the format introduction, Tempest 1997 through Eventide 2008." },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: socialCoverUrl },
+      { name: "twitter:image:alt", content: "Overextended Forest Halo logo with the format introduction, Tempest 1997 through Eventide 2008." },
     ],
   }),
   component: Index,

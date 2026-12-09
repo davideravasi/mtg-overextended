@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Create a 1200×630 sharing image with the current logo and homepage introduction instead of the mosaic.
+- [x] Verify homepage and deck-page sharing metadata and public image delivery.
+
 - [x] Crop and optimize the existing vine favicon and provide standard browser and phone sizes.
 - [x] Update icon declarations and verify the served images on both pages.
 
