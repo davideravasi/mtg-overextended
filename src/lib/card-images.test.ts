@@ -39,6 +39,7 @@ const firstPrintingIds: Record<string, string> = {
   "Innocent Blood": "d26af8f6-df64-4027-880c-f2fae2d8103f", // ODY (first printing)
   "Condemn": "58d4f5a0-b2d0-4a60-b1e1-bb2140abfd6d", // DIS (first printing)
   "Last Breath": "3b540da2-f8c6-48d6-af6d-db78958f0a17", // MMQ (first printing)
+  "Porphyry Nodes": "21a8f0e5-8fec-45b2-a6a0-59d7b493a259", // PLC (first printing)
   "Decree of Justice": "5e8a7e5c-f252-4de8-94d7-e7327210bf26", // SCG (first printing)
   "Wrath of God": "a2788d69-6a3a-42f0-8736-cc6b57755ecd", // LEA (first printing)
   "Humility": "a2fb7128-806b-4148-80fe-eb967f248021", // TMP (first printing)
@@ -320,7 +321,7 @@ test("every decklist image uses its first printing or owner-approved artwork", (
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(256);
+  expect(deckCardNames).toHaveLength(255);
   for (const name of deckCardNames) {
     const id = selectedDeckPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();

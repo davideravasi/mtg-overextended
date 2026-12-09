@@ -346,7 +346,7 @@ test("RUG Thresh cards use their correct types", () => {
 
 test("Landstill preserves the approved 60-card main deck with an additional Island", () => {
   const deck = findDeckBySlug("landstill");
-  expect(deck?.main).toEqual([[2, "Eternal Dragon"], [3, "Engineered Explosives"], [1, "Oblivion Stone"], [4, "Ponder"], [4, "Counterspell"], [2, "Mana Leak"], [2, "Spell Snare"], [2, "Cunning Wish"], [2, "Fact or Fiction"], [2, "Innocent Blood"], [1, "Condemn"], [1, "Last Breath"], [3, "Decree of Justice"], [2, "Wrath of God"], [2, "Humility"], [4, "Standstill"], [1, "Academy Ruins"], [4, "Flooded Strand"], [4, "Island"], [4, "Faerie Conclave"], [2, "Plains"], [2, "Polluted Delta"], [1, "Godless Shrine"], [4, "Hallowed Fountain"], [1, "Watery Grave"]]);
+  expect(deck?.main).toEqual([[2, "Eternal Dragon"], [3, "Engineered Explosives"], [1, "Oblivion Stone"], [4, "Ponder"], [4, "Counterspell"], [2, "Mana Leak"], [2, "Spell Snare"], [2, "Cunning Wish"], [2, "Fact or Fiction"], [2, "Innocent Blood"], [2, "Porphyry Nodes"], [3, "Decree of Justice"], [2, "Wrath of God"], [2, "Humility"], [4, "Standstill"], [1, "Academy Ruins"], [4, "Flooded Strand"], [4, "Island"], [4, "Faerie Conclave"], [2, "Plains"], [2, "Polluted Delta"], [1, "Godless Shrine"], [4, "Hallowed Fountain"], [1, "Watery Grave"]]);
   expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
   expect(deck?.main.find(([, name]) => name === "Island")).toEqual([4, "Island"]);
   expect(deck?.main.filter(([, name]) => cardTypes[name] === "Lands").reduce((total, [quantity]) => total + quantity, 0)).toBe(23);
@@ -371,10 +371,11 @@ test("Landstill cards have correct types and respect the combined four-copy limi
   }
   for (const [name, quantity] of Object.entries(counts)) expect(quantity, name).toBeLessThanOrEqual(4);
   for (const name of ["Innocent Blood", "Decree of Justice", "Wrath of God"]) expect(cardTypes[name]).toBe("Sorceries");
-  for (const name of ["Condemn", "Last Breath", "Pulse of the Fields", "Return to Dust", "Slaughter Pact"]) expect(cardTypes[name]).toBe("Instants");
+  for (const name of ["Pulse of the Fields", "Return to Dust", "Slaughter Pact"]) expect(cardTypes[name]).toBe("Instants");
   expect(cardTypes["Faerie Conclave"]).toBe("Lands");
   expect(cardTypes["Oblivion Stone"]).toBe("Artifacts");
   expect(cardTypes["Humility"]).toBe("Enchantments");
+  expect(cardTypes["Porphyry Nodes"]).toBe("Enchantments");
   expect(cardTypes["Standstill"]).toBe("Enchantments");
 });
 
