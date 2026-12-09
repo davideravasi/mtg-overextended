@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { z } from "zod";
 import { DeckWidget } from "@/components/deck-widget";
 import { decks, deckSlug, findDeckBySlug } from "@/lib/format-data";
-import socialPreview from "@/assets/overextended-social-preview.jpg.asset.json";
+import socialPreview from "@/assets/overextended-social-preview-logo-right.jpg.asset.json";
 
 export const Route = createFileRoute("/decks")({
   // An unknown or missing value simply falls back to the first deck.

@@ -6,7 +6,7 @@ import { bannedCards, deckSlug, decks, legalSets } from "@/lib/format-data";
 import formatCover from "@/assets/overextended-artwork-mosaic-orange.webp.asset.json";
 import mobileFormatCover from "@/assets/overextended-artwork-mosaic-mobile-orange.webp.asset.json";
 import titleImage from "@/assets/overextended-title-forest-halo-v7.png.asset.json";
-import socialPreview from "@/assets/overextended-social-preview.jpg.asset.json";
+import socialPreview from "@/assets/overextended-social-preview-logo-right.jpg.asset.json";
 
 const socialCoverUrl = `https://overextended-deck-compass.lovable.app${socialPreview.url}`;
 
