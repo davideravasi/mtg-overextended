@@ -1,10 +1,23 @@
 import { decks, deckSlug, findDeckBySlug, cardTypes, legalSets, bannedCards } from "@/lib/format-data";
 
-test("Extras includes exactly the eleven owner-linked Judge promo sets through 2008", () => {
-  const extras = legalSets.find((block) => block.block === "Extras");
-  expect(extras?.sets.map((set) => set.scryfallCode ?? set.code)).toEqual([
-    "jgp", "g99", "g00", "g01", "g02", "g03", "g04", "g05", "g06", "g07", "g08",
-  ]);
+test("the legal pool is Tempest through Eventide with no Judge promo sets", () => {
+  expect(legalSets.map((block) => block.block)).not.toContain("Extras");
+  const sets = legalSets.flatMap((block) => block.sets);
+  expect(sets.filter((set) => /judge/i.test(set.name))).toEqual([]);
+  expect(sets[0]?.name).toBe("Tempest");
+  expect(sets.map((set) => set.name)).toContain("Eventide");
+});
+
+test("no example deck plays a card that was only legal through the Judge promo sets", () => {
+  const played = new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name)));
+  for (const name of ["Lightning Bolt", "Regrowth", "Mishra's Factory", "Maze of Ith"]) expect(played.has(name), name).toBe(false);
+});
+
+test("the banlist adds Parallax Tide and drops Simian Spirit Guide and Sol Ring", () => {
+  expect(bannedCards).toContain("Parallax Tide");
+  expect(bannedCards).not.toContain("Simian Spirit Guide");
+  expect(bannedCards).not.toContain("Sol Ring");
+  expect(bannedCards).toHaveLength(35);
 });
 
 test("deck slugs are URL-friendly and resolve back to their deck", () => {
@@ -21,7 +34,7 @@ test("example decks contain the owner-supplied lists", () => {
 
 test("Eternal Garden preserves the approved main deck without Maze of Ith", () => {
   const deck = decks.find((item) => item.name === "Eternal Garden");
-  expect(deck?.main).toEqual([[4,"Manabond"],[4,"Exploration"],[4,"Life from the Loam"],[1,"Crucible of Worlds"],[3,"Gamble"],[3,"Intuition"],[1,"Engineered Explosives"],[4,"Mishra's Factory"],[1,"Treetop Village"],[1,"Nantuko Monastery"],[4,"Rishadan Port"],[4,"Wasteland"],[4,"Tranquil Thicket"],[1,"Kor Haven"],[1,"Ghost Quarter"],[1,"Prahv, Spires of Order"],[3,"Quicksand"],[1,"Barbarian Ring"],[1,"Nomad Stadium"],[1,"Academy Ruins"],[1,"Mindslaver"],[1,"Ensnaring Bridge"],[3,"Stomping Ground"],[1,"Temple Garden"],[3,"Breeding Pool"],[2,"Windswept Heath"],[2,"Wooded Foothills"]]);
+  expect(deck?.main).toEqual([[4,"Manabond"],[4,"Exploration"],[4,"Life from the Loam"],[1,"Crucible of Worlds"],[3,"Gamble"],[3,"Intuition"],[1,"Engineered Explosives"],[4,"Treetop Village"],[1,"Nantuko Monastery"],[4,"Rishadan Port"],[4,"Wasteland"],[3,"Tranquil Thicket"],[1,"Kor Haven"],[1,"Ghost Quarter"],[1,"Prahv, Spires of Order"],[3,"Quicksand"],[1,"Barbarian Ring"],[1,"Nomad Stadium"],[1,"Academy Ruins"],[1,"Mindslaver"],[1,"Ensnaring Bridge"],[3,"Stomping Ground"],[1,"Temple Garden"],[3,"Breeding Pool"],[2,"Windswept Heath"],[2,"Wooded Foothills"],[1,"Forest"],[1,"Island"]]);
   expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
 });
 
@@ -197,7 +210,7 @@ test("Eternal Garden replaces three Mazes with Kor Haven, Quicksand and Ghost Qu
 test("Rock replaces two Sakura-Tribe Elders with Yavimaya Hollow and Llanowar Wastes", () => {
   const deck = findDeckBySlug("rock");
   expect(deck?.cover).toBe("Recurring Nightmare");
-  expect(deck?.main).toEqual([[3, "Eternal Witness"], [2, "Kitchen Finks"], [1, "Deranged Hermit"], [1, "Withered Wretch"], [4, "Birds of Paradise"], [2, "Wall of Blossoms"], [1, "Kodama of the North Tree"], [2, "Vampiric Tutor"], [2, "Smother"], [4, "Cabal Therapy"], [2, "Thoughtseize"], [4, "Pernicious Deed"], [2, "Putrefy"], [1, "Regrowth"], [2, "Recurring Nightmare"], [2, "Scrabbling Claws"], [1, "Phyrexian Arena"], [4, "Treetop Village"], [4, "Overgrown Tomb"], [5, "Forest"], [4, "Swamp"], [1, "Twilight Mire"], [2, "Bloodstained Mire"], [1, "Volrath's Stronghold"], [1, "Dust Bowl"], [1, "Yavimaya Hollow"], [1, "Llanowar Wastes"]]);
+  expect(deck?.main).toEqual([[3, "Eternal Witness"], [2, "Kitchen Finks"], [1, "Deranged Hermit"], [2, "Withered Wretch"], [4, "Birds of Paradise"], [2, "Wall of Blossoms"], [1, "Kodama of the North Tree"], [2, "Vampiric Tutor"], [2, "Smother"], [4, "Cabal Therapy"], [2, "Thoughtseize"], [4, "Pernicious Deed"], [2, "Putrefy"], [2, "Recurring Nightmare"], [2, "Scrabbling Claws"], [1, "Phyrexian Arena"], [4, "Treetop Village"], [4, "Overgrown Tomb"], [5, "Forest"], [4, "Swamp"], [1, "Twilight Mire"], [2, "Bloodstained Mire"], [1, "Volrath's Stronghold"], [1, "Dust Bowl"], [1, "Yavimaya Hollow"], [1, "Llanowar Wastes"]]);
   expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
 });
 
@@ -210,7 +223,7 @@ test("Rock has the supplied sideboard plus one Naturalize", () => {
 test("Rock’s new cards have their correct visual grouping", () => {
   for (const name of ["Sakura-Tribe Elder", "Kitchen Finks", "Deranged Hermit", "Withered Wretch", "Kodama of the North Tree"]) expect(cardTypes[name], name).toBe("Creatures");
   for (const name of ["Naturalize", "Vampiric Tutor", "Putrefy", "Diabolic Edict"]) expect(cardTypes[name], name).toBe("Instants");
-  for (const name of ["Thoughtseize", "Regrowth"]) expect(cardTypes[name], name).toBe("Sorceries");
+  for (const name of ["Thoughtseize"]) expect(cardTypes[name], name).toBe("Sorceries");
   for (const name of ["Recurring Nightmare", "Phyrexian Arena", "Engineered Plague"]) expect(cardTypes[name], name).toBe("Enchantments");
   for (const name of ["Scrabbling Claws"]) expect(cardTypes[name], name).toBe("Artifacts");
   for (const name of ["Twilight Mire", "Bloodstained Mire", "Volrath's Stronghold", "Dust Bowl", "Yavimaya Hollow", "Llanowar Wastes"]) expect(cardTypes[name], name).toBe("Lands");

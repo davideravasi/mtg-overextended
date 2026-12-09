@@ -49,7 +49,6 @@ const cardPrintingIds: Record<string, string> = {
   "Vampiric Tutor": "c8505bc8-218f-4b56-be78-ebde535ebaa0", // 6ED (owner-selected artwork)
   "Thoughtseize": "3df8c148-e87d-4043-9d8b-ec72bf8b6d5d", // LRW
   "Putrefy": "0a16086c-5a74-45d0-8b38-e832cfbc80f7", // RAV
-  "Regrowth": "badc73ec-3728-4246-90c7-5f4eb7051ed5", // LEA
   "Recurring Nightmare": "c8173030-1c33-417c-b8e9-79231b6a85a7", // EXO
   "Scrabbling Claws": "415027f8-ccef-4b38-ace2-db4e94f066fe", // MRD
   "Phyrexian Arena": "84e19975-e3e1-453b-b902-a1b1fc1d8504", // APC
@@ -172,7 +171,6 @@ const cardPrintingIds: Record<string, string> = {
   "Intuition": "c99f6785-e5a1-4fdc-9fb5-e1a372e7e848", // TMP
   "Mindslaver": "98fb1eaa-2871-491a-a4f5-3e358778ba40", // MRD
   "Ensnaring Bridge": "27d838a1-2739-45f7-a856-6202334fa76a", // STH
-  "Mishra's Factory": "a696c5b6-f216-454d-8029-74e84bbd1428", // ATQ
   "Treetop Village": "02212bd8-0c0f-4e8e-99f1-a8477476c03a", // ULG
   "Nantuko Monastery": "cb870406-9d59-4493-9f81-0f4b84642001", // JUD
   "Rishadan Port": "477a1f53-5cdf-4b45-b584-2e36b31a3fdb", // MMQ
@@ -252,6 +250,7 @@ const cardPrintingIds: Record<string, string> = {
   "Mountain": "eace2c85-976c-425e-9800-5a6ccbd91b56",
   "Myr Enforcer": "eeeef899-a8b5-4416-a208-3bd5a0c7177b",
   "Oath of Druids": "cf14de50-d123-400c-862e-2c95fd2aa23f",
+  "Parallax Tide": "7fe593eb-df3c-43e5-97a6-418f91e87cb3", // NEM (first printing)
   "Pernicious Deed": "ae4cbb33-4947-49f0-b612-a92141fbfaa6",
   "Pithing Needle": "78eb9e1d-113e-45ff-8435-32ee42fa5631",
   "Polluted Delta": "0f7585c8-9e21-4eef-afc1-2852de23db2f",
@@ -266,10 +265,8 @@ const cardPrintingIds: Record<string, string> = {
   "Sensei's Divining Top": "4a08ca06-58db-4ce6-b490-be4bea8956a1",
   "Serra's Sanctum": "f7a18130-dbaa-4657-a885-3a96a985935a",
   "Shatter": "50dc7fc1-cb6a-4c68-b993-1a25cf16226e",
-  "Simian Spirit Guide": "5d7f701c-dcdc-4067-8d00-b4b7aadee9ba",
   "Smother": "9a8321af-d667-44e7-8c03-3957286604b9",
   "Skullclamp": "55318397-de3c-47ea-a088-72a24df5c8fa", // DST
-  "Sol Ring": "1a5b855b-f391-4963-a3d9-47880e084a7f",
   "Somber Hoverguard": "83a46ac2-d96d-4d5a-94fc-a9fc83a9ea1d",
   "Spark Elemental": "b9c8bcb2-8247-4d91-baf6-b08de1eb9cde",
   "Sulfuric Vortex": "79955e27-eef7-43bd-9895-e9209ed1537f",

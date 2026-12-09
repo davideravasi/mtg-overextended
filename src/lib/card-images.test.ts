@@ -50,7 +50,6 @@ const firstPrintingIds: Record<string, string> = {
   "Vampiric Tutor": "0a07cba3-2e8d-48ec-a6f8-4d2edfcd833d", // VIS
   "Thoughtseize": "3df8c148-e87d-4043-9d8b-ec72bf8b6d5d", // LRW
   "Putrefy": "0a16086c-5a74-45d0-8b38-e832cfbc80f7", // RAV
-  "Regrowth": "badc73ec-3728-4246-90c7-5f4eb7051ed5", // LEA
   "Recurring Nightmare": "c8173030-1c33-417c-b8e9-79231b6a85a7", // EXO
   "Scrabbling Claws": "415027f8-ccef-4b38-ace2-db4e94f066fe", // MRD
   "Phyrexian Arena": "84e19975-e3e1-453b-b902-a1b1fc1d8504", // APC
@@ -172,7 +171,6 @@ const firstPrintingIds: Record<string, string> = {
   "Intuition": "c99f6785-e5a1-4fdc-9fb5-e1a372e7e848", // TMP
   "Mindslaver": "98fb1eaa-2871-491a-a4f5-3e358778ba40", // MRD
   "Ensnaring Bridge": "27d838a1-2739-45f7-a856-6202334fa76a", // STH
-  "Mishra's Factory": "a696c5b6-f216-454d-8029-74e84bbd1428", // ATQ
   "Treetop Village": "02212bd8-0c0f-4e8e-99f1-a8477476c03a", // ULG
   "Nantuko Monastery": "cb870406-9d59-4493-9f81-0f4b84642001", // JUD
   "Rishadan Port": "477a1f53-5cdf-4b45-b584-2e36b31a3fdb", // MMQ
@@ -268,7 +266,7 @@ test("every decklist image uses its first printing or owner-approved artwork", (
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(191);
+  expect(deckCardNames).toHaveLength(189);
   for (const name of deckCardNames) {
     const id = selectedDeckPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();
@@ -283,6 +281,7 @@ test("newly banned cards are listed and shown with their first paper printing", 
     "Academy Rector": "4367bc78-0912-4abd-8edd-bc792558d01a", // Urza's Destiny
     "Aether Vial": "741c479b-5e92-4837-9673-9bc72aa11d26", // Darksteel
     "Show and Tell": "4b851c17-55ed-4671-b471-dc7b34944432", // Urza's Saga
+    "Parallax Tide": "7fe593eb-df3c-43e5-97a6-418f91e87cb3", // Nemesis
   };
   for (const [name, id] of Object.entries(firstPrintings)) {
     expect(bannedCards, name).toContain(name);
@@ -295,7 +294,6 @@ test("deck image updates preserve the explicitly selected banlist printings", ()
   expect(cardImages["Dark Ritual"]).toContain("bf4708e8-2149-4990-987c-2ea55fc6c508");
   expect(cardImages["Flash"]).toContain("f4e2f44d-74a9-4635-bf10-bf4cf179cab5");
   expect(cardImages["Goblin Recruiter"]).toContain("61bd1548-2ffa-4705-ba88-913f37d4ce92");
-  expect(cardImages["Sol Ring"]).toContain("1a5b855b-f391-4963-a3d9-47880e084a7f");
 });
 
 test("deck links open the same selected printing as the displayed card", () => {
@@ -314,7 +312,6 @@ test("banlist links open their pictured printing, including the selected excepti
   expect(cardLink("Dark Ritual")).toBe("https://scryfall.com/card/bf4708e8-2149-4990-987c-2ea55fc6c508");
   expect(cardLink("Flash")).toBe("https://scryfall.com/card/f4e2f44d-74a9-4635-bf10-bf4cf179cab5");
   expect(cardLink("Goblin Recruiter")).toBe("https://scryfall.com/card/61bd1548-2ffa-4705-ba88-913f37d4ce92");
-  expect(cardLink("Sol Ring")).toBe("https://scryfall.com/card/1a5b855b-f391-4963-a3d9-47880e084a7f");
 });
 
 

@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Remove all Judge Gift Card sets and update every format summary; list Lightning Bolt among the missing staples.
+- [x] Update Eternal Garden and Rock, unban Simian Spirit Guide and Sol Ring, ban Parallax Tide.
+- [x] Verify the homepage, banlist and both decks at 60/15 on desktop and mobile.
+
 - [x] Add Dark Goblin with the original main deck and approved sideboard Sharpshooter, historical description, and first-print artwork.
 - [x] Correct the earlier main-deck count and undo the utility additions as requested.
 - [x] Verify 60/15 totals, the combined four-copy limit, printing links, and homepage navigation on desktop and mobile.
