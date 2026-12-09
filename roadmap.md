@@ -90,3 +90,6 @@
 
 - [x] Add Landstill with the approved swaps, fourth Island, Standstill cover, description and original card printings.
 - [x] Verify Landstill totals, printing links, and homepage navigation on desktop and mobile.
+
+- [x] Add Doran Junk, TEPS and Burn (four Price of Progress in place of Spark Elemental, Keldon Marauders cover) with descriptions and first-print artwork.
+- [x] Verify 60/15 totals, covers, card images and homepage navigation on desktop and mobile.

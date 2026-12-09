@@ -2,6 +2,38 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks } from "@/lib/format-data";
 
 const firstPrintingIds: Record<string, string> = {
+  "Treefolk Harbinger": "9ef45cdc-2e1c-40c7-8978-b09a50f511fb", // LRW (first printing)
+  "Doran, the Siege Tower": "b006b169-295d-4ead-8e8e-29a9c3246025", // LRW (first printing)
+  "Dark Confidant": "94f7a441-bf2d-46fb-a7b6-9bd6137f86d9", // RAV (first printing)
+  "Loxodon Hierarch": "a1d3ccca-8040-4a5f-9f2b-6fdb1a033234", // RAV (first printing)
+  "Chameleon Colossus": "5459f1e6-7019-427d-9e2d-e494b3cd52d2", // MOR (first printing)
+  "Murmuring Bosk": "7d4f8cc7-3d02-4cf2-920f-2cc32b58f397", // MOR (first printing)
+  "Shizo, Death's Storehouse": "2de9a046-3db1-436e-b666-ba96e2e8c5db", // CHK (first printing)
+  "Seal of Primordium": "b2ba91ee-1f8e-47db-bb2d-bbb62039db17", // PLC (first printing)
+  "Nameless Inversion": "94b4e4d2-2358-48d2-9a2a-3d17afea28f5", // LRW (first printing)
+  "Cabal Ritual": "5403b49d-03a7-4cc3-af3c-df098c1c9c2e", // TOR (first printing)
+  "Rite of Flame": "c062caf7-f0eb-44db-9f74-e6711a13fada", // CSP (first printing)
+  "Plunge into Darkness": "d21c74b4-dd9e-43d6-ad0a-06e026a8d672", // 5DN (first printing)
+  "Channel the Suns": "7bf574c8-a7e0-482e-bb41-680454988097", // 5DN (first printing)
+  "Mind's Desire": "3c7474e1-cfae-4867-a11a-d5cf9ff7ea5f", // SCG (first printing)
+  "Tendrils of Agony": "0559352e-95c1-403b-bd8f-d0679717cfa2", // SCG (first printing)
+  "Chromatic Star": "1d7a1357-debd-49b0-9fd5-560d5b3f589e", // TSP (first printing)
+  "Geothermal Crevice": "e744b593-13fe-4967-b492-ac02f5815e57", // INV (first printing)
+  "Gemstone Mine": "09507f7f-c58f-4f57-b878-b39811a5b619", // WTH (first printing)
+  "Irrigation Ditch": "977f1b44-166c-4faf-8a7b-d431707e90ce", // INV (first printing)
+  "Pact of Negation": "cca467a2-a2b3-4bdf-9d60-62979f675347", // FUT (first printing)
+  "Tranquility": "774cc5a6-3a69-4812-add4-eb5eb6389238", // LEA (first printing)
+  "Empty the Warrens": "952bb27c-c58a-478a-b637-eb4f7e1e0ab4", // TSP (first printing)
+  "Price of Progress": "8e5283db-3e22-4862-9d95-56d03d09c2ae", // EXO (first printing)
+  "Shrapnel Blast": "056affab-4e2a-4b68-b864-d879becd3c45", // MRD (first printing)
+  "Shard Volley": "43db4810-078e-487a-afef-57cbc1db0cc7", // MOR (first printing)
+  "Magma Jet": "51ea1728-08aa-4553-90b2-919c70712ed5", // 5DN (first printing)
+  "Chain of Plasma": "f94aa774-9036-4016-8880-4bde2710cb90", // ONS (first printing)
+  "Lava Spike": "60b2fae1-242b-45e0-a757-b1adc02c06f3", // CHK (first printing)
+  "Snow-Covered Mountain": "ccd3afb3-5574-4f2d-adbe-969a428f1c63", // ICE (first printing)
+  "Pyrostatic Pillar": "5973cd53-f6cd-4edc-b952-f6d3eef97988", // SCG (first printing)
+  "Shattering Spree": "d6dcff21-5900-43c4-a38b-cdc19c704ce4", // GPT (first printing)
+  "Flaring Pain": "eeb5c96a-1d16-459d-9968-ced9a8f1c520", // JUD (first printing)
   "Eternal Dragon": "0596928c-2b20-4dbb-aa78-3ab6c3ce0d72", // SCG (first printing)
   "Oblivion Stone": "ddba1566-2778-4636-b4d3-9095fb2d83c8", // MRD (first printing)
   "Innocent Blood": "d26af8f6-df64-4027-880c-f2fae2d8103f", // ODY (first printing)
@@ -288,7 +320,7 @@ test("every decklist image uses its first printing or owner-approved artwork", (
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(217);
+  expect(deckCardNames).toHaveLength(256);
   for (const name of deckCardNames) {
     const id = selectedDeckPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();

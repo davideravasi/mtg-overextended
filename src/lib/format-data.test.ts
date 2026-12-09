@@ -29,7 +29,7 @@ test("deck slugs are URL-friendly and resolve back to their deck", () => {
 });
 
 test("example decks contain the owner-supplied lists", () => {
-  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter", "Welder Midrange", "Rock", "Previous Level Blue", "Dark Goblin", "RUG Thresh", "Landstill"]);
+  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter", "Welder Midrange", "Rock", "Previous Level Blue", "Dark Goblin", "RUG Thresh", "Landstill", "Doran Junk", "TEPS", "Burn"]);
 });
 
 test("Eternal Garden preserves the approved main deck without Maze of Ith", () => {
@@ -376,4 +376,44 @@ test("Landstill cards have correct types and respect the combined four-copy limi
   expect(cardTypes["Oblivion Stone"]).toBe("Artifacts");
   expect(cardTypes["Humility"]).toBe("Enchantments");
   expect(cardTypes["Standstill"]).toBe("Enchantments");
+});
+
+
+test.each([
+  ["doran-junk", "Doran, the Siege Tower", [[4, "Treefolk Harbinger"], [4, "Doran, the Siege Tower"], [4, "Dark Confidant"], [4, "Tarmogoyf"], [3, "Eternal Witness"], [2, "Loxodon Hierarch"], [1, "Chameleon Colossus"], [3, "Smother"], [4, "Vindicate"], [4, "Cabal Therapy"], [2, "Thoughtseize"], [2, "Umezawa's Jitte"], [4, "Windswept Heath"], [4, "Treetop Village"], [2, "Bloodstained Mire"], [2, "Forest"], [2, "Temple Garden"], [2, "Overgrown Tomb"], [1, "Murmuring Bosk"], [1, "Wooded Foothills"], [1, "Polluted Delta"], [1, "Swamp"], [1, "Plains"], [1, "Godless Shrine"], [1, "Shizo, Death's Storehouse"]], [[1, "Loxodon Hierarch"], [1, "Umezawa's Jitte"], [1, "Thoughtseize"], [3, "Pernicious Deed"], [3, "Seal of Primordium"], [3, "Sphere of Law"], [2, "Krosan Grip"], [1, "Nameless Inversion"]]],
+  ["teps", "Mind's Desire", [[4, "Seething Song"], [4, "Cabal Ritual"], [4, "Rite of Flame"], [3, "Plunge into Darkness"], [3, "Peer Through Depths"], [4, "Burning Wish"], [3, "Channel the Suns"], [3, "Mind's Desire"], [2, "Tendrils of Agony"], [4, "Lotus Bloom"], [4, "Chromatic Sphere"], [4, "Chromatic Star"], [2, "Chrome Mox"], [4, "Tinder Farm"], [4, "Sulfur Vent"], [3, "Geothermal Crevice"], [3, "Gemstone Mine"], [2, "Irrigation Ditch"]], [[1, "Channel the Suns"], [1, "Mind's Desire"], [1, "Tendrils of Agony"], [3, "Tormod's Crypt"], [3, "Pact of Negation"], [3, "Slaughter Pact"], [1, "Pyroclasm"], [1, "Tranquility"], [1, "Empty the Warrens"]]],
+  ["burn", "Keldon Marauders", [[4, "Mogg Fanatic"], [4, "Keldon Marauders"], [4, "Price of Progress"], [4, "Shrapnel Blast"], [4, "Shard Volley"], [3, "Magma Jet"], [2, "Incinerate"], [2, "Chain of Plasma"], [4, "Lava Spike"], [4, "Rift Bolt"], [4, "Sulfuric Vortex"], [4, "Great Furnace"], [3, "Darksteel Citadel"], [3, "Blinkmoth Nexus"], [4, "Barbarian Ring"], [7, "Snow-Covered Mountain"]], [[4, "Pyrostatic Pillar"], [3, "Shattering Spree"], [3, "Flaring Pain"], [3, "Pithing Needle"], [2, "Sun Droplet"]]],
+] as const)("%s keeps its supplied 60-card main deck, 15-card sideboard and cover", (slug, cover, main, side) => {
+  const deck = findDeckBySlug(slug);
+  expect(deck?.main).toEqual(main);
+  expect(deck?.side).toEqual(side);
+  expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
+  expect(deck?.side.reduce((total, [quantity]) => total + quantity, 0)).toBe(15);
+  expect(deck?.cover).toBe(cover);
+  const counts: Record<string, number> = {};
+  for (const [quantity, name] of [...main, ...side]) {
+    expect(cardTypes[name], name).toBeDefined();
+    expect(bannedCards, name).not.toContain(name);
+    counts[name] = (counts[name] ?? 0) + quantity;
+  }
+  for (const [name, quantity] of Object.entries(counts)) {
+    if (cardTypes[name] === "Lands" && /^(Snow-Covered )?(Plains|Island|Swamp|Mountain|Forest)$/.test(name)) continue;
+    expect(quantity, name).toBeLessThanOrEqual(4);
+  }
+});
+
+test("Burn runs four Price of Progress in place of Spark Elemental", () => {
+  const deck = findDeckBySlug("burn");
+  expect(deck?.main.find(([, name]) => name === "Price of Progress")).toEqual([4, "Price of Progress"]);
+  expect(deck?.main.some(([, name]) => name === "Spark Elemental")).toBe(false);
+  expect(deck?.main.some(([, name]) => name === "Lightning Bolt")).toBe(false);
+});
+
+test("the three newest decks group their cards under the correct types", () => {
+  for (const name of ["Treefolk Harbinger", "Doran, the Siege Tower", "Dark Confidant", "Loxodon Hierarch", "Chameleon Colossus", "Keldon Marauders"]) expect(cardTypes[name], name).toBe("Creatures");
+  for (const name of ["Nameless Inversion", "Cabal Ritual", "Plunge into Darkness", "Pact of Negation", "Price of Progress", "Shrapnel Blast", "Shard Volley", "Magma Jet", "Chain of Plasma", "Flaring Pain"]) expect(cardTypes[name], name).toBe("Instants");
+  for (const name of ["Rite of Flame", "Channel the Suns", "Mind's Desire", "Tendrils of Agony", "Tranquility", "Empty the Warrens", "Lava Spike", "Shattering Spree"]) expect(cardTypes[name], name).toBe("Sorceries");
+  for (const name of ["Seal of Primordium", "Pyrostatic Pillar", "Sulfuric Vortex"]) expect(cardTypes[name], name).toBe("Enchantments");
+  for (const name of ["Chromatic Star", "Chromatic Sphere", "Lotus Bloom"]) expect(cardTypes[name], name).toBe("Artifacts");
+  for (const name of ["Murmuring Bosk", "Shizo, Death's Storehouse", "Geothermal Crevice", "Gemstone Mine", "Irrigation Ditch", "Snow-Covered Mountain", "Great Furnace", "Darksteel Citadel", "Blinkmoth Nexus"]) expect(cardTypes[name], name).toBe("Lands");
 });
