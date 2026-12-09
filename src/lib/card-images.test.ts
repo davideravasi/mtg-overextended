@@ -2,6 +2,13 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks } from "@/lib/format-data";
 
 const firstPrintingIds: Record<string, string> = {
+  "Vendilion Clique": "f53d8540-fb6d-4d4c-b467-ebfbfa53c880", // MOR (first printing)
+  "Nimble Mongoose": "99e5ecf5-a662-4df0-a6ba-9177c62b6503", // ODY (first printing)
+  "Dead // Gone": "96fd8d8e-8f2a-4240-bcb7-18f73fd47bd5", // PLC (first printing)
+  "Opt": "958262ec-8e52-40cf-a9fd-a60e42643e15", // INV (first printing)
+  "Fire // Ice": "f98f4538-5b5b-475d-b98f-49d01dae6f04", // APC (first printing)
+  "Submerge": "d2741fe4-37fe-427f-ae85-5107991d4eee", // NEM (first printing)
+  "Guttural Response": "e0662ab6-b475-4b8d-ae77-a9b654e611da", // SHM (first printing)
   "Gempalm Incinerator": "2687c311-fd0c-4fe0-bce8-e3f412216796", // LGN (first printing)
   "Goblin Matron": "f99dc21c-8600-49bf-b0a3-c981f7ec7ac3", // P02 (first printing)
   "Goblin Piledriver": "f6c4df1f-f148-42ec-8e22-e7114216927d", // ONS (first printing)
@@ -267,7 +274,7 @@ test("every decklist image uses its first printing or owner-approved artwork", (
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(189);
+  expect(deckCardNames).toHaveLength(197);
   for (const name of deckCardNames) {
     const id = selectedDeckPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();

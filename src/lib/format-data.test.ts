@@ -29,7 +29,7 @@ test("deck slugs are URL-friendly and resolve back to their deck", () => {
 });
 
 test("example decks contain the owner-supplied lists", () => {
-  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter", "Welder Midrange", "Rock", "Previous Level Blue", "Dark Goblin"]);
+  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter", "Welder Midrange", "Rock", "Previous Level Blue", "Dark Goblin", "RUG Thresh"]);
 });
 
 test("Eternal Garden preserves the approved main deck without Maze of Ith", () => {
@@ -307,4 +307,38 @@ test("Dark Goblin cards use their correct types", () => {
   for (const name of ["Ancient Grudge", "Krosan Grip"]) expect(cardTypes[name], name).toBe("Instants");
   for (const name of ["Chrome Mox", "Tormod's Crypt"]) expect(cardTypes[name], name).toBe("Artifacts");
   for (const name of ["Auntie's Hovel", "Blood Crypt", "Mutavault", "Pendelhaven", "Bloodstained Mire", "Mountain", "Overgrown Tomb", "Wooded Foothills"]) expect(cardTypes[name], name).toBe("Lands");
+});
+
+test("RUG Thresh has the owner-approved 60-card main deck and Nimble Mongoose cover", () => {
+  const deck = findDeckBySlug("rug-thresh");
+  expect(deck?.main).toEqual([[1, "Vendilion Clique"], [4, "Nimble Mongoose"], [4, "Tarmogoyf"], [1, "Dead // Gone"], [4, "Opt"], [4, "Daze"], [4, "Fire // Ice"], [4, "Counterspell"], [4, "Incinerate"], [4, "Spell Snare"], [4, "Stifle"], [4, "Ponder"], [3, "Flooded Strand"], [1, "Wooded Foothills"], [2, "Polluted Delta"], [4, "Breeding Pool"], [4, "Steam Vents"], [4, "Wasteland"]]);
+  expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
+  expect(deck?.cover).toBe("Nimble Mongoose");
+  expect(findDeckBySlug("rug-tresh")?.name).toBe("RUG Thresh");
+});
+
+test("RUG Thresh has 15 sideboard cards with Guttural Response instead of Pyroblast", () => {
+  const deck = findDeckBySlug("rug-thresh");
+  expect(deck?.side).toEqual([[4, "Submerge"], [3, "Guttural Response"], [1, "Pyroclasm"], [2, "Krosan Grip"], [2, "Pithing Needle"], [3, "Tormod's Crypt"]]);
+  expect(deck?.side.reduce((total, [quantity]) => total + quantity, 0)).toBe(15);
+});
+
+test("RUG Thresh avoids banned and out-of-pool cards and respects the four-copy limit", () => {
+  const deck = findDeckBySlug("rug-thresh");
+  expect(deck).toBeDefined();
+  if (!deck) return;
+  const counts: Record<string, number> = {};
+  for (const [quantity, name] of [...deck.main, ...deck.side]) {
+    counts[name] = (counts[name] ?? 0) + quantity;
+    expect(bannedCards, name).not.toContain(name);
+    expect(["Force of Will", "Lightning Bolt", "Pyroblast", "Tropical Island", "Volcanic Island"], name).not.toContain(name);
+  }
+  for (const [name, quantity] of Object.entries(counts)) expect(quantity, name).toBeLessThanOrEqual(4);
+});
+
+test("RUG Thresh cards use their correct types", () => {
+  for (const name of ["Vendilion Clique", "Nimble Mongoose", "Tarmogoyf"]) expect(cardTypes[name], name).toBe("Creatures");
+  for (const name of ["Dead // Gone", "Opt", "Fire // Ice", "Submerge", "Guttural Response", "Incinerate", "Counterspell"]) expect(cardTypes[name], name).toBe("Instants");
+  for (const name of ["Ponder", "Pyroclasm"]) expect(cardTypes[name], name).toBe("Sorceries");
+  for (const name of ["Breeding Pool", "Steam Vents", "Wasteland"]) expect(cardTypes[name], name).toBe("Lands");
 });
