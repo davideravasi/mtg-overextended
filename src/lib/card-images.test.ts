@@ -2,6 +2,20 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks } from "@/lib/format-data";
 
 const firstPrintingIds: Record<string, string> = {
+  "Eternal Dragon": "0596928c-2b20-4dbb-aa78-3ab6c3ce0d72", // SCG (first printing)
+  "Oblivion Stone": "ddba1566-2778-4636-b4d3-9095fb2d83c8", // MRD (first printing)
+  "Innocent Blood": "d26af8f6-df64-4027-880c-f2fae2d8103f", // ODY (first printing)
+  "Condemn": "58d4f5a0-b2d0-4a60-b1e1-bb2140abfd6d", // DIS (first printing)
+  "Last Breath": "3b540da2-f8c6-48d6-af6d-db78958f0a17", // MMQ (first printing)
+  "Decree of Justice": "5e8a7e5c-f252-4de8-94d7-e7327210bf26", // SCG (first printing)
+  "Wrath of God": "a2788d69-6a3a-42f0-8736-cc6b57755ecd", // LEA (first printing)
+  "Humility": "a2fb7128-806b-4148-80fe-eb967f248021", // TMP (first printing)
+  "Standstill": "3ede3f6f-e642-4fe4-aa37-0f01cdf4d149", // ODY (first printing)
+  "Faerie Conclave": "ae3ede87-b026-4781-81ab-8652664f8e41", // ULG (first printing)
+  "Meddling Mage": "176f84c6-aa5e-449c-bd2b-cc91a898f0c7", // PLS (first printing)
+  "Pulse of the Fields": "bdedff5d-4c5d-4120-9d9a-4bb5b0b2d2f2", // DST (first printing)
+  "Return to Dust": "48185c8f-ac41-46e2-85b1-760abac914ac", // TSP (first printing)
+  "Slaughter Pact": "42696fdb-de1f-44ae-bef3-b6af068958d0", // FUT (first printing)
   "Vendilion Clique": "f53d8540-fb6d-4d4c-b467-ebfbfa53c880", // MOR (first printing)
   "Nimble Mongoose": "99e5ecf5-a662-4df0-a6ba-9177c62b6503", // ODY (first printing)
   "Dead // Gone": "96fd8d8e-8f2a-4240-bcb7-18f73fd47bd5", // PLC (first printing)
@@ -274,7 +288,7 @@ test("every decklist image uses its first printing or owner-approved artwork", (
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(197);
+  expect(deckCardNames).toHaveLength(217);
   for (const name of deckCardNames) {
     const id = selectedDeckPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();

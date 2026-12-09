@@ -81,3 +81,6 @@
 - [x] Replace Enduring Ideal’s tutors with two Ponder and two Peer Through Depths.
 - [x] Exclude Judge Gift Cards 2009, update all format summaries, and replace Eternal Garden’s Mazes with Kor Haven, Quicksand and Ghost Quarter.
 - [x] Verify first-print images, exact links, and 60/15 deck totals.
+
+- [x] Add Landstill with the approved swaps, fourth Island, Standstill cover, description and original card printings.
+- [x] Verify Landstill totals, printing links, and homepage navigation on desktop and mobile.
