@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Crop and optimize the existing vine favicon and provide standard browser and phone sizes.
+- [x] Update icon declarations and verify the served images on both pages.
+
 - [x] Remove all Judge Gift Card sets and update every format summary; list Lightning Bolt among the missing staples.
 - [x] Update Eternal Garden and Rock, unban Simian Spirit Guide and Sol Ring, ban Parallax Tide.
 - [x] Verify the homepage, banlist and both decks at 60/15 on desktop and mobile.
