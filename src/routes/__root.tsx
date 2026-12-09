@@ -135,6 +135,7 @@ function SiteHeader() {
           <Link to="/" hash="sets" className="hover:text-primary">Legal sets</Link>
           <Link to="/" hash="banlist" className="hover:text-primary">Banlist</Link>
           <Link to="/decks" activeProps={{ className: "text-primary" }} className="hover:text-primary">Decks</Link>
+          <Link to="/faq" activeProps={{ className: "text-primary" }} className="hover:text-primary">FAQ</Link>
         </div>
       </nav>
     </header>

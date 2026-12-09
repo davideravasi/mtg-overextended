@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Add a separate FAQ page with curated format, card-pool, banlist and comparison answers, correcting draft inaccuracies.
+- [x] Add FAQ to the shared navigation and supply page-specific metadata.
+- [x] Verify FAQ navigation, disclosures, direct visits and mobile layout.
+
 - [x] Create a 1200×630 sharing image with the current logo and homepage introduction instead of the mosaic.
 - [x] Verify homepage and deck-page sharing metadata and public image delivery.
 
