@@ -1,6 +1,19 @@
 // Direct Scryfall image URLs (avoid hitting the rate-limited API per image).
 // Decklist cards use their first paper printing; banlist-specific art choices stay pinned.
 const cardPrintingIds: Record<string, string> = {
+  "Ornithopter": "59cc9bdb-7cf2-4795-bac7-ffff605c9eb0", // ATQ (first printing)
+  "Arcbound Worker": "75561093-8892-4b51-813a-c933a06d8cbd", // DST (first printing)
+  "Springleaf Drum": "fa8b09d0-fbd2-4441-9d87-02450412e0db", // LRW (first printing)
+  "Delay": "e821d337-4bc5-4401-ac9b-34adf4012b73", // FUT (first printing)
+  "Offalsnout": "632dcea3-53ad-4317-b8bc-457b1887e7b5", // MOR (first printing)
+  "Tribal Flames": "9b32531e-c759-4603-abd0-1724e8df70db", // INV (first printing)
+  "Kird Ape": "ebe8845e-df1c-481c-949c-aab84af99a05", // ARN (first printing)
+  "Lightning Helix": "1b2ecf55-c1cc-4b28-b7ce-e1b25305155e", // RAV (first printing)
+  "Gaea's Might": "67e5adce-7735-4fa5-aa14-8dce012e9fcc", // PLS (first printing)
+  "Isamaru, Hound of Konda": "2e7f9919-0713-4ef9-96eb-3e0c444e47f4", // CHK (first printing)
+  "Terminate": "190ca502-672d-4cc0-b6e0-b9de517058d0", // PLS (first printing)
+  "Burrenton Forge-Tender": "c000c3e4-d71a-43c8-8ded-f3da54bc088d", // LRW (first printing)
+  "Kami of Ancient Law": "b7cb7fdc-fa47-4485-b268-7c2ddff28568", // CHK (first printing)
   "Treefolk Harbinger": "9ef45cdc-2e1c-40c7-8978-b09a50f511fb", // LRW (first printing)
   "Doran, the Siege Tower": "b006b169-295d-4ead-8e8e-29a9c3246025", // LRW (first printing)
   "Dark Confidant": "94f7a441-bf2d-46fb-a7b6-9bd6137f86d9", // RAV (first printing)

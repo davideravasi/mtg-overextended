@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Add Affinity and Domain Zoo with approved lists, descriptions, covers and first-print artwork.
+- [x] Verify both 60/15 lists and homepage navigation on desktop and mobile.
+
 - [x] Add a separate FAQ page with curated format, card-pool, banlist and comparison answers, correcting draft inaccuracies.
 - [x] Add FAQ to the shared navigation and supply page-specific metadata.
 - [x] Verify FAQ navigation, disclosures, direct visits and mobile layout.

@@ -29,7 +29,7 @@ test("deck slugs are URL-friendly and resolve back to their deck", () => {
 });
 
 test("example decks contain the owner-supplied lists", () => {
-  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter", "Welder Midrange", "Rock", "Previous Level Blue", "Dark Goblin", "RUG Thresh", "Landstill", "Doran Junk", "TEPS", "Burn"]);
+  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter", "Welder Midrange", "Rock", "Previous Level Blue", "Dark Goblin", "RUG Thresh", "Landstill", "Doran Junk", "TEPS", "Burn", "Affinity", "Domain Zoo"]);
 });
 
 test("Eternal Garden preserves the approved main deck without Maze of Ith", () => {
@@ -417,4 +417,47 @@ test("the three newest decks group their cards under the correct types", () => {
   for (const name of ["Seal of Primordium", "Pyrostatic Pillar", "Sulfuric Vortex"]) expect(cardTypes[name], name).toBe("Enchantments");
   for (const name of ["Chromatic Star", "Chromatic Sphere", "Lotus Bloom"]) expect(cardTypes[name], name).toBe("Artifacts");
   for (const name of ["Murmuring Bosk", "Shizo, Death's Storehouse", "Geothermal Crevice", "Gemstone Mine", "Irrigation Ditch", "Snow-Covered Mountain", "Great Furnace", "Darksteel Citadel", "Blinkmoth Nexus"]) expect(cardTypes[name], name).toBe("Lands");
+});
+
+ test("Affinity preserves the selected 60/15 list and cover", () => {
+  const deck = findDeckBySlug("affinity");
+  expect(deck?.main).toEqual([[2, "Blinkmoth Nexus"], [3, "Darksteel Citadel"], [4, "Great Furnace"], [4, "Seat of the Synod"], [1, "Tree of Tales"], [4, "Vault of Whispers"], [4, "Arcbound Ravager"], [4, "Arcbound Worker"], [4, "Frogmite"], [3, "Myr Enforcer"], [4, "Ornithopter"], [3, "Somber Hoverguard"], [2, "Fire // Ice"], [4, "Shrapnel Blast"], [4, "Thoughtcast"], [3, "Chromatic Star"], [3, "Cranial Plating"], [4, "Springleaf Drum"]]);
+  expect(deck?.side).toEqual([[2, "Ancient Grudge"], [2, "Delay"], [1, "Myr Enforcer"], [1, "Offalsnout"], [2, "Pithing Needle"], [2, "Seal of Fire"], [3, "Smother"], [2, "Tormod's Crypt"]]);
+  expect(deck?.cover).toEqual("Arcbound Ravager");
+  expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
+  expect(deck?.side.reduce((total, [quantity]) => total + quantity, 0)).toBe(15);
+  expect(deck).toBeDefined();
+  if (!deck) return;
+  const counts: Record<string, number> = {};
+  for (const [quantity, name] of [...deck.main, ...deck.side]) {
+    expect(cardTypes[name], name).toBeDefined();
+    expect(bannedCards, name).not.toContain(name);
+    counts[name] = (counts[name] ?? 0) + quantity;
+  }
+  for (const [name, quantity] of Object.entries(counts)) expect(quantity, name).toBeLessThanOrEqual(4);
+});
+
+ test("Domain Zoo preserves the selected 60/15 list and cover", () => {
+  const deck = findDeckBySlug("domain-zoo");
+  expect(deck?.main).toEqual([[4, "Wooded Foothills"], [4, "Tribal Flames"], [4, "Bloodstained Mire"], [4, "Kird Ape"], [4, "Lightning Helix"], [4, "Vindicate"], [4, "Windswept Heath"], [4, "Mogg Fanatic"], [4, "Dark Confidant"], [4, "Grim Lavamancer"], [4, "Tarmogoyf"], [3, "Gaddock Teeg"], [3, "Gaea's Might"], [2, "Isamaru, Hound of Konda"], [1, "Steam Vents"], [1, "Blood Crypt"], [1, "Sacred Foundry"], [1, "Temple Garden"], [1, "Mountain"], [1, "Godless Shrine"], [1, "Stomping Ground"], [1, "Overgrown Tomb"]]);
+  expect(deck?.side).toEqual([[1, "Gaddock Teeg"], [4, "Terminate"], [4, "Burrenton Forge-Tender"], [3, "Ancient Grudge"], [3, "Kami of Ancient Law"]]);
+  expect(deck?.cover).toEqual("Tribal Flames");
+  expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
+  expect(deck?.side.reduce((total, [quantity]) => total + quantity, 0)).toBe(15);
+  expect(deck).toBeDefined();
+  if (!deck) return;
+  const counts: Record<string, number> = {};
+  for (const [quantity, name] of [...deck.main, ...deck.side]) {
+    expect(cardTypes[name], name).toBeDefined();
+    expect(bannedCards, name).not.toContain(name);
+    counts[name] = (counts[name] ?? 0) + quantity;
+  }
+  for (const [name, quantity] of Object.entries(counts)) expect(quantity, name).toBeLessThanOrEqual(4);
+});
+
+test("Affinity and Domain Zoo new cards group by their card types", () => {
+  for (const name of ["Ornithopter", "Arcbound Worker", "Offalsnout", "Kird Ape", "Isamaru, Hound of Konda", "Burrenton Forge-Tender", "Kami of Ancient Law"]) expect(cardTypes[name], name).toBe("Creatures");
+  for (const name of ["Delay", "Lightning Helix", "Gaea's Might", "Terminate"]) expect(cardTypes[name], name).toBe("Instants");
+  for (const name of ["Tribal Flames"]) expect(cardTypes[name], name).toBe("Sorceries");
+  for (const name of ["Springleaf Drum"]) expect(cardTypes[name], name).toBe("Artifacts");
 });
