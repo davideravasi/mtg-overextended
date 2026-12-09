@@ -266,7 +266,7 @@ test("every decklist image uses its first printing or owner-approved artwork", (
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(189);
+  expect(deckCardNames).toHaveLength(188);
   for (const name of deckCardNames) {
     const id = selectedDeckPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();
