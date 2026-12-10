@@ -68,10 +68,10 @@ function FaqPage() {
 }
 function FaqAnswer({ answer }: { answer: FaqQuestion["answer"] }) {
   if (typeof answer === "string") {
-    return <p className="max-w-4xl pb-6 leading-relaxed text-muted-foreground">{answer}</p>;
+    return <p className="pb-6 leading-relaxed text-muted-foreground">{answer}</p>;
   }
   return (
-    <div className="max-w-4xl space-y-4 pb-6 leading-relaxed text-muted-foreground">
+    <div className="space-y-4 pb-6 leading-relaxed text-muted-foreground">
       {answer.map((block, blockIndex) =>
         "list" in block ? (
           <ul key={blockIndex} className={block.compact ? "list-disc columns-2 gap-x-10 pl-5 sm:columns-3" : "list-disc space-y-3 pl-5"}>
