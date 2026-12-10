@@ -48,3 +48,5 @@ use the editor.
 - Include planeswalkers in the card-type catalog and visual group order so those cards never fall into Other.
 - Generate the deck-page share roster from the deck catalog so additions remain reflected in shared previews.
 - When a deck is renamed, list its previous ?deck= value in the deck's aliases so links shared earlier keep opening it instead of falling back to the first deck.
+- FAQ answers are either a plain string or a list of paragraph/list blocks with optional inline links (types in src/lib/faq-data.ts), rendered by FaqAnswer in the route, so rich answers stay data rather than markup.
+- Card lists quoted in FAQ answers are exported arrays checked against bannedCards in src/lib/faq-data.test.ts, so FAQ claims cannot drift from the banlist.

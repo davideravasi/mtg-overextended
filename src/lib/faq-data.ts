@@ -1,19 +1,49 @@
-export const faqSections = [
+export type FaqInline = string | { text: string; href: string };
+export type FaqBlock = { paragraph: FaqInline[] } | { list: string[]; compact?: boolean };
+export type FaqQuestion = { question: string; answer: string | FaqBlock[] };
+export type FaqSection = { id: string; title: string; questions: FaqQuestion[] };
+
+/** Cards on the Overextended banlist because the DCI banned them in Extended. */
+export const historicalExtendedBans = [
+  "Aether Vial", "Ancient Tomb", "Dark Ritual", "Disciple of the Vault", "Earthcraft", "Entomb", "Frantic Search", "Goblin Lackey",
+  "Goblin Recruiter", "Grim Monolith", "Hermit Druid", "Lotus Petal", "Memory Jar", "Oath of Druids", "Replenish", "Sensei's Divining Top",
+  "Skullclamp", "Survival of the Fittest", "Time Spiral", "Tinker", "Tolarian Academy", "Windfall", "Yawgmoth's Bargain", "Yawgmoth's Will",
+];
+
+export const faqSections: FaqSection[] = [
   {
     id: "format",
     title: "Format & philosophy",
     questions: [
       {
         question: "What is Overextended?",
-        answer: "Overextended is an unofficial, nonrotating Magic: The Gathering format created in 2026. Its card pool runs from Tempest through Eventide, including Sixth Edition through Tenth Edition. It brings together cards and archetypes from two overlapping chapters of classic Extended, with its own banlist. The goal is nostalgia with room for new deckbuilding, not an exact reconstruction of a single historical tournament season.",
+        answer: [
+          { paragraph: ["Overextended is an unofficial, nonrotating Magic: The Gathering format created in 2026. Its card pool runs from Tempest through Eventide, including Sixth Edition through Tenth Edition."] },
+          { paragraph: [
+            "Classic Extended rotated in large steps, as shown in ",
+            { text: "the rotation history on MTG Wiki", href: "https://mtg.wiki/page/Extended#Online_variant" },
+            ". Its two biggest card pools were the one that existed just before the October 2005 rotation, which removed the Tempest, Urza's and Masques blocks, and the one that existed just before the October 2008 rotation, which removed the Invasion and Odyssey blocks as Shards of Alara arrived. Overextended joins those two pools into a single format that never rotates, with its own banlist.",
+          ] },
+          { paragraph: ["The goal is nostalgia with room for new deckbuilding, not an exact reconstruction of a single historical tournament season."] },
+        ],
       },
       {
         question: "Why Tempest through Eventide?",
-        answer: "The boundaries are personal as well as practical. Mirrodin through Lorwyn is the era in which the creator started buying cards, while the earlier era became a favorite through playing Premodern. Starting at Tempest and ending at Eventide brings those interests together: Aluren, The Rock and Psychatog can share a card pool with Ravnica shocklands, Tarmogoyf, Dark Confidant and Lorwyn's planeswalkers. The pool stays fixed rather than growing with new releases.",
+        answer: [
+          { paragraph: ["The boundaries define both the gameplay texture and the design philosophy of the format:"] },
+          { list: [
+            "Why start at Tempest: Tempest opened the Rath cycle and introduced competitive staples like Wasteland and Intuition. Starting here leaves out the original dual lands and Force of Will while capturing the golden age of old border Extended.",
+            "Why end at Eventide: Eventide was the final expansion before Shards of Alara changed card design by introducing mythic rares. Ending here brings Ravnica shocklands, Tarmogoyf, Dark Confidant and the original five Lorwyn planeswalkers into the format, without the power creep that followed.",
+            "Two eras in one pool: classic old border engines like Aluren, Psychatog and The Rock can face new border powerhouses like Affinity, Domain Zoo and Doran Junk.",
+          ] },
+        ],
       },
       {
         question: "Wasn't Overextended already the name of another format?",
-        answer: "Yes. Before Modern's introduction in 2011, Gavin Verhey promoted a community format called Overextended with a Mercadian Masques starting point. This project uses the same name but is a different format, with a Tempest starting point, an Eventide endpoint and its own banlist. It is not a continuation of that original project.",
+        answer: [
+          { paragraph: ["Yes. Before Modern's introduction in 2011, Gavin Verhey promoted a community format called Overextended with a Mercadian Masques starting point, as a response to Extended shrinking to four years. Once Wizards of the Coast introduced Modern later that year, the original Overextended never materialized as a lasting format."] },
+          { paragraph: ["This project carries the name as a tribute to that community effort, with its own boundaries, Tempest through Eventide, and its own banlist."] },
+        ],
       },
       {
         question: "Does the format use old Magic rules?",
@@ -30,12 +60,15 @@ export const faqSections = [
         answer: "They are outside the card pool, not banned cards. Lightning Bolt and Swords to Plowshares were not printed in the included expansions or Sixth through Tenth Edition, and Path to Exile first appeared in Conflux in 2009. Their absence is part of the format's identity: choosing between cards such as Smother, Incinerate, Firebolt, Innocent Blood, Porphyry Nodes and Vindicate becomes a meaningful deckbuilding decision rather than defaulting to the same removal package.",
       },
       {
-        question: "Were Judge promos considered for Lightning Bolt and Mishra's Factory?",
-        answer: "Yes, Judge Gift Cards were briefly included during early testing. One concern was that turn one mana creatures survived too easily without Lightning Bolt; another motivation was making a more accessible Lands-style deck with Mishra's Factory. That exception was ultimately removed because it made the card pool feel arbitrary. The format now uses the listed expansion and core sets, with no Judge-set additions or single-card exceptions. Red still has early answers such as Firebolt, Seal of Fire, Lava Dart and Tarfire.",
+        question: "Were additional sets or box sets considered?",
+        answer: [
+          { paragraph: ["Early on, supplemental releases and box sets were evaluated, including Beatdown, Anthologies, Battle Royale and Portal, as well as Judge Gift Cards to potentially bring in specific staples like Lightning Bolt or Mishra's Factory."] },
+          { paragraph: ["However, including box sets or promotional releases made the pool feel arbitrary and cluttered, introducing isolated reprints or cards with simplified starter rules. To maintain clear, coherent rules and a clean format identity, Overextended strictly includes premier tournament expansions from Tempest through Eventide alongside Sixth Edition through Tenth Edition. No supplemental box sets, promotional series or single card exceptions are included."] },
+        ],
       },
       {
         question: "Can I use a newer printing of a legal card?",
-        answer: "Yes. Legality depends on whether the card appears in one of the legal sets, not on the edition of the physical copy you use. A later reprint of a legal card is fine; a new card from a later expansion, Commander product or Modern Horizons set is not added to the pool just because it resembles cards from the era.",
+        answer: "Yes. Legality depends on whether the card was printed in one of the format's legal sets, not on the edition or border of the physical copy you sleeve up. Any authentic printing of a legal card is permitted.",
       },
     ],
   },
@@ -45,7 +78,11 @@ export const faqSections = [
     questions: [
       {
         question: "How was the banlist created?",
-        answer: "The official DCI Extended banlists from September 2005 and August 2008 provided the starting point, followed by additional conservative choices for this combined card pool. Those historical lists are references, not proof that today's format is solved: bringing eras together creates interactions and deckbuilding possibilities that their original metagames did not fully explore. The current banlist is the starting position for testing, not a claim that every decision is final.",
+        answer: [
+          { paragraph: ["The official DCI Extended banlists from September 2005 and August 2008 provided the starting point. These cards are banned here because they really were banned in Extended, not because of an arbitrary decision:"] },
+          { list: historicalExtendedBans, compact: true },
+          { paragraph: ["The remaining cards on the banlist are additional conservative choices for this combined card pool. The historical lists are references, not proof that today's format is solved: bringing eras together creates interactions and deckbuilding possibilities that their original metagames did not fully explore. The current banlist is the starting position for testing, not a claim that every decision is final."] },
+        ],
       },
       {
         question: "Why is Brainstorm banned?",
@@ -68,6 +105,10 @@ export const faqSections = [
         answer: "It is one of the clearest cards to keep an eye on. Vampiric Tutor was legal in classic Extended and is in the pool through Sixth Edition. Losing a card and two life, and normally waiting to draw the tutored card, are real costs, but access to almost any answer or combo piece is extremely strong. Its current legality is not a guarantee of balance; combo testing should help establish whether those costs are enough in this environment.",
       },
       {
+        question: "Why is Parallax Tide banned?",
+        answer: "This is a preventive ban based on what was learned in Premodern. Parallax Tide can exile up to five lands, which normally return when it leaves the battlefield. Premodern has shown how easily that return can be avoided, with Stifle or by removing Parallax Tide in response to its own activations, leaving an opponent without lands for the rest of the game. Rather than waiting for that lock to cause problems here, the card is banned from the start.",
+      },
+      {
         question: "Is the metagame already established?",
         answer: "No. The example decks are starting points inspired by historical lists, not tournament results or a tier ranking. Combining eras may create entirely new decks, and a conservative banlist cannot rule out unexpected combinations. Storm shells, Dredge and other potentially explosive engines are important testing targets, alongside fair decks and mana denial. Match results and actual play patterns matter more than assumptions about how strong a card used to be.",
       },
@@ -79,7 +120,12 @@ export const faqSections = [
     questions: [
       {
         question: "How is this different from Premodern?",
-        answer: "Premodern's card pool runs from Fourth Edition through Scourge. Overextended starts later, at Tempest, and ends later, at Eventide. It therefore loses some earlier staples while gaining Mirrodin, Kamigawa, Ravnica, Time Spiral, Lorwyn and Shadowmoor blocks. Shocklands, equipment and Lorwyn's planeswalkers are among the differences. The formats also have separate banlists; Overextended is not simply Premodern with extra sets.",
+        answer: [
+          { paragraph: ["Premodern's card pool runs from Fourth Edition through Scourge. Overextended starts later, at Tempest, and ends later, at Eventide. Beyond the different timeline, the games feel very different because several Premodern pillars are missing. Major Premodern staples include:"] },
+          { list: ["Survival of the Fittest", "Gaea's Cradle", "Replenish", "Oath of Druids", "Phyrexian Dreadnought", "Lion's Eye Diamond", "Stasis", "Gush"], compact: true },
+          { paragraph: ["All of these are either banned in Overextended or outside its card pool."] },
+          { paragraph: ["In exchange, Overextended gains the Mirrodin, Kamigawa, Ravnica, Time Spiral, Lorwyn and Shadowmoor blocks, which bring shocklands, equipment, creatures like Dark Confidant and Tarmogoyf, and Lorwyn's planeswalkers. The formats also have separate banlists; Overextended is not simply Premodern with extra sets."] },
+        ],
       },
       {
         question: "How is this different from Legacy?",
@@ -87,7 +133,7 @@ export const faqSections = [
       },
       {
         question: "Is Overextended a budget format or Reserved List free?",
-        answer: "Neither is guaranteed. Excluding original dual lands and many older staples avoids some major costs, but legal Reserved List cards such as Intuition, Humility and Recurring Nightmare can still be expensive. Reprintable cards can also carry high prices. A more accessible Lands-style deck was one motivation for the project, but the final card-pool boundaries reflect the chosen era rather than a strict price ceiling. Costs depend on the deck and the market.",
+        answer: "Neither is guaranteed. Excluding original dual lands and many older staples avoids some major costs, but legal Reserved List cards such as Intuition, Humility and Recurring Nightmare can still be expensive. Some expensive Legacy decks can be played here in a nerfed version, which could end up being less expensive.",
       },
     ],
   },

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ChevronDown } from "lucide-react";
-import { faqSections } from "@/lib/faq-data";
+import { faqSections, type FaqQuestion } from "@/lib/faq-data";
 
 const description = "Understand Overextended: its Tempest–Eventide card pool, current rules, banlist philosophy, playtesting and differences from Premodern and Legacy.";
 
@@ -51,7 +51,7 @@ function FaqPage() {
                     <span>{item.question}</span>
                     <ChevronDown className="mt-1 h-4 w-4 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
                   </summary>
-                  <p className="max-w-4xl pb-6 leading-relaxed text-muted-foreground">{item.answer}</p>
+                  <FaqAnswer answer={item.answer} />
                 </details>
               ))}
             </div>
@@ -64,5 +64,35 @@ function FaqPage() {
         <Link to="/decks" className="text-primary underline underline-offset-4">Example decklists</Link>
       </div>
     </main>
+  );
+}
+function FaqAnswer({ answer }: { answer: FaqQuestion["answer"] }) {
+  if (typeof answer === "string") {
+    return <p className="max-w-4xl pb-6 leading-relaxed text-muted-foreground">{answer}</p>;
+  }
+  return (
+    <div className="max-w-4xl space-y-4 pb-6 leading-relaxed text-muted-foreground">
+      {answer.map((block, blockIndex) =>
+        "list" in block ? (
+          <ul key={blockIndex} className={block.compact ? "list-disc columns-2 gap-x-10 pl-5 sm:columns-3" : "list-disc space-y-3 pl-5"}>
+            {block.list.map((entry) => (
+              <li key={entry} className="break-inside-avoid">{entry}</li>
+            ))}
+          </ul>
+        ) : (
+          <p key={blockIndex}>
+            {block.paragraph.map((part, partIndex) =>
+              typeof part === "string" ? (
+                part
+              ) : (
+                <a key={partIndex} href={part.href} target="_blank" rel="noopener noreferrer" className="text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary">
+                  {part.text}
+                </a>
+              ),
+            )}
+          </p>
+        ),
+      )}
+    </div>
   );
 }

@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Apply the nine approved FAQ rewrites, including the Extended rotation link, historical ban list and Parallax Tide answer.
+- [x] Verify the updated FAQ on desktop and mobile.
+
 - [x] Add Affinity and Domain Zoo with approved lists, descriptions, covers and first-print artwork.
 - [x] Verify both 60/15 lists and homepage navigation on desktop and mobile.
 
