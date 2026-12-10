@@ -10,6 +10,13 @@ export const historicalExtendedBans = [
   "Skullclamp", "Survival of the Fittest", "Time Spiral", "Tinker", "Tolarian Academy", "Windfall", "Yawgmoth's Bargain", "Yawgmoth's Will",
 ];
 
+/** Banned cards from the Tempest and Urza's blocks quoted in the Millennium answer. */
+export const earlyBlockBans = ["Tolarian Academy", "Gaea's Cradle", "Serra's Sanctum", "City of Traitors", "Mox Diamond", "Grim Monolith", "Yawgmoth's Will"];
+
+/** Cards the Classic Legacy answer describes as banned here, and as outside the card pool. */
+export const classicLegacyBannedPieces = ["Sensei's Divining Top", "Dread Return", "Show and Tell", "Aether Vial"];
+export const classicLegacyOutsidePool = ["Swords to Plowshares", "Path to Exile", "Wild Nacatl", "Natural Order", "Force of Will", "Phyrexian Dreadnought"];
+
 export const faqSections: FaqSection[] = [
   {
     id: "format",
@@ -128,12 +135,44 @@ export const faqSections: FaqSection[] = [
         ],
       },
       {
+        question: "How is this different from Millennium?",
+        answer: [
+          { paragraph: ["Millennium is another community format built on cards from the same years. It starts at Mercadian Masques, so the Tempest and Urza's blocks are outside its pool. It bans the fetchlands, while Brainstorm, Daze and Gush are all legal. It is organized through a Discord server."] },
+          { paragraph: ["The first idea for Overextended was to follow that same starting point. Adding just two older blocks turned out to be a fair price to pay for more tools and more decks. The main cost is Intuition, an expensive and very good card that Gifts Ungiven cannot fully replace. Most of the other expensive or overpowered cards from those two blocks are banned, for both price and power level, including:"] },
+          { list: earlyBlockBans, compact: true },
+          { paragraph: ["The banlists also go in opposite directions. In Overextended the fetchlands and Daze are legal, while Brainstorm and Gush are banned."] },
+        ],
+      },
+      {
         question: "How is this different from Legacy?",
         answer: "Overextended has a fixed historical pool rather than Legacy's expanding one. Original dual lands and Force of Will are outside that pool, Brainstorm is banned, and new Commander or Modern Horizons cards do not enter it. Shocklands, different counterspells and different removal change how familiar archetypes play. It shares some cards and strategies with Legacy, but aims for its own experience rather than being a cheaper copy of it.",
       },
       {
+        question: "Why not just play Classic Legacy?",
+        answer: [
+          { paragraph: ["Classic Legacy is a community format that keeps Legacy as it was up to Rise of the Eldrazi. Overextended aims for something different:"] },
+          { list: ["Lower power level", "A smaller card pool", "No need for original dual lands", "Relatively cheap, if you set Intuition aside"] },
+          { paragraph: [
+            "The difference shows when you go through ",
+            { text: "the Classic Legacy metagame on MTGDecks", href: "https://mtgdecks.net/Classic-Legacy" },
+            " deck by deck:",
+          ] },
+          { list: [
+            "Countertop: not available. Sensei's Divining Top is banned.",
+            "Maverick and Bant Aggro: not available. Swords to Plowshares and Path to Exile are outside the card pool.",
+            "Dredge: playable but weaker, without Dread Return.",
+            "Zoo: playable but weaker, without Wild Nacatl.",
+            "Sneak and Show: not available. Show and Tell is banned.",
+            "Bant Order: not available. Natural Order is outside the card pool.",
+            "Merfolk: partly available, without Aether Vial or Force of Will.",
+            "Painter: playable only as a blue deck, while in Classic Legacy it is a red and white deck.",
+            "Stiflenought: not available. Phyrexian Dreadnought is outside the card pool.",
+          ] },
+        ],
+      },
+      {
         question: "Is Overextended a budget format or Reserved List free?",
-        answer: "Neither is guaranteed. Excluding original dual lands and many older staples avoids some major costs, but legal Reserved List cards such as Intuition, Humility and Recurring Nightmare can still be expensive. Some expensive Legacy decks can be played here in a nerfed version, which could end up being less expensive.",
+        answer: "Neither is guaranteed. Excluding original dual lands and many older staples avoids some major costs, but legal Reserved List cards such as Intuition, Humility and Recurring Nightmare can still be expensive, and Intuition is the clearest outlier. Some expensive Legacy decks can be played here in a nerfed version, which could end up being less expensive.",
       },
     ],
   },
