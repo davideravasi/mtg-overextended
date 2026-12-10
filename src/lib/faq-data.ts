@@ -89,7 +89,7 @@ export const faqSections: FaqSection[] = [
         answer: "This is a conservative design choice, not a claim that Brainstorm has already been proven too strong here. With Onslaught fetchlands, Ravnica shocklands and a wide selection of blue cards available together, the concern is that it becomes a default four copies in blue decks and narrows their construction. Keeping it banned also gives Overextended an identity distinct from Legacy and leaves room for Ponder, Opt and other card selection. Testing may challenge that judgment.",
       },
       {
-        question: "Why ban Dread Return without banning Dredge itself?",
+        question: "Why ban Dread Return without banning Dredge enablers?",
         answer: "Dredge still has Golgari Grave-Troll, Stinkweed Imp, Bridge from Below and Cabal Therapy. Dread Return is banned to remove a major explosive reanimation finish while leaving the graveyard engine playable. This does not establish that the remaining deck is fair or that every game is interactive: Dredge can still be very strong, especially before sideboarding, and needs focused testing.",
       },
       {
