@@ -79,12 +79,13 @@ export function DeckWidget({ deck: selectedDeck, onSelect }: DeckWidgetProps) {
               type="button"
               aria-pressed={selected}
               onClick={() => selectDeck(item)}
-              className={`h-auto justify-start whitespace-normal rounded-sm border px-5 py-4 text-left transition-colors block ${
+              className={`deck-tile h-auto justify-start whitespace-normal rounded-sm border px-5 py-4 text-left transition-colors block ${
                 selected
                   ? "border-primary bg-primary/10"
                   : "border-border bg-card hover:border-primary/60 hover:bg-primary/5"
               }`}
             >
+              <DeckCover deck={item} tile loading="lazy" />
               <span className="block font-display text-xl text-primary">{item.name}</span>
               <span className="mt-1 block text-xs tracking-widest text-muted-foreground">
                 {item.archetype.toUpperCase()} · {item.colors}

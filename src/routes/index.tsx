@@ -157,9 +157,9 @@ function Index() {
                   key={deck.name}
                   to="/decks"
                   search={{ deck: deckSlug(deck.name) }}
-                  className="group flex items-center gap-5 rounded-sm border border-border bg-card p-5 transition-colors hover:border-primary/60 hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="deck-tile group flex items-center gap-5 rounded-sm border border-border bg-card p-5 transition-colors hover:border-primary/60 hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  <DeckCover deck={deck} loading="lazy" className="w-16 shrink-0 rounded-[4.5%] shadow-card" />
+                  <DeckCover deck={deck} loading="lazy" tile />
                   <div className="min-w-0">
                     <p className="text-xs tracking-widest text-muted-foreground">{deck.archetype.toUpperCase()} · {deck.colors}</p>
                     <h3 className="font-display text-xl text-primary">{deck.name}</h3>

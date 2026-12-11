@@ -1,23 +1,15 @@
 import { cardImages } from "@/lib/card-images";
 import type { Deck } from "@/lib/format-data";
 
-export function DeckCover({ deck, className, loading }: {
+export function DeckCover({ deck, className, loading, tile = false }: {
   deck: Deck;
-  className: string;
+  className?: string;
   loading?: "lazy";
+  tile?: boolean;
 }) {
-  const cover = deck.cover ?? deck.main[0]?.[1] ?? "";
-  if (!deck.coverOverlay) {
-    return <img src={cardImages[cover]} alt={cover} className={className} loading={loading} />;
-  }
-
-  return (
-    <span data-layout={deck.coverLayout}
-      style={deck.coverLayout === "lower-left" ? { backgroundImage: `url(${cardImages[cover].replace("/normal/", "/art_crop/")})` } : undefined}
-      role="img" aria-label={`${cover} and ${deck.coverOverlay}`} className={`deck-cover-blend ${className}`}>
-      {[cover, deck.coverOverlay].map((name) => (
-        <img key={name} src={cardImages[name].replace("/normal/", "/art_crop/")} alt="" loading={loading} />
-      ))}
-    </span>
-  );
+  const name = deck.cover ?? deck.main[0]?.[1] ?? "";
+  const src = cardImages[name];
+  if (!src) return null;
+  return <img src={tile ? src.replace("/normal/", "/art_crop/") : src}
+    alt={tile ? "" : name} className={tile ? "deck-tile-art" : className} loading={loading} />;
 }

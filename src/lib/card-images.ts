@@ -1,6 +1,25 @@
 // Direct Scryfall image URLs (avoid hitting the rate-limited API per image).
 // Decklist cards use their first paper printing; banlist-specific art choices stay pinned.
 const cardPrintingIds: Record<string, string> = {
+  "Adarkar Wastes": "09dd9023-f7ee-4e99-8821-7059deb83730", // ICE
+  "Brain Freeze": "59a43ef5-08f0-44fc-802d-b6cfd56b7d1f", // SCG
+  "Disenchant": "2722d7e2-61c6-4934-9c21-875ee78fd06c", // LEA
+  "Exalted Angel": "c2213eac-cea4-4dfd-90c4-c1f466967e2e", // ONS
+  "Isochron Scepter": "878b0159-6917-45d3-b9ea-562ac49f0b8f", // MRD
+  "Prohibit": "0daa5458-2a97-40d0-b18d-2381a7a68ee1", // INV
+  "Skycloud Expanse": "c8c0da61-59c5-4206-83d9-c4676e169f01", // ODY
+  "Kataki, War's Wage": "a5c99ac4-6551-4cc2-9a70-6e66b259b2a2", // SOK
+  "Boomerang": "b8286edd-644b-4135-8dca-af97f3920de3", // LEG
+  "Cephalid Coliseum": "d5d74112-7244-4c3f-a5eb-b6be671aefe8", // ODY
+  "Circular Logic": "cd9198d6-201d-4175-8f70-eef92d7d5bb5", // TOR
+  "Darkblast": "0dcaba91-06d3-4492-9e07-36a1b858ca47", // RAV
+  "Ghastly Demise": "d9d2bfa3-0499-43ea-a76d-b12fddbc104e", // ODY
+  "Meloku the Clouded Mirror": "1caaa733-6d4c-4e18-a64e-f95851c7063b", // CHK
+  "Mental Note": "1f343724-6ecd-494f-8bfc-93676af4e173", // JUD
+  "Oboro, Palace in the Clouds": "ffc2d68e-6543-43ec-b67a-afff1325a32f", // SOK
+  "Skeletal Scrying": "ee49bae4-b53f-4d62-9ba6-6105b0087bcf", // ODY
+  "Stalking Stones": "b4d3d349-5c23-43a9-b25e-0e1a35b84673", // TMP
+  "Wonder": "44670666-9028-4b4a-a5af-a3bf35fc6a21", // JUD
   "Glen Elendra Archmage": "09516d3d-e6c2-4359-af2a-a4aa244ca033",
   "Deathmark": "e72e8728-d0a0-4ee5-87c3-092ca94225e0",
   "Clearwater Goblet": "5458c041-dde0-4df7-82bb-ada36a482c53",
