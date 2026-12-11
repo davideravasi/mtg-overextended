@@ -29,7 +29,7 @@ test("deck slugs are URL-friendly and resolve back to their deck", () => {
 });
 
 test("example decks contain the owner-supplied lists", () => {
-  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter", "Welder Midrange", "Rock", "Previous Level Blue", "Dark Goblin", "RUG Thresh", "Landstill", "Doran Junk", "TEPS", "Burn", "Affinity", "Domain Zoo", "Solitary", "Sunburst Gifts", "Psychatog", "Scepter Chant", "Dredge"]);
+  expect(decks.map((deck) => deck.name)).toEqual(["Affinity", "Aluren", "Burn", "Dark Goblin", "Domain Zoo", "Doran Junk", "Dredge", "Enduring Ideal", "Eternal Garden", "Landstill", "Merfolk", "Painter", "Previous Level Blue", "Psychatog", "Rock", "RUG Thresh", "Scepter Chant", "Solitary", "Sunburst Gifts", "TEPS", "Welder Midrange"]);
 });
 
 test("Eternal Garden preserves the approved main deck without Maze of Ith", () => {

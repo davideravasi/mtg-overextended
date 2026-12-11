@@ -23,7 +23,7 @@ export const legalSets: { block: string; sets: { name: string; code: string; scr
 
 export type Deck = { name: string; archetype: string; colors: string; description?: string; cover?: string; /** Earlier ?deck= values that must keep opening this deck after a rename. */ aliases?: string[]; main: [number, string][]; side: [number, string][] };
 
-export const decks: Deck[] = [
+const deckCatalog: Deck[] = [
   {
     name: "Eternal Garden", archetype: "Prison", colors: "RGUW",
     description: 'Eternal Garden, or “Lands”, is a famous Legacy archetype that started seeing play with the printing of Life from the Loam. Without access to many of Magic: The Gathering’s earliest sets, the deck loses part of its oppressive prison power, but it remains playable thanks to alternative ways to lock down the combat step.',
@@ -157,6 +157,8 @@ export const decks: Deck[] = [
     side: [[1,"Filth"],[4,"Leyline of the Void"],[4,"Chalice of the Void"],[4,"Chain of Vapor"],[2,"Pithing Needle"]],
   },
 ];
+
+export const decks = deckCatalog.sort((a, b) => a.name.localeCompare(b.name, "en"));
 
 export type CardType = "Creatures" | "Instants" | "Sorceries" | "Enchantments" | "Artifacts" | "Planeswalkers" | "Lands";
 

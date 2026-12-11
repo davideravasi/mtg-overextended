@@ -19,7 +19,7 @@ describe("deck selection", () => {
 
   it("falls back to the first deck when the URL names no deck", () => {
     render(<DeckWidget />);
-    expect(screen.getByRole("img", { name: "Manabond" })).toBeTruthy();
+    expect(screen.getByRole("img", { name: "Arcbound Ravager" })).toBeTruthy();
   });
 });
 
