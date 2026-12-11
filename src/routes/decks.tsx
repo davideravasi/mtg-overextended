@@ -59,7 +59,7 @@ function DecksPage() {
         </div>
         <DeckWidget
           deck={findDeckBySlug(search.deck)}
-          onSelect={(deck) => navigate({ to: "/decks", search: { deck: deckSlug(deck.name) } })}
+          onSelect={(deck) => navigate({ to: "/decks", resetScroll: false, search: { deck: deckSlug(deck.name) } })}
         />
       </main>
     </div>

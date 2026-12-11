@@ -1,6 +1,23 @@
 // Direct Scryfall image URLs (avoid hitting the rate-limited API per image).
 // Decklist cards use their first paper printing; banlist-specific art choices stay pinned.
 const cardPrintingIds: Record<string, string> = {
+  "Angel's Grace": "580cb5be-fa59-4eb9-8808-7d2943fb6413", // TSP
+  "Dawn Charm": "a4c9667b-1d94-42eb-ae8e-1ae4755e200a", // PLC
+  "Memory Lapse": "3d2cc591-3a81-468a-91a4-3c3aac83a21a", // HML
+  "Mine Excavation": "eee9dce2-3d2c-4ac4-a61e-3e352b6d4557", // SHM
+  "Rebuff the Wicked": "fa47fcce-d4c4-40a2-8853-6d7569d50926", // PLC
+  "Breakthrough": "a59a2cea-3b65-43da-bc6e-0e3c82f25b3c", // TOR
+  "Bridge from Below": "52c44610-6d4b-4c14-839f-2c085badec90", // FUT
+  "Careful Study": "dea15b53-2940-40e7-8d48-8ec11341da83", // ODY
+  "Chain of Vapor": "30f6b4a2-5780-46e9-b239-459d2cf37743", // ONS
+  "Filth": "37de06dc-c0c1-4edb-9732-2d16dbabfb31", // JUD
+  "Golgari Grave-Troll": "f61b50e6-2166-435d-bf48-c4a0cff9999c", // RAV
+  "Golgari Thug": "87c39e21-3e2f-4cbf-9f99-69e977924a73", // RAV
+  "Ichorid": "97431dca-54ca-47ef-ab00-943140e8e758", // TOR
+  "Narcomoeba": "f76b3746-2e2c-4560-a2d2-e7b5b92833b2", // FUT
+  "Putrid Imp": "1b9e6c5c-4bc4-4f41-8c2c-f5b8c97c53c5", // TOR
+  "Stinkweed Imp": "628903a0-6695-4643-80f3-9a6efc4d6a27", // RAV
+  "Street Wraith": "672e2815-bbcc-4338-a8ba-9aa97142ea69", // FUT
   "Adarkar Wastes": "09dd9023-f7ee-4e99-8821-7059deb83730", // ICE
   "Brain Freeze": "59a43ef5-08f0-44fc-802d-b6cfd56b7d1f", // SCG
   "Disenchant": "2722d7e2-61c6-4934-9c21-875ee78fd06c", // LEA

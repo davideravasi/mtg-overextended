@@ -29,7 +29,7 @@ test("deck slugs are URL-friendly and resolve back to their deck", () => {
 });
 
 test("example decks contain the owner-supplied lists", () => {
-  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter", "Welder Midrange", "Rock", "Previous Level Blue", "Dark Goblin", "RUG Thresh", "Landstill", "Doran Junk", "TEPS", "Burn", "Affinity", "Domain Zoo", "Solitary", "Sunburst Gifts", "Psychatog", "Scepter Chant"]);
+  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter", "Welder Midrange", "Rock", "Previous Level Blue", "Dark Goblin", "RUG Thresh", "Landstill", "Doran Junk", "TEPS", "Burn", "Affinity", "Domain Zoo", "Solitary", "Sunburst Gifts", "Psychatog", "Scepter Chant", "Dredge"]);
 });
 
 test("Eternal Garden preserves the approved main deck without Maze of Ith", () => {
@@ -503,4 +503,14 @@ test("new Enchantress cards have accurate card types", () => {
  test("Solitary preserves its previous shared link after the rename", () => {
   expect(findDeckBySlug("solitary")?.name).toBe("Solitary");
   expect(findDeckBySlug("solitary-enchantress")).toBe(findDeckBySlug("solitary"));
+});
+
+test("Dredge has a legal 60-card main deck and 15-card sideboard", () => {
+  const deck = findDeckBySlug("dredge")!;
+  expect(deck.main.reduce((sum, [n]) => sum + n, 0)).toBe(60);
+  expect(deck.side.reduce((sum, [n]) => sum + n, 0)).toBe(15);
+  for (const [, name] of [...deck.main, ...deck.side]) {
+    expect(bannedCards).not.toContain(name);
+    expect(cardTypes[name]).toBeDefined();
+  }
 });
