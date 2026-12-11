@@ -29,7 +29,7 @@ test("deck slugs are URL-friendly and resolve back to their deck", () => {
 });
 
 test("example decks contain the owner-supplied lists", () => {
-  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter", "Welder Midrange", "Rock", "Previous Level Blue", "Dark Goblin", "RUG Thresh", "Landstill", "Doran Junk", "TEPS", "Burn", "Affinity", "Domain Zoo"]);
+  expect(decks.map((deck) => deck.name)).toEqual(["Eternal Garden", "Aluren", "Enduring Ideal", "Merfolk", "Painter", "Welder Midrange", "Rock", "Previous Level Blue", "Dark Goblin", "RUG Thresh", "Landstill", "Doran Junk", "TEPS", "Burn", "Affinity", "Domain Zoo", "Solitary Enchantress"]);
 });
 
 test("Eternal Garden preserves the approved main deck without Maze of Ith", () => {
@@ -460,4 +460,42 @@ test("Affinity and Domain Zoo new cards group by their card types", () => {
   for (const name of ["Delay", "Lightning Helix", "Gaea's Might", "Terminate"]) expect(cardTypes[name], name).toBe("Instants");
   for (const name of ["Tribal Flames"]) expect(cardTypes[name], name).toBe("Sorceries");
   for (const name of ["Springleaf Drum"]) expect(cardTypes[name], name).toBe("Artifacts");
+});
+
+
+test("Solitary Enchantress keeps the approved 60-card main deck and replacements", () => {
+  const deck = findDeckBySlug("solitary-enchantress");
+  expect(deck?.main).toEqual([[4, "Argothian Enchantress"], [2, "Enlightened Tutor"], [1, "Holistic Wisdom"], [1, "Mistveil Plains"], [4, "Enchantress's Presence"], [4, "Sterling Grove"], [3, "Ghostly Prison"], [1, "Sacred Mesa"], [4, "Utopia Sprawl"], [1, "Words of War"], [4, "Wild Growth"], [3, "Solitary Confinement"], [4, "Exploration"], [1, "Karmic Justice"], [2, "Oblivion Ring"], [4, "Windswept Heath"], [4, "Plains"], [1, "Temple Garden"], [1, "Stomping Ground"], [11, "Forest"]]);
+  expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
+  expect(deck?.cover).toBe("Solitary Confinement");
+});
+
+test("Solitary Enchantress keeps the approved 15-card sideboard replacements", () => {
+  const deck = findDeckBySlug("solitary-enchantress");
+  expect(deck?.side).toEqual([[1, "Sacred Ground"], [1, "Choke"], [1, "Porphyry Nodes"], [1, "Rule of Law"], [1, "Suppression Field"], [1, "Xantid Swarm"], [2, "Story Circle"], [2, "Circle of Protection: Red"], [1, "Aegis of Honor"], [1, "Ground Seal"], [1, "Wheel of Sun and Moon"], [1, "Solitary Confinement"], [1, "Blood Moon"]]);
+  expect(deck?.side.reduce((total, [quantity]) => total + quantity, 0)).toBe(15);
+});
+
+test("Solitary Enchantress avoids banned cards and respects combined copy limits", () => {
+  const deck = findDeckBySlug("solitary-enchantress");
+  expect(deck).toBeDefined();
+  if (!deck) return;
+  const counts: Record<string, number> = {};
+  for (const [quantity, name] of [...deck.main, ...deck.side]) {
+    expect(bannedCards, name).not.toContain(name);
+    expect(["Elephant Grass", "Sigil of the Empty Throne", "Leyline of Sanctity", "Phyrexian Unlife", "City of Solitude"], name).not.toContain(name);
+    expect(cardTypes[name], name).toBeDefined();
+    counts[name] = (counts[name] ?? 0) + quantity;
+  }
+  expect(counts["Solitary Confinement"]).toBe(4);
+  for (const [name, quantity] of Object.entries(counts)) {
+    if (name === "Forest" || name === "Plains") continue;
+    expect(quantity, name).toBeLessThanOrEqual(4);
+  }
+});
+
+test("new Enchantress cards have accurate card types", () => {
+  for (const name of ["Argothian Enchantress", "Xantid Swarm"]) expect(cardTypes[name], name).toBe("Creatures");
+  for (const name of ["Holistic Wisdom", "Enchantress's Presence", "Sterling Grove", "Ghostly Prison", "Sacred Mesa", "Utopia Sprawl", "Words of War", "Wild Growth", "Karmic Justice", "Oblivion Ring", "Sacred Ground", "Rule of Law", "Suppression Field", "Story Circle", "Circle of Protection: Red", "Aegis of Honor", "Ground Seal", "Wheel of Sun and Moon"]) expect(cardTypes[name], name).toBe("Enchantments");
+  for (const name of ["Mistveil Plains"]) expect(cardTypes[name], name).toBe("Lands");
 });

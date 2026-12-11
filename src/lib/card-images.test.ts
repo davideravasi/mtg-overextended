@@ -2,6 +2,27 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks } from "@/lib/format-data";
 
 const firstPrintingIds: Record<string, string> = {
+  "Argothian Enchantress": "9ababc1a-515e-4e20-8819-19d84d9b0af5", // USG (first printing)
+  "Holistic Wisdom": "2134a564-b089-4049-bd9c-a3f10e072263", // ODY (first printing)
+  "Mistveil Plains": "af06f923-0c89-42ae-a4a8-618be7f39cce", // SHM (first printing)
+  "Enchantress's Presence": "75def198-99d6-4b0a-8878-5151f44bc0a4", // ONS (first printing)
+  "Sterling Grove": "40b26aa3-8169-4978-9554-bd2fc8e18e3b", // INV (first printing)
+  "Ghostly Prison": "82d7de2b-c909-48dc-9ab7-c4a8328e37bb", // CHK (first printing)
+  "Sacred Mesa": "6622f325-6bc3-49dc-ba8e-154e70772dd5", // MIR (first printing)
+  "Utopia Sprawl": "5047e271-fbf1-402c-9eb9-0806e5988f76", // DIS (first printing)
+  "Words of War": "2593a6a6-dc21-4742-acb8-f7092931b1ce", // ONS (first printing)
+  "Wild Growth": "fd896dfa-66c0-4327-8e5b-489bbe350c95", // LEA (first printing)
+  "Karmic Justice": "c2ffb8e7-7ae3-4846-b3da-ca6b4598eb7c", // ODY (first printing)
+  "Oblivion Ring": "1c7fffe8-709c-4cb4-bbad-e4a0c35b616a", // LRW (first printing)
+  "Sacred Ground": "37ae4b01-a9c1-4eec-9204-78cb2508e0df", // STH (first printing)
+  "Rule of Law": "246a68e9-fd19-4a1e-8c7b-fcd3f7306dfb", // MRD (first printing)
+  "Suppression Field": "0df7883b-f744-4410-a682-7391bd697afb", // RAV (first printing)
+  "Xantid Swarm": "6a87911a-3931-46aa-9348-2728c4b73b96", // SCG (first printing)
+  "Story Circle": "675378bb-7dc1-4bc8-b026-27e6e8e72e18", // MMQ (first printing)
+  "Circle of Protection: Red": "b3dd94c5-42f6-4148-be6e-2a3a4226cc0e", // LEA (first printing)
+  "Aegis of Honor": "9561ffdb-f4dd-4b62-a2c2-933498e3a061", // ODY (first printing)
+  "Ground Seal": "977383a8-9a31-4aad-ace2-6ed4d0dd1cbe", // ODY (first printing)
+  "Wheel of Sun and Moon": "55976e4b-718f-44b2-b93d-de5f75dc3bbe", // SHM (first printing)
   "Ornithopter": "59cc9bdb-7cf2-4795-bac7-ffff605c9eb0", // ATQ (first printing)
   "Arcbound Worker": "75561093-8892-4b51-813a-c933a06d8cbd", // DST (first printing)
   "Springleaf Drum": "fa8b09d0-fbd2-4441-9d87-02450412e0db", // LRW (first printing)
@@ -334,7 +355,7 @@ test("every decklist image uses its first printing or owner-approved artwork", (
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(279);
+  expect(deckCardNames).toHaveLength(300);
   for (const name of deckCardNames) {
     const id = selectedDeckPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();

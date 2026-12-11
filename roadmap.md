@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Add Solitary Enchantress with the approved replacements, historical introduction, cover and first-print artwork.
+- [x] Verify the 60-card main deck, 15-card sideboard, matching printing links and homepage navigation on desktop and mobile.
+
 - [x] Apply the nine approved FAQ rewrites, including the Extended rotation link, historical ban list and Parallax Tide answer.
 - [x] Verify the updated FAQ on desktop and mobile.
 
