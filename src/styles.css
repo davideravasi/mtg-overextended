@@ -196,3 +196,70 @@ section[id] { scroll-margin-top: 4rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
 }
+
+.deck-cover-blend {
+  position: relative;
+  display: block;
+  aspect-ratio: 64 / 89;
+  overflow: hidden;
+  background: #211e1b;
+  isolation: isolate;
+}
+
+.deck-cover-blend img {
+  position: absolute;
+  width: 100%;
+  object-fit: cover;
+}
+
+.deck-cover-blend img:first-child {
+  top: 0;
+  height: 83%;
+  object-position: center 42%;
+}
+
+.deck-cover-blend img:last-child {
+  bottom: 0;
+  height: 49%;
+  object-position: center top;
+  mask-image: radial-gradient(ellipse 92% 110% at 50% 100%, #000 49%, rgb(0 0 0 / .88) 64%, rgb(0 0 0 / .45) 81%, transparent 96%);
+}
+
+.deck-cover-blend[data-layout="lower-left"] {
+  background-size: cover;
+  background-position: center;
+}
+
+.deck-cover-blend[data-layout="lower-left"] img:first-child {
+  height: 94%;
+  mask-image: linear-gradient(#000 83%, transparent);
+}
+
+.deck-cover-blend[data-layout="lower-left"] img:last-child {
+  left: -19%;
+  bottom: -3%;
+  mask-image: radial-gradient(ellipse 12% 12% at 65% 12%, #000 49%, transparent 100%), radial-gradient(ellipse 92% 110% at 50% 100%, #000 54%, rgb(0 0 0 / .88) 69%, rgb(0 0 0 / .35) 84%, transparent 96%), linear-gradient(to right, #000 80%, transparent 100%), linear-gradient(to bottom, transparent, #000 20%);
+  mask-composite: add, intersect, intersect
+}
+
+.deck-cover-blend[data-layout="shackles"] img:first-child {
+  height: 75%;
+}
+
+.deck-cover-blend[data-layout="shackles"] img:last-child {
+  mask-image: radial-gradient(ellipse 110% 102% at 50% 100%, #000 54%, rgb(0 0 0 / .78) 73%, transparent 98%);
+}
+
+.deck-cover-blend[data-layout="rock"] img:first-child {
+  top: -9%;
+  height: 83%;
+  object-position: center 42%;
+}
+
+.deck-cover-blend[data-layout="rock"] img:last-child {
+  bottom: 0;
+  height: 60%;
+  object-position: center top;
+  mask-image: radial-gradient(ellipse 25% 13% at 22% 27%, rgb(0 0 0 / .63) 12%, #000 100%), radial-gradient(ellipse 19% 18% at 49% 18%, #000 44%, transparent 100%), radial-gradient(ellipse 46% 23% at 79% 24%, #000 34%, rgb(0 0 0 / .75) 60%, rgb(0 0 0 / .22) 82%, transparent 100%), linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / .12) 7%, rgb(0 0 0 / .52) 16%, rgb(0 0 0 / .92) 28%, #000 36%);
+  mask-composite: intersect, add, add;
+}

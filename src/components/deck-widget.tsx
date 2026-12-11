@@ -1,3 +1,4 @@
+import { DeckCover } from "@/components/deck-cover";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { Check, Copy, LayoutGrid, List } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -51,7 +52,6 @@ export function DeckWidget({ deck: selectedDeck, onSelect }: DeckWidgetProps) {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
 
   const deck = selectedDeck ?? decks.find((item) => item.name === selectedName) ?? firstDeck;
-  const coverCard = deck.cover ?? deck.main[0]?.[1] ?? "";
 
   function selectDeck(nextDeck: Deck) {
     setSelectedName(nextDeck.name);
@@ -97,9 +97,8 @@ export function DeckWidget({ deck: selectedDeck, onSelect }: DeckWidgetProps) {
       <article className="overflow-hidden rounded-sm border border-border bg-card shadow-card">
         <header className="border-b border-border bg-secondary/25 p-5 sm:p-7">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-            <img
-              src={cardImage(coverCard)}
-              alt={coverCard}
+            <DeckCover
+              deck={deck}
               className="w-24 shrink-0 rounded-[4.5%] shadow-card sm:w-28"
             />
             <div className="min-w-0 flex-1">

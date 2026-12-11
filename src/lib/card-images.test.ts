@@ -2,6 +2,15 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks } from "@/lib/format-data";
 
 const firstPrintingIds: Record<string, string> = {
+  "Glen Elendra Archmage": "09516d3d-e6c2-4359-af2a-a4aa244ca033",
+  "Deathmark": "e72e8728-d0a0-4ee5-87c3-092ca94225e0",
+  "Clearwater Goblet": "5458c041-dde0-4df7-82bb-ada36a482c53",
+  "Snow-Covered Forest": "4c0ad95c-d62c-4138-ada0-fa39a63a449e",
+  "Reclaim": "2b47c082-57f6-4f69-87e8-a07cad9ef042",
+  "Night of Souls' Betrayal": "dce44980-0540-4b31-9a81-35357a4382fa",
+  "Gifts Ungiven": "32b91eb5-ea53-4a21-a2e5-9c545a42fa30",
+  "Selkie Hedge-Mage": "5f66b0b4-44fc-444d-9181-0b717c9642fa",
+  "Etched Oracle": "b7fcd005-9b54-42c1-8ce1-a20665d0fd8b",
   "Argothian Enchantress": "9ababc1a-515e-4e20-8819-19d84d9b0af5", // USG (first printing)
   "Holistic Wisdom": "2134a564-b089-4049-bd9c-a3f10e072263", // ODY (first printing)
   "Mistveil Plains": "af06f923-0c89-42ae-a4a8-618be7f39cce", // SHM (first printing)
@@ -355,7 +364,7 @@ test("every decklist image uses its first printing or owner-approved artwork", (
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(300);
+  expect(deckCardNames).toHaveLength(311);
   for (const name of deckCardNames) {
     const id = selectedDeckPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();

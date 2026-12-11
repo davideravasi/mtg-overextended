@@ -1,3 +1,4 @@
+import { DeckCover } from "@/components/deck-cover";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
@@ -151,7 +152,6 @@ function Index() {
           <SectionTitle kicker="Get inspired" title="Example Decklists" />
           <div className="grid gap-5 md:grid-cols-3">
             {decks.map((deck) => {
-              const featuredCard = deck.cover ?? deck.main[0]?.[1] ?? "";
               return (
                 <Link
                   key={deck.name}
@@ -159,7 +159,7 @@ function Index() {
                   search={{ deck: deckSlug(deck.name) }}
                   className="group flex items-center gap-5 rounded-sm border border-border bg-card p-5 transition-colors hover:border-primary/60 hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  <img src={img(featuredCard)} alt={featuredCard} loading="lazy" className="w-16 shrink-0 rounded-[4.5%] shadow-card" />
+                  <DeckCover deck={deck} loading="lazy" className="w-16 shrink-0 rounded-[4.5%] shadow-card" />
                   <div className="min-w-0">
                     <p className="text-xs tracking-widest text-muted-foreground">{deck.archetype.toUpperCase()} · {deck.colors}</p>
                     <h3 className="font-display text-xl text-primary">{deck.name}</h3>
