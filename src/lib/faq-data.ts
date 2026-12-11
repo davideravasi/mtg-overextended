@@ -92,6 +92,10 @@ export const faqSections: FaqSection[] = [
         ],
       },
       {
+        question: "Isn't the banlist too cautious?",
+        answer: "Yes, deliberately so. Some of these cards could break the format. Others could be so efficient that nearly every deck in their color would start with four copies, leaving less room to try something different. We’d rather start cautiously and unban cards later, once we’ve seen how the format plays.",
+      },
+      {
         question: "Why is Brainstorm banned?",
         answer: "Onslaught fetchlands let you shuffle away the cards you put back with Brainstorm. With Ravnica shocklands supporting several colors, that interaction could make four Brainstorms the starting point for most blue decks. The ban leaves room for Ponder, Opt and other choices. Testing may change that assessment.",
       },
