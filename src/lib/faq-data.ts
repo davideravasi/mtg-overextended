@@ -10,9 +10,6 @@ export const historicalExtendedBans = [
   "Skullclamp", "Survival of the Fittest", "Time Spiral", "Tinker", "Tolarian Academy", "Windfall", "Yawgmoth's Bargain", "Yawgmoth's Will",
 ];
 
-/** Banned cards from the Tempest and Urza's blocks quoted in the Millennium answer. */
-export const earlyBlockBans = ["Tolarian Academy", "Gaea's Cradle", "Serra's Sanctum", "City of Traitors", "Mox Diamond", "Grim Monolith", "Yawgmoth's Will"];
-
 /** Cards the Classic Legacy answer describes as banned here, and as outside the card pool. */
 export const classicLegacyBannedPieces = ["Sensei's Divining Top", "Dread Return", "Show and Tell", "Aether Vial"];
 export const classicLegacyOutsidePool = ["Swords to Plowshares", "Path to Exile", "Wild Nacatl", "Natural Order", "Force of Will", "Phyrexian Dreadnought"];
@@ -31,13 +28,20 @@ export const faqSections: FaqSection[] = [
             { text: "the rotation history on MTG Wiki", href: "https://mtg.wiki/page/Extended#Online_variant" },
             ". Its two biggest card pools were the one that existed just before the October 2005 rotation, which removed the Tempest, Urza's and Masques blocks, and the one that existed just before the October 2008 rotation, which removed the Invasion and Odyssey blocks as Shards of Alara arrived. Overextended joins those two pools into a single format that never rotates, with its own banlist.",
           ] },
-          { paragraph: ["The goal is nostalgia with room for new deckbuilding, not an exact reconstruction of a single historical tournament season."] },
+          { paragraph: ["You can revisit a favorite Extended deck and tune it for opponents it never faced in its original season."] },
+        ],
+      },
+      {
+        question: "What are the unique selling points of the format?",
+        answer: [
+          { paragraph: ["Two generations of Extended share a permanent home. You can sleeve up Aluren against Doran Junk, or give Psychatog a mana base with Polluted Delta and Watery Grave. The pool stays fixed, so a deck you build today can keep playing as people discover new matchups."] },
+          { paragraph: ["Even choosing a removal spell changes how your deck plays. Lightning Bolt, Swords to Plowshares and Path to Exile all fall outside the pool. A white control deck might choose Condemn to answer an attacker for one mana, or splash black for Vindicate to answer a creature, an enchantment or even a land. In red, Firebolt gives you a second shot through flashback, while Incinerate lets you keep mana open on the opponent’s turn."] },
         ],
       },
       {
         question: "Why Tempest through Eventide?",
         answer: [
-          { paragraph: ["The boundaries define both the gameplay texture and the design philosophy of the format:"] },
+          { paragraph: ["Each boundary brings a different generation of Extended decks into the pool."] },
           { list: [
             "Why start at Tempest: Tempest opened the Rath cycle and introduced competitive staples like Wasteland and Intuition. Starting here leaves out the original dual lands and Force of Will while capturing the golden age of old border Extended.",
             "Why end at Eventide: Eventide was the final expansion before Shards of Alara changed card design by introducing mythic rares. Ending here brings Ravnica shocklands, Tarmogoyf, Dark Confidant and the original five Lorwyn planeswalkers into the format, without the power creep that followed.",
@@ -54,28 +58,24 @@ export const faqSections: FaqSection[] = [
       },
       {
         question: "Does the format use old Magic rules?",
-        answer: "No. Overextended uses current Magic rules, as applied in Standard, so it can also be played online. The card pool is historical, but combat damage does not use the stack and mana burn does not return. Current Oracle text applies to the cards.",
+        answer: "Overextended uses current Magic rules and Oracle text, including for online play. Combat damage does not use the stack, and there is no mana burn.",
       },
     ],
   },
   {
     id: "card-pool",
-    title: "Card pool & removal",
+    title: "Card pool & printings",
     questions: [
-      {
-        question: "Why aren't Lightning Bolt, Swords to Plowshares or Path to Exile legal?",
-        answer: "They are outside the card pool, not banned cards. Lightning Bolt and Swords to Plowshares were not printed in the included expansions or Sixth through Tenth Edition, and Path to Exile first appeared in Conflux in 2009. Their absence is part of the format's identity: choosing between cards such as Smother, Incinerate, Firebolt, Innocent Blood, Porphyry Nodes and Vindicate becomes a meaningful deckbuilding decision rather than defaulting to the same removal package.",
-      },
       {
         question: "Were additional sets or box sets considered?",
         answer: [
-          { paragraph: ["Early on, supplemental releases and box sets were evaluated, including Beatdown, Anthologies, Battle Royale and Portal, as well as Judge Gift Cards to potentially bring in specific staples like Lightning Bolt or Mishra's Factory."] },
-          { paragraph: ["However, including box sets or promotional releases made the pool feel arbitrary and cluttered, introducing isolated reprints or cards with simplified starter rules. To maintain clear, coherent rules and a clean format identity, Overextended strictly includes premier tournament expansions from Tempest through Eventide alongside Sixth Edition through Tenth Edition. No supplemental box sets, promotional series or single card exceptions are included."] },
+          { paragraph: ["Yes. Early proposals considered Beatdown, Anthologies, Battle Royale, Portal and Judge Gift Cards. Those releases could have brought in individual staples such as Lightning Bolt and Mishra's Factory."] },
+          { paragraph: ["Those proposals made legality depend on isolated reprints and starter sets. The final rule is easier to follow: a card needs a printing in a Tempest–Eventide expansion or Sixth through Tenth Edition. Supplemental sets and promos do not add cards to the pool."] },
         ],
       },
       {
         question: "Can I use a newer printing of a legal card?",
-        answer: "Yes. Legality depends on whether the card was printed in one of the format's legal sets, not on the edition or border of the physical copy you sleeve up. Any authentic printing of a legal card is permitted.",
+        answer: "Yes. Once a card is legal, you can play any authentic printing of it, including a newer edition or a different border.",
       },
     ],
   },
@@ -86,38 +86,38 @@ export const faqSections: FaqSection[] = [
       {
         question: "How was the banlist created?",
         answer: [
-          { paragraph: ["The official DCI Extended banlists from September 2005 and August 2008 provided the starting point. These cards are banned here because they really were banned in Extended, not because of an arbitrary decision:"] },
+          { paragraph: ["The starting point was the official DCI Extended banlists from September 2005 and August 2008. Overextended retains the following historical bans."] },
           { list: historicalExtendedBans, compact: true },
-          { paragraph: ["The remaining cards on the banlist are additional conservative choices for this combined card pool. The historical lists are references, not proof that today's format is solved: bringing eras together creates interactions and deckbuilding possibilities that their original metagames did not fully explore. The current banlist is the starting position for testing, not a claim that every decision is final."] },
+          { paragraph: ["The additional bans account for interactions between cards that spent little or no time together in Extended. They give testing a conservative starting point and can be revisited as the metagame develops."] },
         ],
       },
       {
         question: "Why is Brainstorm banned?",
-        answer: "This is a conservative design choice, not a claim that Brainstorm has already been proven too strong here. With Onslaught fetchlands, Ravnica shocklands and a wide selection of blue cards available together, the concern is that it becomes a default four copies in blue decks and narrows their construction. Keeping it banned also gives Overextended an identity distinct from Legacy and leaves room for Ponder, Opt and other card selection. Testing may challenge that judgment.",
+        answer: "Onslaught fetchlands let you shuffle away the cards you put back with Brainstorm. With Ravnica shocklands supporting several colors, that interaction could make four Brainstorms the starting point for most blue decks. The ban leaves room for Ponder, Opt and other choices. Testing may change that assessment.",
       },
       {
         question: "Why ban Dread Return without banning Dredge enablers?",
-        answer: "Dredge still has Golgari Grave-Troll, Stinkweed Imp, Bridge from Below and Cabal Therapy. Dread Return is banned to remove a major explosive reanimation finish while leaving the graveyard engine playable. This does not establish that the remaining deck is fair or that every game is interactive: Dredge can still be very strong, especially before sideboarding, and needs focused testing.",
+        answer: "Banning Dread Return takes away Dredge’s explosive reanimation finish. Golgari Grave-Troll and Stinkweed Imp still fill the graveyard, and Bridge from Below turns creatures sacrificed to Cabal Therapy into Zombies. How strong that plan is, especially before sideboarding, remains an open question.",
       },
       {
         question: "Why is Sensei's Divining Top banned?",
-        answer: "Top was banned in Extended in 2008, with tournament time concerns central to that decision. Repeated activations and library manipulation can consume considerable time. Its interaction with Counterbalance adds another reason for caution in this pool. Overextended keeps the historical ban rather than assuming that a powerful and time-consuming engine must be part of every blue control deck.",
+        answer: "Repeated Top activations take time, often on both players’ turns. Tournament time was a central concern when Extended banned Top in 2008. Overextended keeps that ban, with the Counterbalance interaction giving another reason for caution.",
       },
       {
         question: "Why are Chrome Mox and red rituals legal when Dark Ritual and Lotus Petal are banned?",
-        answer: "The format does not ban every form of acceleration. Chrome Mox requires exiling a nonartifact, nonland card and costs a card; Rite of Flame and Seething Song provide red mana and support historical Storm decks such as TEPS. These costs help distinguish them from other accelerants, but they do not guarantee safe combo speeds. Their legality is a starting judgment that needs testing, particularly when several rituals, tutors and engines are combined.",
+        answer: "Chrome Mox asks you to give up a nonartifact, nonland card to produce mana. Rite of Flame and Seething Song produce red mana and help keep historical Storm decks such as TEPS playable. Testing those decks will show how much these costs matter when a player can chain several rituals and tutors in one turn.",
       },
       {
         question: "Isn't Vampiric Tutor too powerful?",
-        answer: "It is one of the clearest cards to keep an eye on. Vampiric Tutor was legal in classic Extended and is in the pool through Sixth Edition. Losing a card and two life, and normally waiting to draw the tutored card, are real costs, but access to almost any answer or combo piece is extremely strong. Its current legality is not a guarantee of balance; combo testing should help establish whether those costs are enough in this environment.",
+        answer: "Vampiric Tutor was legal in classic Extended and qualifies here through Sixth Edition. It costs a card and two life, and you usually have to wait for your next draw. Finding exactly the answer or combo piece you need is a considerable payoff. Whether those costs are enough is a priority for combo testing.",
       },
       {
         question: "Why is Parallax Tide banned?",
-        answer: "This is a preventive ban based on what was learned in Premodern. Parallax Tide can exile up to five lands, which normally return when it leaves the battlefield. Premodern has shown how easily that return can be avoided, with Stifle or by removing Parallax Tide in response to its own activations, leaving an opponent without lands for the rest of the game. Rather than waiting for that lock to cause problems here, the card is banned from the start.",
+        answer: "Premodern showed how Parallax Tide can exile up to five lands permanently. Stifle can counter the trigger that returns them. Another route is to remove Tide while its exile abilities are still on the stack. The return trigger resolves first, then the lands are exiled. Overextended adopted the ban from the outset.",
       },
       {
         question: "Is the metagame already established?",
-        answer: "No. The example decks are starting points inspired by historical lists, not tournament results or a tier ranking. Combining eras may create entirely new decks, and a conservative banlist cannot rule out unexpected combinations. Storm shells, Dredge and other potentially explosive engines are important testing targets, alongside fair decks and mana denial. Match results and actual play patterns matter more than assumptions about how strong a card used to be.",
+        answer: "No. The example decks are starting points drawn from historical lists. The combined pool gives those decks new cards and new opponents, so their old tournament finishes tell only part of the story. Testing across Storm, Dredge, fair decks and mana denial will help establish which strategies hold up.",
       },
     ],
   },
@@ -128,7 +128,7 @@ export const faqSections: FaqSection[] = [
       {
         question: "How is this different from Premodern?",
         answer: [
-          { paragraph: ["Premodern's card pool runs from Fourth Edition through Scourge. Overextended starts later, at Tempest, and ends later, at Eventide. Beyond the different timeline, the games feel very different because several Premodern pillars are missing. Major Premodern staples include:"] },
+          { paragraph: ["Premodern's card pool runs from Fourth Edition through Scourge. Overextended starts later, at Tempest, and ends later, at Eventide. Several cards that shape Premodern are absent here, including the following."] },
           { list: ["Survival of the Fittest", "Gaea's Cradle", "Replenish", "Oath of Druids", "Phyrexian Dreadnought", "Lion's Eye Diamond", "Stasis", "Gush"], compact: true },
           { paragraph: ["All of these are either banned in Overextended or outside its card pool."] },
           { paragraph: ["In exchange, Overextended gains the Mirrodin, Kamigawa, Ravnica, Time Spiral, Lorwyn and Shadowmoor blocks, which bring shocklands, equipment, creatures like Dark Confidant and Tarmogoyf, and Lorwyn's planeswalkers. The formats also have separate banlists; Overextended is not simply Premodern with extra sets."] },
@@ -137,15 +137,13 @@ export const faqSections: FaqSection[] = [
       {
         question: "How is this different from Millennium?",
         answer: [
-          { paragraph: ["Millennium is another community format built on cards from the same years. It starts at Mercadian Masques, so the Tempest and Urza's blocks are outside its pool. It bans the fetchlands, while Brainstorm, Daze and Gush are all legal. It is organized through a Discord server."] },
-          { paragraph: ["The first idea for Overextended was to follow that same starting point. Adding just two older blocks turned out to be a fair price to pay for more tools and more decks. The main cost is Intuition, an expensive and very good card that Gifts Ungiven cannot fully replace. Most of the other expensive or overpowered cards from those two blocks are banned, for both price and power level, including:"] },
-          { list: earlyBlockBans, compact: true },
-          { paragraph: ["The banlists also go in opposite directions. In Overextended the fetchlands and Daze are legal, while Brainstorm and Gush are banned."] },
+          { paragraph: ["Millennium starts at Mercadian Masques. Overextended also includes the Tempest and Urza’s blocks. Those earlier sets open up strategies of their own and give players more ways to build decks that exist in both formats."] },
+          { paragraph: ["The formats also have different banlists. One difference you’ll notice when building a mana base is that Overextended allows fetchlands and Millennium bans them. The Millennium community organizes games on Discord."] },
         ],
       },
       {
         question: "How is this different from Legacy?",
-        answer: "Overextended has a fixed historical pool rather than Legacy's expanding one. Original dual lands and Force of Will are outside that pool, Brainstorm is banned, and new Commander or Modern Horizons cards do not enter it. Shocklands, different counterspells and different removal change how familiar archetypes play. It shares some cards and strategies with Legacy, but aims for its own experience rather than being a cheaper copy of it.",
+        answer: "Legacy grows with new releases. Overextended’s pool ends at Eventide, so later Commander and Modern Horizons cards never enter it. Original dual lands and Force of Will fall outside the pool, and Brainstorm is banned. Even familiar archetypes play differently when you build their mana bases around shocklands and choose from a different set of counters and removal.",
       },
       {
         question: "Why not just play Classic Legacy?",
@@ -172,7 +170,7 @@ export const faqSections: FaqSection[] = [
       },
       {
         question: "Is Overextended a budget format or Reserved List free?",
-        answer: "Neither is guaranteed. Excluding original dual lands and many older staples avoids some major costs, but legal Reserved List cards such as Intuition, Humility and Recurring Nightmare can still be expensive, and Intuition is the clearest outlier. Some expensive Legacy decks can be played here in a nerfed version, which could end up being less expensive.",
+        answer: "Some Reserved List cards are legal in Overextended, including Humility, Recurring Nightmare, and Intuition. Adapting a Legacy deck can cost less because you don’t need original dual lands. The price of a deck still depends on which Reserved List cards it uses, if any, and how many copies it needs.",
       },
     ],
   },

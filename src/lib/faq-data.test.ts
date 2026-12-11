@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classicLegacyBannedPieces, classicLegacyOutsidePool, earlyBlockBans, faqSections, historicalExtendedBans } from "@/lib/faq-data";
+import { classicLegacyBannedPieces, classicLegacyOutsidePool, faqSections, historicalExtendedBans } from "@/lib/faq-data";
 import { bannedCards } from "@/lib/format-data";
 
 describe("FAQ banlist claims", () => {
@@ -13,10 +13,6 @@ describe("FAQ banlist claims", () => {
     const tide = questions.indexOf("Why is Parallax Tide banned?");
     expect(tide).toBeGreaterThanOrEqual(0);
     expect(questions[tide + 1]).toBe("Is the metagame already established?");
-  });
-
-  it("quotes only banned cards as the Tempest and Urza's block bans", () => {
-    expect(earlyBlockBans.filter((card) => !bannedCards.includes(card))).toEqual([]);
   });
 
   it("describes missing Classic Legacy pieces as banned or outside the pool correctly", () => {
