@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Rename Solitary and use Argothian Enchantress artwork while preserving its previous shared link.
+
 - [x] Add Solitary Enchantress with the approved replacements, historical introduction, cover and first-print artwork.
 - [x] Verify the 60-card main deck, 15-card sideboard, matching printing links and homepage navigation on desktop and mobile.
 
