@@ -3,9 +3,6 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, deckSlug, decks, legalSets } from "@/lib/format-data";
-import formatCover from "@/assets/overextended-artwork-mosaic-orange.webp.asset.json";
-import mobileFormatCover from "@/assets/overextended-artwork-mosaic-mobile-orange.webp.asset.json";
-import titleImage from "@/assets/overextended-title-forest-halo-v7.png.asset.json";
 import socialPreview from "@/assets/overextended-social-preview-logo-right.jpg.asset.json";
 
 const socialCoverUrl = `https://overextended-deck-compass.lovable.app${socialPreview.url}`;
@@ -42,7 +39,7 @@ function Index() {
           <p className="mb-5 text-xs tracking-[0.4em] text-muted-foreground">TEMPEST · 1997 — EVENTIDE · 2008</p>
           <div className="grid items-center gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-8 lg:gap-12">
             <h1 className="min-w-0 max-w-xl md:order-2">
-              <img src={titleImage.url} alt="Overextended" width={1355} height={1154} fetchPriority="high" className="block h-auto w-full" />
+              <img src="/artwork/overextended-title-forest-halo-v7.png" alt="Overextended" width={1355} height={1154} fetchPriority="high" className="block h-auto w-full" />
             </h1>
             <p className="min-w-0 max-w-2xl text-xl text-muted-foreground md:order-1">
               An unofficial Magic: The Gathering format recreating the feeling of the classic Extended era — ten years of cards, one table.
@@ -55,12 +52,12 @@ function Index() {
           <picture>
             <source
               media="(max-width: 639px)"
-              srcSet={mobileFormatCover.url}
+              srcSet="/artwork/overextended-artwork-mosaic-mobile-orange.webp"
               width={1200}
               height={1320}
             />
             <img
-              src={formatCover.url}
+              src="/artwork/overextended-artwork-mosaic-orange.webp"
               alt="Artwork mosaic from the first printings of Isochron Scepter, Psychatog, Aluren, Life from the Loam, Enduring Ideal, Gifts Ungiven, Death Cloud, Loxodon Hierarch, and Keldon Marauders"
               width={2560}
               height={960}
