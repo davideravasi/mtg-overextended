@@ -120,6 +120,10 @@ export const faqSections: FaqSection[] = [
         answer: "Premodern showed how Parallax Tide can exile up to five lands permanently. Stifle can counter the trigger that returns them. Another route is to remove Tide while its exile abilities are still on the stack. The return trigger resolves first, then the lands are exiled. Overextended adopted the ban from the outset.",
       },
       {
+        question: "Why isn't Parallax Wave banned?",
+        answer: "Parallax Wave raises many of the same concerns as Parallax Tide. With Replenish and Serra’s Sanctum banned, we expect the combo with Opalescence to be harder to assemble and far less common. White has few cheap, unconditional answers to creatures in Overextended, so we think it’s worth keeping a powerful removal spell like Wave legal.",
+      },
+      {
         question: "Is the metagame already established?",
         answer: "No. The example decks are starting points drawn from historical lists. The combined pool gives those decks new cards and new opponents, so their old tournament finishes tell only part of the story. Testing across Storm, Dredge, fair decks and mana denial will help establish which strategies hold up.",
       },

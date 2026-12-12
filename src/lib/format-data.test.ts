@@ -29,7 +29,7 @@ test("deck slugs are URL-friendly and resolve back to their deck", () => {
 });
 
 test("example decks contain the owner-supplied lists", () => {
-  expect(decks.map((deck) => deck.name)).toEqual(["Affinity", "Aluren", "Burn", "Dark Goblin", "Domain Zoo", "Doran Junk", "Dredge", "Enduring Ideal", "Eternal Garden", "Faeries", "Heartbeat", "Landstill", "Merfolk", "Mono Black", "Painter", "Psychatog", "Rock", "RUG Thresh", "Scepter Chant", "Solitary", "Sunburst Gifts", "TEPS", "UG Madness", "Welder Midrange", "xLevel Blue"]);
+  expect(decks.map((deck) => deck.name)).toEqual(["Affinity", "Aluren", "Burn", "Dark Goblin", "Domain Zoo", "Doran Junk", "Dredge", "Elves!", "Enduring Ideal", "Eternal Garden", "Faeries", "Heartbeat", "Landstill", "Merfolk", "Mono Black", "Painter", "Psychatog", "Rock", "RUG Thresh", "Scepter Chant", "Solitary", "Sunburst Gifts", "Swans Combo", "TEPS", "UG Madness", "Welder Midrange", "xLevel Blue"]);
 });
 
 test("Eternal Garden preserves the approved main deck without Maze of Ith", () => {
@@ -568,6 +568,31 @@ test("Mono Black splits removal between its 60-card main deck and 15-card sidebo
     [4, "Engineered Plague"], [3, "Pithing Needle"], [2, "Snuff Out"],
     [2, "Diabolic Edict"], [4, "Withered Wretch"],
   ]);
+  expect(deck.main.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(60);
+  expect(deck.side.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(15);
+});
+
+test("Swans Combo keeps the Worlds 2008 combo and both Mana Leaks", () => {
+  const deck = findDeckBySlug("swans-combo")!;
+  expect(deck.category).toBe("classic");
+  expect(deck.cover).toBe("Swans of Bryn Argoll");
+  expect(deck.main).toContainEqual([4, "Swans of Bryn Argoll"]);
+  expect(deck.main).toContainEqual([4, "Chain of Plasma"]);
+  expect(deck.main).toContainEqual([1, "Conflagrate"]);
+  expect(deck.main).toContainEqual([2, "Simian Spirit Guide"]);
+  expect(deck.main).toContainEqual([2, "Mana Leak"]);
+  expect(deck.main.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(60);
+  expect(deck.side.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(15);
+});
+
+test("Elves! replaces Doise’s three Elvish Visionaries with Multani’s Acolytes", () => {
+  const deck = findDeckBySlug("elves")!;
+  expect(deck.name).toBe("Elves!");
+  expect(deck.category).toBe("classic");
+  expect(deck.cover).toBe("Nettle Sentinel");
+  expect(deck.main).toContainEqual([3, "Multani's Acolyte"]);
+  expect(deck.main).toContainEqual([1, "Mirror Entity"]);
+  expect([...deck.main, ...deck.side].some(([, name]) => name === "Elvish Visionary")).toBe(false);
   expect(deck.main.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(60);
   expect(deck.side.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(15);
 });

@@ -2,6 +2,26 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks } from "@/lib/format-data";
 
 const firstPrintingIds: Record<string, string> = {
+  "Birchlore Rangers": "8ce3a3a1-3569-4909-a604-f78d4888781e", // ONS
+  "Essence Warden": "da2a65d6-0887-4fe8-a6e6-909208fddd90", // PLC
+  "Gilt-Leaf Palace": "cc4bbbb5-4218-4b2a-9ca2-de4d5f5dda19", // LRW
+  "Glimpse of Nature": "1ddcd76b-a7a1-4ae6-bf4a-f929c6574bdc", // CHK
+  "Heritage Druid": "a726acbd-724e-46c5-a4cf-4aee7c2abb16", // MOR
+  "Mirror Entity": "adfff880-cbf6-4085-bc05-c72658b75f25", // LRW
+  "Multani's Acolyte": "4e5fdecb-bca0-48ea-b5bb-d0886c7d3316", // ULG
+  "Nettle Sentinel": "f9f21681-fd36-4106-8395-3153599a08a6", // EVE
+  "Orzhov Pontiff": "f2b5813b-955b-469a-b287-65325c589b59", // GPT
+  "Regal Force": "674a694a-22b8-4fb8-b901-91d64564c0db", // EVE
+  "Summoner's Pact": "948b026c-cfce-462b-afb6-7a383bd121de", // FUT
+  "Wirewood Hivemaster": "ea55b4fc-366f-4906-9eaa-9085f6a22612", // LGN
+  "Wirewood Symbiote": "49488b76-abaf-4dba-b01f-7b418e4ff295", // SCG
+  "Cascade Bluffs": "c3eede44-270a-481d-850b-b4862b9685ea", // EVE
+  "Condescend": "e8303b80-e29a-46b8-90b0-c0cfe551b435", // 5DN
+  "Conflagrate": "efc5f7fb-b7a6-433d-a0bb-240c7aa0a720", // TSP
+  "Remove Soul": "63de147c-2e62-41b9-8ada-93406387f08b", // LEG
+  "Simian Spirit Guide": "5d7f701c-dcdc-4067-8d00-b4b7aadee9ba", // PLC
+  "Swans of Bryn Argoll": "0cdf78b7-3c32-422a-a73f-d198e6f06290", // SHM
+  "Vexing Shusher": "ae04d776-c9e3-4ff7-998d-d264754d61db", // SHM
   "Dusk Urchins": "adce41c5-3a43-4fe0-b84e-8baaad1a0777", // SHM
   "Hypnotic Specter": "b43b900f-2d9b-442b-9699-058483604ec9", // LEA
   "Nantuko Shade": "2ed9dc9c-b92b-4305-8c54-1a63f750f8d1", // TOR
@@ -433,7 +453,7 @@ test("every decklist image uses its first printing or owner-approved artwork", (
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(381);
+  expect(deckCardNames).toHaveLength(401);
   for (const name of deckCardNames) {
     const id = selectedDeckPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();

@@ -8,11 +8,15 @@ describe("FAQ banlist claims", () => {
     expect(historicalExtendedBans.filter((card) => !bannedCards.includes(card))).toEqual([]);
   });
 
-  it("explains the Parallax Tide ban right before the metagame question", () => {
+  it("explains Parallax Wave's legality directly after the Parallax Tide ban", () => {
     const questions = faqSections.find((section) => section.id === "banlist")?.questions.map((item) => item.question) ?? [];
     const tide = questions.indexOf("Why is Parallax Tide banned?");
     expect(tide).toBeGreaterThanOrEqual(0);
-    expect(questions[tide + 1]).toBe("Is the metagame already established?");
+    expect(questions[tide + 1]).toBe("Why isn't Parallax Wave banned?");
+    expect(questions[tide + 2]).toBe("Is the metagame already established?");
+    expect(bannedCards).toEqual(expect.arrayContaining(["Parallax Tide", "Replenish", "Serra's Sanctum"]));
+    expect(bannedCards).not.toContain("Parallax Wave");
+    expect(bannedCards).not.toContain("Opalescence");
   });
 
   it("describes missing Classic Legacy pieces as banned or outside the pool correctly", () => {
