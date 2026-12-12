@@ -29,7 +29,7 @@ test("deck slugs are URL-friendly and resolve back to their deck", () => {
 });
 
 test("example decks contain the owner-supplied lists", () => {
-  expect(decks.map((deck) => deck.name)).toEqual(["Affinity", "Aluren", "Burn", "Dark Goblin", "Domain Zoo", "Doran Junk", "Dredge", "Enduring Ideal", "Eternal Garden", "Landstill", "Merfolk", "Painter", "Previous Level Blue", "Psychatog", "Rock", "RUG Thresh", "Scepter Chant", "Solitary", "Sunburst Gifts", "TEPS", "Welder Midrange"]);
+  expect(decks.map((deck) => deck.name)).toEqual(["Affinity", "Aluren", "Burn", "Dark Goblin", "Domain Zoo", "Doran Junk", "Dredge", "Enduring Ideal", "Eternal Garden", "Faeries", "Landstill", "Merfolk", "Painter", "Previous Level Blue", "Psychatog", "Rock", "RUG Thresh", "Scepter Chant", "Solitary", "Sunburst Gifts", "TEPS", "Welder Midrange"]);
 });
 
 test("Eternal Garden preserves the approved main deck without Maze of Ith", () => {
@@ -513,4 +513,15 @@ test("Dredge has a legal 60-card main deck and 15-card sideboard", () => {
     expect(bannedCards).not.toContain(name);
     expect(cardTypes[name]).toBeDefined();
   }
+});
+
+test("Faeries features Mistbind Clique and swaps all four Mana Leaks for Counterspell", () => {
+  const deck = findDeckBySlug("faeries")!;
+  expect(deck.category).toBe("classic");
+  expect(deck.cover).toBe("Mistbind Clique");
+  expect(deck.main).toContainEqual([3, "Mistbind Clique"]);
+  expect(deck.main).toContainEqual([4, "Counterspell"]);
+  expect(deck.main.some(([, name]) => name === "Mana Leak")).toBe(false);
+  expect(deck.main.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(60);
+  expect(deck.side.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(15);
 });
