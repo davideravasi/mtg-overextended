@@ -1,6 +1,12 @@
 // Direct Scryfall image URLs (avoid hitting the rate-limited API per image).
 // Decklist cards use their first paper printing; banlist-specific art choices stay pinned.
 const cardPrintingIds: Record<string, string> = {
+  "Dusk Urchins": "adce41c5-3a43-4fe0-b84e-8baaad1a0777", // SHM
+  "Hypnotic Specter": "b43b900f-2d9b-442b-9699-058483604ec9", // LEA
+  "Nantuko Shade": "2ed9dc9c-b92b-4305-8c54-1a63f750f8d1", // TOR
+  "Snuff Out": "18a3cca1-e50e-49b6-9e1a-f86640e3b177", // MMQ
+  "Stupor": "0fed2498-20ce-48ad-a56e-2c7e297c0c66", // MIR
+  "Tombstalker": "8bd55a11-8658-4b92-9151-d6173a11991a", // FUT
   "Early Harvest": "4f4e18b5-baef-4fe9-807e-097b972c879f", // MIR
   "Eyes of the Wisent": "c6725b96-7390-4599-9d5f-ba08755605af", // LRW
   "Gigadrowse": "bf9f85b3-eb8c-43de-aaac-8a887e9c58da", // GPT
@@ -204,7 +210,7 @@ const cardPrintingIds: Record<string, string> = {
   "Naturalize": "c0acc41f-b55b-47cb-8803-d39d72788799", // ONS
   "Kitchen Finks": "7d203208-8a21-4c68-afa2-4efd8726f026", // SHM
   "Deranged Hermit": "bf0e94c9-61c4-4cc0-b5ce-db62bc2660ee", // ULG
-  "Withered Wretch": "691135e8-1c41-41c4-9426-48bffe23bfd8", // F03
+  "Withered Wretch": "b8a82948-503f-4ad4-9e3c-c080c16afd63", // LGN
   "Kodama of the North Tree": "2d9b5c33-63c4-4ddd-9f04-37bb36970b43", // CHK
   "Vampiric Tutor": "c8505bc8-218f-4b56-be78-ebde535ebaa0", // 6ED (owner-selected artwork)
   "Thoughtseize": "3df8c148-e87d-4043-9d8b-ec72bf8b6d5d", // LRW

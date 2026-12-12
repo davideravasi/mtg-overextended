@@ -29,7 +29,7 @@ test("deck slugs are URL-friendly and resolve back to their deck", () => {
 });
 
 test("example decks contain the owner-supplied lists", () => {
-  expect(decks.map((deck) => deck.name)).toEqual(["Affinity", "Aluren", "Burn", "Dark Goblin", "Domain Zoo", "Doran Junk", "Dredge", "Enduring Ideal", "Eternal Garden", "Faeries", "Heartbeat", "Landstill", "Merfolk", "Painter", "Psychatog", "Rock", "RUG Thresh", "Scepter Chant", "Solitary", "Sunburst Gifts", "TEPS", "UG Madness", "Welder Midrange", "xLevel Blue"]);
+  expect(decks.map((deck) => deck.name)).toEqual(["Affinity", "Aluren", "Burn", "Dark Goblin", "Domain Zoo", "Doran Junk", "Dredge", "Enduring Ideal", "Eternal Garden", "Faeries", "Heartbeat", "Landstill", "Merfolk", "Mono Black", "Painter", "Psychatog", "Rock", "RUG Thresh", "Scepter Chant", "Solitary", "Sunburst Gifts", "TEPS", "UG Madness", "Welder Midrange", "xLevel Blue"]);
 });
 
 test("Eternal Garden preserves the approved main deck without Maze of Ith", () => {
@@ -553,6 +553,21 @@ test("Heartbeat keeps Szura’s basic lands and Cunning Wish targets", () => {
     expect(deck.main).toContainEqual([2, name]);
     expect(deck.side).toContainEqual([1, name]);
   }
+  expect(deck.main.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(60);
+  expect(deck.side.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(15);
+});
+
+test("Mono Black splits removal between its 60-card main deck and 15-card sideboard", () => {
+  const deck = findDeckBySlug("mono-black")!;
+  expect(deck.category).toBe("brew");
+  expect(deck.main).toContainEqual([1, "Tombstalker"]);
+  expect(deck.main).toContainEqual([4, "Smother"]);
+  expect(deck.main).toContainEqual([2, "Snuff Out"]);
+  expect(deck.main).toContainEqual([1, "Diabolic Edict"]);
+  expect(deck.side).toEqual([
+    [4, "Engineered Plague"], [3, "Pithing Needle"], [2, "Snuff Out"],
+    [2, "Diabolic Edict"], [4, "Withered Wretch"],
+  ]);
   expect(deck.main.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(60);
   expect(deck.side.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(15);
 });
