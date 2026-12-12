@@ -21,95 +21,134 @@ export const legalSets: { block: string; sets: { name: string; code: string; scr
   { block: "Core sets", sets: [{ name: "Sixth Edition", code: "6ed" }, { name: "Seventh Edition", code: "7ed" }, { name: "Eighth Edition", code: "8ed" }, { name: "Ninth Edition", code: "9ed" }, { name: "Tenth Edition", code: "10e" }] },
 ];
 
-export type Deck = { name: string; archetype: string; colors: string; description?: string; cover?: string; /** Earlier ?deck= values that must keep opening this deck after a rename. */ aliases?: string[]; main: [number, string][]; side: [number, string][] };
+const deckCategories = [
+  {
+    id: "classic",
+    title: "Extended Classics",
+    description: "Revisit the decks that defined Extended from 1997 to 2008, adapted where needed for Overextended’s card pool and banlist.",
+  },
+  {
+    id: "brew",
+    title: "Overextended Brews",
+    description: "What can you build with both Extended eras in one card pool? These experimental lists draw inspiration from Legacy and other formats.",
+  },
+] as const;
+
+export type Deck = {
+  name: string;
+  category: (typeof deckCategories)[number]["id"];
+  archetype: string;
+  colors: string;
+  description?: string;
+  cover?: string;
+  /** Earlier ?deck= values that must keep opening this deck after a rename. */
+  aliases?: string[];
+  main: [number, string][];
+  side: [number, string][];
+};
 
 const deckCatalog: Deck[] = [
   {
     name: "Eternal Garden", archetype: "Prison", colors: "RGUW",
+    category: "brew",
     description: 'Eternal Garden, or “Lands”, is a famous Legacy archetype that started seeing play with the printing of Life from the Loam. Without access to many of Magic: The Gathering’s earliest sets, the deck loses part of its oppressive prison power, but it remains playable thanks to alternative ways to lock down the combat step.',
     main: [[4,"Manabond"],[4,"Exploration"],[4,"Life from the Loam"],[3,"Crucible of Worlds"],[3,"Intuition"],[3,"Engineered Explosives"],[4,"Treetop Village"],[1,"Nantuko Monastery"],[4,"Rishadan Port"],[4,"Wasteland"],[3,"Tranquil Thicket"],[1,"Kor Haven"],[1,"Ghost Quarter"],[1,"Prahv, Spires of Order"],[3,"Quicksand"],[1,"Barbarian Ring"],[1,"Nomad Stadium"],[1,"Academy Ruins"],[1,"Mindslaver"],[3,"Stomping Ground"],[1,"Temple Garden"],[3,"Breeding Pool"],[2,"Windswept Heath"],[2,"Wooded Foothills"],[1,"Forest"],[1,"Island"]],
     side: [[4,"Leyline of the Void"],[1,"Pithing Needle"],[1,"Seismic Assault"],[3,"Krosan Grip"],[4,"Chalice of the Void"],[1,"Ray of Revelation"],[1,"Firebolt"]],
   },
   {
     name: "Aluren", archetype: "Combo", colors: "UGB", cover: "Aluren",
+    category: "classic",
     description: "Aluren is a blue-green-black combo deck built around the card of the same name. The goal is to get Aluren into play with Cavern Harpy, Man-o'-War and Spike Feeder in hand. In Overextended, Vampiric Tutor and Intuition help the deck find its key pieces.\n\nThis list recreates the Extended Aluren deck that rotated out of the metagame in 2006. Further innovation was developed between 2006 and 2008, so you can find more inspiration in this [article](https://articles.starcitygames.com/articles/innovations-innovator-aluren-quite-possibly-the-most-powerful-deck-in-legacy/). Note that Imperial Recruiter is not legal in Overextended, but the core concept remains the same.",
     main: [[4,"Breeding Pool"],[1,"Overgrown Tomb"],[4,"Forest"],[4,"Havenwood Battleground"],[3,"Island"],[4,"Polluted Delta"],[1,"Swamp"],[2,"Yavimaya Coast"],[1,"Auriok Champion"],[4,"Birds of Paradise"],[1,"Cavern Harpy"],[1,"Cloud of Faeries"],[2,"Dream Stalker"],[1,"Eternal Witness"],[3,"Raven Familiar"],[4,"Wall of Blossoms"],[4,"Ponder"],[4,"Intuition"],[4,"Cabal Therapy"],[4,"Living Wish"],[4,"Aluren"]],
     side: [[1,"Auriok Champion"],[1,"Cavern Harpy"],[3,"Eternal Witness"],[1,"Genesis"],[1,"Gilded Drake"],[1,"Maggot Carrier"],[1,"Masticore"],[1,"Raven Familiar"],[1,"Stern Proctor"],[4,"Pernicious Deed"]],
   },
   {
     name: "Enduring Ideal", archetype: "Combo", colors: "WUBRG", cover: "Enduring Ideal",
+    category: "classic",
     description: "Ideal is an iconic Extended deck that uses combo pieces to assemble a winning board state, with Enduring Ideal as its centerpiece. Lotus Bloom and Pentad Prism accelerate its mana production, allowing it to cast Enduring Ideal as quickly as possible. Once it resolves, the deck can search for powerful enchantments such as Form of the Dragon, Solitary Confinement, Dovescape, and Honden of Seeing Winds and put them directly onto the battlefield to lock down the opponent and secure victory. Orim's Chant and Pernicious Deed provide disruption to control the game and protect the combo.",
     main: [[4, "Orim's Chant"], [4, "Seething Song"], [4, "Lotus Bloom"], [4, "Tinder Farm"], [4, "Windswept Heath"], [4, "Pentad Prism"], [4, "Burning Wish"], [2, "Ponder"], [2, "Peer Through Depths"], [3, "Enduring Ideal"], [3, "Ancient Spring"], [3, "Sacred Foundry"], [3, "Form of the Dragon"], [3, "Sulfur Vent"], [3, "Solitary Confinement"], [2, "Godless Shrine"], [2, "Dovescape"], [1, "Pernicious Deed"], [1, "Boseiju, Who Shelters All"], [1, "City of Brass"], [1, "Honden of Seeing Winds"], [1, "Mikokoro, Center of the Sea"], [1, "Plains"]],
     side: [[1, "Enduring Ideal"], [4, "Leyline of the Void"], [3, "Sphere of Law"], [2, "Tormod's Crypt"], [1, "Cranial Extraction"], [1, "Vindicate"], [1, "Pyroclasm"], [1, "Morningtide"], [1, "Shatterstorm"]],
   },
   {
     name: "Merfolk", archetype: "Tempo", colors: "U", cover: "Lord of Atlantis",
+    category: "brew",
     description: "Merfolk became an iconic deck during the Lorwyn cycle. The list presented here is focused on mana denying the opponent via Stifle, Wasteland and Back to Basics. Other variations of the deck play Mutavault and Rishadan Port instead.",
     main: [[3,"Back to Basics"],[4,"Ponder"],[4,"Cursecatcher"],[4,"Daze"],[4,"Counterspell"],[12,"Island"],[4,"Lord of Atlantis"],[4,"Merrow Reejerey"],[4,"Polluted Delta"],[4,"Silvergill Adept"],[3,"Stifle"],[2,"Tidal Warrior"],[1,"Tidings"],[1,"Kira, Great Glass-Spinner"],[2,"Umezawa's Jitte"],[4,"Wasteland"]],
     side: [[1,"Back to Basics"],[2,"Engineered Explosives"],[1,"Mirrorweave"],[2,"Pithing Needle"],[4,"Psionic Blast"],[1,"Tormod's Crypt"],[4,"Thorn of Amethyst"]],
   },
   {
     name: "Painter", archetype: "Control/Combo", colors: "URG", cover: "Painter's Servant",
+    category: "brew",
     description: "Painter Grindstone is a classic combo deck that wins by milling the opponent's entire library with Painter's Servant and Grindstone on the battlefield. Since neither Red Elemental Blast nor Pyroblast is available in Overextended, the strongest version is a primarily mono-blue build that splashes shock lands to support Engineered Explosives. Unlike the fast-mana red versions commonly found in Legacy, this variant is fundamentally a control deck.",
     main: [[3,"Painter's Servant"],[4,"Trinket Mage"],[2,"Engineered Explosives"],[2,"Grindstone"],[1,"Tormod's Crypt"],[3,"Vedalken Shackles"],[4,"Accumulated Knowledge"],[4,"Counterspell"],[2,"Thwart"],[3,"Muddle the Mixture"],[3,"Repeal"],[2,"Spell Snare"],[1,"Cryptic Command"],[3,"Jace Beleren"],[1,"Academy Ruins"],[12,"Island"],[3,"Flooded Strand"],[3,"Polluted Delta"],[1,"Seat of the Synod"],[2,"Breeding Pool"],[1,"Steam Vents"]],
     side: [[1,"Sower of Temptation"],[4,"Chill"],[2,"Spell Snare"],[3,"Firespout"],[1,"Threads of Disloyalty"],[1,"Meekstone"],[3,"Tormod's Crypt"]],
   },
   {
     name: "Welder Midrange", archetype: "Midrange", colors: "RG", cover: "Goblin Welder",
+    category: "brew",
     description: "The deck uses Mulch to fill the graveyard with reanimation targets while locking the opponent down with Tangle Wire, Trinisphere, and Smokestack. Myr Servitor provides a recurring blocker that keeps returning as long as the opponent cannot disrupt the graveyard.",
     main: [[4, "Birds of Paradise"], [4, "Wall of Roots"], [4, "Goblin Welder"], [4, "Myr Servitor"], [1, "Scryb Ranger"], [1, "Llanowar Elves"], [1, "Razormane Masticore"], [1, "Genesis"], [1, "Solemn Simulacrum"], [1, "Sundering Titan"], [1, "Platinum Angel"], [1, "Triskelavus"], [4, "Tangle Wire"], [2, "Trinisphere"], [2, "Smokestack"], [1, "Sword of Fire and Ice"], [4, "Chord of Calling"], [4, "Mulch"], [3, "Mountain"], [4, "Wooded Foothills"], [4, "Stomping Ground"], [1, "Yavimaya Hollow"], [2, "Karplusan Forest"], [5, "Forest"]],
     side: [[2, "Blood Moon"], [2, "Pithing Needle"], [2, "Choke"], [2, "Tormod's Crypt"], [2, "Sun Droplet"], [2, "Pyroclasm"], [1, "Compost"], [1, "Viridian Shaman"], [1, "Ensnaring Bridge"]],
   },
   {
     name: "Rock", archetype: "Midrange", colors: "BG", cover: "Recurring Nightmare",
+    category: "classic",
     description: "Rock is a classic midrange archetype from the era. Some versions ran Death Cloud, while others splashed white for Loxodon Hierarch. The list presented here is the classic black-green version built around Recurring Nightmare and Vampiric Tutor that won Grand Prix Seattle in 2005, with a few updates from sets released in the years that followed.",
     main: [[3, "Eternal Witness"], [2, "Kitchen Finks"], [1, "Deranged Hermit"], [2, "Withered Wretch"], [4, "Birds of Paradise"], [2, "Wall of Blossoms"], [1, "Kodama of the North Tree"], [2, "Vampiric Tutor"], [2, "Smother"], [4, "Cabal Therapy"], [2, "Thoughtseize"], [4, "Pernicious Deed"], [2, "Putrefy"], [2, "Recurring Nightmare"], [2, "Scrabbling Claws"], [1, "Phyrexian Arena"], [4, "Treetop Village"], [4, "Overgrown Tomb"], [5, "Forest"], [4, "Swamp"], [1, "Twilight Mire"], [2, "Bloodstained Mire"], [1, "Volrath's Stronghold"], [1, "Dust Bowl"], [1, "Yavimaya Hollow"], [1, "Llanowar Wastes"]],
     side: [[3, "Engineered Plague"], [2, "Cranial Extraction"], [2, "Kitchen Finks"], [1, "Withered Wretch"], [1, "Choke"], [1, "Diabolic Edict"], [2, "Pithing Needle"], [2, "Duress"], [1, "Naturalize"]],
   },
   {
     name: "Previous Level Blue", aliases: ["next-level-blue"], archetype: "Control", colors: "UGBR", cover: "Vedalken Shackles",
+    category: "classic",
     description: "In the 2007–2008 Extended season, Patrick Chapin’s Next Level Blue changed how players viewed Tarmogoyf. Until then, it had been seen as a card for beatdown and midrange decks; Chapin put it in a blue control shell built around the Counterbalance and Sensei’s Divining Top lock, and brought the phrase “next level” into Magic’s vocabulary.\n\nPrevious Level Blue is the tongue-in-cheek answer. For Grand Prix Vancouver in February 2008, Paul Cheon cut Counterbalance entirely and played a more traditional blue control deck: a full set of Vedalken Shackles, Threads of Disloyalty, plenty of counterspells and Tarmogoyf as the finisher. He won the tournament with it.\n\nThis list was chosen over Next Level Blue because Sensei’s Divining Top was banned in Extended in 2008 and is banned in Overextended as well. Without Top, the Counterbalance lock falls apart, while Cheon’s deck only used it to smooth its draws, so the three Tops are simply replaced with three Ponders.",
     main: [[4, "Tarmogoyf"], [4, "Ancestral Vision"], [4, "Counterspell"], [4, "Cryptic Command"], [4, "Spell Snare"], [3, "Force Spike"], [3, "Ponder"], [2, "Repeal"], [1, "Rude Awakening"], [3, "Threads of Disloyalty"], [4, "Vedalken Shackles"], [10, "Snow-Covered Island"], [4, "Flooded Strand"], [4, "Polluted Delta"], [2, "Breeding Pool"], [1, "Steam Vents"], [1, "Watery Grave"], [1, "Academy Ruins"], [1, "Miren, the Moaning Well"]],
     side: [[4, "Tormod's Crypt"], [3, "Ancient Grudge"], [3, "Sower of Temptation"], [3, "Tsabo's Decree"], [2, "Yixlid Jailer"]],
   },
   {
     name: "Dark Goblin", archetype: "Aggro/Combo", colors: "RBG", cover: "Patriarch's Bidding",
+    category: "classic",
     description: "Dark Goblin follows the Goblin Bidding tradition that emerged in Onslaught-era Standard, notably with Wolfgang Eder’s Goblins at the 2003 World Championship. Patriarch’s Bidding gave an aggressive tribal deck a second life: instead of running out of threats after a sweeper, it could bring its Goblins back for another attack.\n\nThe archetype carried that engine into Extended. Goblin Matron finds the right tool, Goblin Ringleader refills the hand, and Skirk Prospector turns expendable Goblins into mana. With Goblin Warchief granting haste, a resolved Bidding can turn a quiet battlefield into a lethal one, while Goblin Sharpshooter and Siege-Gang Commander provide reach beyond combat. Lorwyn and Morningtide strengthened the mana base with Auntie’s Hovel and Mutavault.\n\nThis Overextended version is adapted from Chris Nighbor’s winning Goblin Bidding list at the Indianapolis PTQ for Pro Tour Hollywood in February 2008. The main deck retains that list’s aggressive core and reanimation engine, with an additional Goblin Sharpshooter replacing the sideboard Gempalm Incinerator.",
     main: [[3, "Gempalm Incinerator"], [4, "Goblin Matron"], [4, "Goblin Piledriver"], [4, "Goblin Ringleader"], [1, "Goblin Sharpshooter"], [4, "Goblin Warchief"], [4, "Mogg Fanatic"], [4, "Mogg War Marshal"], [1, "Siege-Gang Commander"], [4, "Skirk Prospector"], [1, "Tin Street Hooligan"], [4, "Chrome Mox"], [2, "Patriarch's Bidding"], [4, "Auntie's Hovel"], [1, "Blood Crypt"], [4, "Bloodstained Mire"], [4, "Mountain"], [2, "Mutavault"], [1, "Overgrown Tomb"], [1, "Pendelhaven"], [3, "Wooded Foothills"]],
     side: [[1, "Goblin Sharpshooter"], [3, "Ancient Grudge"], [2, "Krosan Grip"], [4, "Cabal Therapy"], [1, "Patriarch's Bidding"], [4, "Tormod's Crypt"]],
   },
   {
     name: "RUG Thresh", aliases: ["rug-tresh"], archetype: "Tempo", colors: "URG", cover: "Nimble Mongoose",
+    category: "brew",
     description: "RUG Thresh, known in the late 2000s as Canadian Threshold, is the quintessential tempo deck. The plan is simple and punishing: play a cheap and efficient threat, either Nimble Mongoose, which cannot be targeted, or an oversized Tarmogoyf, then strangle the opponent's mana with Wasteland, Daze and Stifle aimed at their fetch lands. When the opponent cannot develop their board, a single creature is often enough to win the game.\n\nIn Overextended the disruption engine remains intact. Shock lands take the place of the original dual lands, so the life total becomes a resource to manage. With Brainstorm banned, Opt joins Ponder to smooth the draws and fill the graveyard for threshold.\n\nCounterspell and Spell Snare replace Force of Will, while Incinerate takes over from Lightning Bolt as the main burn spell, with the bonus of stopping regeneration. In the sideboard, Guttural Response helps win counterspell fights in a format without Pyroblast.",
     main: [[1, "Vendilion Clique"], [4, "Nimble Mongoose"], [4, "Tarmogoyf"], [1, "Dead // Gone"], [4, "Opt"], [4, "Daze"], [4, "Fire // Ice"], [4, "Counterspell"], [4, "Incinerate"], [4, "Spell Snare"], [4, "Stifle"], [4, "Ponder"], [3, "Flooded Strand"], [1, "Wooded Foothills"], [2, "Polluted Delta"], [4, "Breeding Pool"], [4, "Steam Vents"], [4, "Wasteland"]],
     side: [[4, "Submerge"], [3, "Guttural Response"], [1, "Pyroclasm"], [2, "Krosan Grip"], [2, "Pithing Needle"], [3, "Tormod's Crypt"]],
   },
   {
     name: "Landstill", archetype: "Control", colors: "WUB", cover: "Standstill",
+    category: "brew",
     description: "Landstill is a classic control archetype from the Extended and Legacy eras. Its namesake enchantment rewards a patient game plan, resolve Standstill on an empty or controlled battlefield and force the opponent to choose between waiting and casting a spell that gives you three fresh cards.\n\nWhile the opponent hesitates, the deck develops its mana and wins through creature lands or Decree of Justice. Activating Faerie Conclave and cycling Decree do not involve casting spells, so both can produce threats without breaking Standstill. Counterspell and Fact or Fiction support the long game, while Wrath of God, Humility and an Oblivion Stone that can be recovered with Academy Ruins keep the battlefield under control.\n\nThis Overextended version replaces Mishra's Factory with Faerie Conclave and the original dual lands with their shock land equivalents. Ponder replaces the banned Brainstorm, Mana Leak and Spell Snare fill the Force of Will slots, and a mix of Innocent Blood and Porphyry Nodes takes the place of Swords to Plowshares.",
     main: [[2, "Eternal Dragon"], [3, "Engineered Explosives"], [1, "Oblivion Stone"], [4, "Ponder"], [4, "Counterspell"], [2, "Mana Leak"], [2, "Spell Snare"], [2, "Cunning Wish"], [2, "Fact or Fiction"], [2, "Innocent Blood"], [2, "Porphyry Nodes"], [3, "Decree of Justice"], [2, "Wrath of God"], [2, "Humility"], [4, "Standstill"], [1, "Academy Ruins"], [4, "Flooded Strand"], [4, "Island"], [4, "Faerie Conclave"], [2, "Plains"], [2, "Polluted Delta"], [1, "Godless Shrine"], [4, "Hallowed Fountain"], [1, "Watery Grave"]],
     side: [[4, "Meddling Mage"], [3, "Chill"], [1, "Engineered Plague"], [1, "Enlightened Tutor"], [3, "Extirpate"], [1, "Pulse of the Fields"], [1, "Return to Dust"], [1, "Slaughter Pact"]],
   },
   {
     name: "Doran Junk", archetype: "Midrange", colors: "WBG", cover: "Doran, the Siege Tower",
+    category: "classic",
     description: "Doran Junk is the white, black and green midrange deck that took over from the classic Rock once Lorwyn arrived in late 2007. Its namesake, Doran, the Siege Tower, makes every creature deal combat damage equal to its toughness, so Doran himself attacks as a three mana 5/5 and a humble Treefolk Harbinger becomes a one mana 3/3.\n\nThe Harbinger is also a tutor. It finds Doran, Murmuring Bosk when the mana needs fixing, and the changelings Chameleon Colossus and Nameless Inversion, which count as Treefolk. Around this core sits the best disruption of the era: Cabal Therapy and Thoughtseize strip the opponent's hand, Dark Confidant and Tarmogoyf apply pressure, and Vindicate answers any permanent.\n\nThe list needs no changes for Overextended, since it already ran shock lands and every card falls between Tempest and Eventide.",
     main: [[4, "Treefolk Harbinger"], [4, "Doran, the Siege Tower"], [4, "Dark Confidant"], [4, "Tarmogoyf"], [3, "Eternal Witness"], [2, "Loxodon Hierarch"], [1, "Chameleon Colossus"], [3, "Smother"], [4, "Vindicate"], [4, "Cabal Therapy"], [2, "Thoughtseize"], [2, "Umezawa's Jitte"], [4, "Windswept Heath"], [4, "Treetop Village"], [2, "Bloodstained Mire"], [2, "Forest"], [2, "Temple Garden"], [2, "Overgrown Tomb"], [1, "Murmuring Bosk"], [1, "Wooded Foothills"], [1, "Polluted Delta"], [1, "Swamp"], [1, "Plains"], [1, "Godless Shrine"], [1, "Shizo, Death's Storehouse"]],
     side: [[1, "Loxodon Hierarch"], [1, "Umezawa's Jitte"], [1, "Thoughtseize"], [3, "Pernicious Deed"], [3, "Seal of Primordium"], [3, "Sphere of Law"], [2, "Krosan Grip"], [1, "Nameless Inversion"]],
   },
   {
     name: "TEPS", archetype: "Combo", colors: "WUBRG", cover: "Mind's Desire",
+    category: "classic",
     description: "TEPS, short for The Extended Perfect Storm, is the pure storm combo deck of the 2007 and 2008 Extended seasons. The plan is to spend the first turns setting up, suspend a Lotus Bloom, lay Invasion sacrifice lands, and then cast everything in a single turn: Rite of Flame, Cabal Ritual and Seething Song build up mana and the storm count until Mind's Desire flips a pile of free spells off the top of the library. Tendrils of Agony ends the game, either from hand or fetched by Burning Wish.\n\nChannel the Suns, Chromatic Sphere and Chromatic Star turn red and green mana into the blue and black the finishers need, while Plunge into Darkness and Peer Through Depths dig for the missing piece.\n\nIn Overextended the deck is riskier than it was in Extended. Its lands enter the battlefield tapped and give their burst of mana only once, which makes them easy targets for Wasteland and Rishadan Port, cards the original deck never had to face.",
     main: [[4, "Seething Song"], [4, "Cabal Ritual"], [4, "Rite of Flame"], [3, "Plunge into Darkness"], [3, "Peer Through Depths"], [4, "Burning Wish"], [3, "Channel the Suns"], [3, "Mind's Desire"], [2, "Tendrils of Agony"], [4, "Lotus Bloom"], [4, "Chromatic Sphere"], [4, "Chromatic Star"], [2, "Chrome Mox"], [4, "Tinder Farm"], [4, "Sulfur Vent"], [3, "Geothermal Crevice"], [3, "Gemstone Mine"], [2, "Irrigation Ditch"]],
     side: [[1, "Channel the Suns"], [1, "Mind's Desire"], [1, "Tendrils of Agony"], [3, "Tormod's Crypt"], [3, "Pact of Negation"], [3, "Slaughter Pact"], [1, "Pyroclasm"], [1, "Tranquility"], [1, "Empty the Warrens"]],
   },
   {
     name: "Burn", archetype: "Aggro", colors: "R", cover: "Keldon Marauders",
+    category: "classic",
     description: "Burn does one thing: it points every card at the opponent's life total. With no Lightning Bolt in Overextended, this list looks for efficiency elsewhere. Shrapnel Blast deals five damage for two mana by sacrificing a Great Furnace, a Darksteel Citadel or a Blinkmoth Nexus, while Shard Volley and Barbarian Ring turn the remaining lands into the last points of damage.\n\nKeldon Marauders and Mogg Fanatic are burn spells with a body, Rift Bolt and Lava Spike deal three damage for a single mana, and four Sulfuric Vortex in the main deck stop Loxodon Hierarch, Kitchen Finks and Umezawa's Jitte from gaining life.\n\nThe original Extended list never had access to Price of Progress. Overextended reaches back to Exodus, and in a format full of shock lands, fetch lands and creature lands it is often the strongest card in the deck, so four copies take the place of Spark Elemental.",
     main: [[4, "Mogg Fanatic"], [4, "Keldon Marauders"], [4, "Price of Progress"], [4, "Shrapnel Blast"], [4, "Shard Volley"], [3, "Magma Jet"], [2, "Incinerate"], [2, "Chain of Plasma"], [4, "Lava Spike"], [4, "Rift Bolt"], [4, "Sulfuric Vortex"], [4, "Great Furnace"], [3, "Darksteel Citadel"], [3, "Blinkmoth Nexus"], [4, "Barbarian Ring"], [7, "Snow-Covered Mountain"]],
     side: [[4, "Pyrostatic Pillar"], [3, "Shattering Spree"], [3, "Flaring Pain"], [3, "Pithing Needle"], [2, "Sun Droplet"]],
   },
   {
     name: "Affinity",
+    category: "classic",
     archetype: "Aggro",
     colors: "URBG",
     cover: "Arcbound Ravager",
@@ -119,6 +158,7 @@ const deckCatalog: Deck[] = [
   },
   {
     name: "Domain Zoo",
+    category: "classic",
     archetype: "Aggro",
     colors: "WUBRG",
     cover: "Tribal Flames",
@@ -128,30 +168,35 @@ const deckCatalog: Deck[] = [
   },
   {
     name: "Solitary", aliases: ["solitary-enchantress"], archetype: "Prison", colors: "GWR", cover: "Argothian Enchantress",
+    category: "brew",
     description: "Solitary, also known as Enchantress, is a prison deck built around Argothian Enchantress and Enchantress’s Presence. Enchantress was already played in Extended in the early 2000s, and contemporary coverage described both combo and defensive versions. A [2005 Extended article](https://articles.starcitygames.com/articles/yawgmoths-whimsy-123-enchantress-in-extended/) documents the archetype’s tournament presence, while an [early Legacy Solitaire primer](https://www.mtgthesource.com/forums/archive/index.php/t-2601.html) shows the familiar Confinement and Words of War shell.\n\nWild Growth, Utopia Sprawl and Exploration develop the mana while the Enchantress effects turn each enchantment spell into more cards. Those extra draws help sustain Solitary Confinement despite skipping the draw step, and Sterling Grove protects the enchantments or finds a missing piece. Ghostly Prison slows attacks while the deck assembles its defenses. Sacred Mesa creates flying Pegasus tokens, and Words of War converts surplus draws into damage.\n\nThis Overextended adaptation replaces Elephant Grass with Ghostly Prison and the banned Replenish with Holistic Wisdom and Mistveil Plains for slower recovery. Sacred Mesa takes the place of the later Sigil of the Empty Throne. Temple Garden and Stomping Ground replace the banned Serra’s Sanctum, with Windswept Heath able to find the red source for Words of War and sideboard Blood Moon. The sideboard offers protection and disruption for different matchups, though Rule of Law also limits your own enchantment chains and Suppression Field taxes your fetch lands and activated abilities.",
     main: [[4, "Argothian Enchantress"], [2, "Enlightened Tutor"], [1, "Holistic Wisdom"], [1, "Mistveil Plains"], [4, "Enchantress's Presence"], [4, "Sterling Grove"], [3, "Ghostly Prison"], [1, "Sacred Mesa"], [4, "Utopia Sprawl"], [1, "Words of War"], [4, "Wild Growth"], [3, "Solitary Confinement"], [4, "Exploration"], [1, "Karmic Justice"], [2, "Oblivion Ring"], [4, "Windswept Heath"], [4, "Plains"], [1, "Temple Garden"], [1, "Stomping Ground"], [11, "Forest"]],
     side: [[1, "Sacred Ground"], [1, "Choke"], [1, "Porphyry Nodes"], [1, "Rule of Law"], [1, "Suppression Field"], [1, "Xantid Swarm"], [2, "Story Circle"], [2, "Circle of Protection: Red"], [1, "Aegis of Honor"], [1, "Ground Seal"], [1, "Wheel of Sun and Moon"], [1, "Solitary Confinement"], [1, "Blood Moon"]],
   },
   {
     name: "Sunburst Gifts", archetype: "Control", colors: "UBRG", cover: "Gifts Ungiven",
+    category: "classic",
     description: "Robert Graves won the 2008 Winter King Extended tournament with Sunburst Gifts, a four-color take on The Rock that he later showcased in a [Worlds deck tech](https://www.youtube.com/watch?v=WN1oDvakoS8). Sakura-Tribe Elder fixes the mana, Spell Snare buys time, and Tarmogoyf gives the deck a way to close games. The payoff for assembling all four colors is Etched Oracle, which can enter as a 4/4 and cash in its four counters to draw three cards.\n\nGifts Ungiven ties the deck together. When a crowded board calls for Engineered Explosives, one pile to offer is Explosives, Academy Ruins, Eternal Witness, and Reclaim. Whatever the opponent sends to the graveyard, there’s a route back to Explosives. Once Ruins is in play, it can keep bringing Explosives back to clear the board or return a spent Etched Oracle for another three cards.\n\nGraves’s entire main deck carries over to Overextended. The only changes are in the sideboard, where Tormod’s Crypt and a second Firespout replace the two Jund Charms. Crypt gives Academy Ruins a repeatable answer to graveyard decks, while Firespout can sweep both flying and ground creatures when cast with red and green mana.",
     main: [[4, "Sakura-Tribe Elder"], [4, "Tarmogoyf"], [1, "Eternal Witness"], [1, "Etched Oracle"], [1, "Kitchen Finks"], [1, "Ravenous Baloth"], [1, "Selkie Hedge-Mage"], [4, "Engineered Explosives"], [2, "Chrome Mox"], [1, "Umezawa's Jitte"], [1, "Vedalken Shackles"], [4, "Gifts Ungiven"], [4, "Spell Snare"], [2, "Night of Souls' Betrayal"], [2, "Putrefy"], [1, "Firespout"], [1, "Reclaim"], [1, "Smother"], [4, "Polluted Delta"], [4, "Wooded Foothills"], [2, "Breeding Pool"], [2, "Twilight Mire"], [1, "Academy Ruins"], [1, "Blood Crypt"], [1, "Forest"], [1, "Island"], [1, "Mountain"], [1, "Overgrown Tomb"], [1, "Snow-Covered Forest"], [1, "Snow-Covered Island"], [1, "Steam Vents"], [1, "Stomping Ground"], [1, "Swamp"], [1, "Watery Grave"]],
     side: [[3, "Ancient Grudge"], [2, "Firespout"], [2, "Vedalken Shackles"], [1, "Chalice of the Void"], [1, "Clearwater Goblet"], [1, "Deathmark"], [1, "Glen Elendra Archmage"], [1, "Putrefy"], [1, "Ravenous Baloth"], [1, "Smother"], [1, "Tormod's Crypt"]],
   },
   {
     name: "Psychatog", archetype: "Control", colors: "UB", cover: "Psychatog",
+    category: "classic",
     description: "Antoine Ruel won Pro Tour Los Angeles in 2005 with this blue-black Psychatog deck. Force Spike makes tapping out risky from the first turn, and Boomerang can return a land to keep that threat alive. Once the opponent can pay for Force Spike, Counterspell still answers the spell that matters. [Ruel’s winning list on MTGTop8](https://www.mtgtop8.com/event?e=9218&d=252852&f=EX)\n\nPsychatog turns a long game into a single lethal attack. Mental Note draws a card while stocking the graveyard. Thirst for Knowledge can pitch a spare artifact land or put Wonder and Deep Analysis where they are useful. With Wonder in the graveyard and an Island in play, Psychatog can fly over blockers. Even Circular Logic does double duty. Discard it to grow Psychatog, then cast it for its madness cost to protect the attack.",
     main: [[2, "Cephalid Coliseum"], [7, "Island"], [1, "Oboro, Palace in the Clouds"], [4, "Polluted Delta"], [2, "Seat of the Synod"], [2, "Stalking Stones"], [1, "Swamp"], [1, "Vault of Whispers"], [3, "Watery Grave"], [4, "Psychatog"], [1, "Wonder"], [3, "Boomerang"], [4, "Circular Logic"], [4, "Counterspell"], [1, "Deep Analysis"], [3, "Fact or Fiction"], [4, "Force Spike"], [1, "Gifts Ungiven"], [2, "Mana Leak"], [4, "Mental Note"], [2, "Opt"], [2, "Smother"], [2, "Thirst for Knowledge"]],
     side: [[1, "Stalking Stones"], [1, "Smother"], [2, "Darkblast"], [4, "Duress"], [3, "Ghastly Demise"], [1, "Meloku the Clouded Mirror"], [2, "Razormane Masticore"], [1, "Skeletal Scrying"]],
   },
   {
     name: "Scepter Chant", archetype: "Prison", colors: "WU", cover: "Isochron Scepter",
+    category: "classic",
     description: "Ryuichi Arita reached the Top 8 of Pro Tour Los Angeles in 2005 with [Scepter Chant](https://www.mtgtop8.com/event?e=9218&d=252858&f=EX). Imprint Orim’s Chant on Isochron Scepter and activate it during the opponent’s upkeep. Once Chant resolves, they can’t cast spells for the rest of the turn. Pay an extra white mana to kick the copy and their creatures can’t attack that turn either.\n\nThis is a UW version tuned for the Overextended card pool. Memory Lapse gives Scepter another imprint target, Wrath of God buys time to assemble the lock, and Enlightened Tutor finds Sacred Mesa when it’s time to end the game.",
     main: [[4, "Wrath of God"], [4, "Angel's Grace"], [2, "Mine Excavation"], [3, "Dawn Charm"], [1, "Disenchant"], [4, "Enlightened Tutor"], [4, "Orim's Chant"], [4, "Rebuff the Wicked"], [4, "Memory Lapse"], [3, "Condemn"], [4, "Isochron Scepter"], [2, "Sacred Mesa"], [1, "Story Circle"], [2, "Faerie Conclave"], [4, "Flooded Strand"], [9, "Plains"], [4, "Hallowed Fountain"], [1, "Academy Ruins"]],
     side: [[4, "Meddling Mage"], [3, "Ghostly Prison"], [3, "Circle of Protection: Red"], [2, "Disenchant"], [1, "Condemn"], [1, "Pithing Needle"], [1, "Oblivion Ring"]],
   },
   {
     name: "Dredge", archetype: "Aggro/Combo", colors: "UB", cover: "Golgari Grave-Troll",
+    category: "classic",
     description: "Dredge turns its graveyard into a battlefield. A first-turn Putrid Imp or Careful Study puts a dredger in the graveyard, then Breakthrough can replace several draws in a row with dredge. Narcomoeba enters play along the way. Sacrifice it to flash back Cabal Therapy and each Bridge from Below in your graveyard leaves a Zombie behind. Ichorid keeps the pressure on, attacking with haste and leaving more Zombies when it dies at end of turn.\n\nThis adaptation of the [Extended list](https://mtgtop8.com/event?e=120&d=108933&f=EX) uses three Street Wraiths and the fourth Golgari Thug in the slots opened by Dread Return and its two reanimation targets. Cycling Street Wraith can start another dredge without spending mana, and its black creature card can feed Ichorid on the next upkeep. Two sideboard Pithing Needles answer activated graveyard hate such as Tormod’s Crypt.",
     main: [[3,"Street Wraith"],[2,"Deep Analysis"],[3,"Polluted Delta"],[4,"Golgari Thug"],[4,"Watery Grave"],[4,"Stinkweed Imp"],[4,"Putrid Imp"],[4,"Narcomoeba"],[4,"Ichorid"],[4,"Golgari Grave-Troll"],[4,"Gemstone Mine"],[4,"Cephalid Coliseum"],[4,"Careful Study"],[4,"Cabal Therapy"],[4,"Bridge from Below"],[4,"Breakthrough"]],
     side: [[1,"Filth"],[4,"Leyline of the Void"],[4,"Chalice of the Void"],[4,"Chain of Vapor"],[2,"Pithing Needle"]],
@@ -159,6 +204,11 @@ const deckCatalog: Deck[] = [
 ];
 
 export const decks = deckCatalog.sort((a, b) => a.name.localeCompare(b.name, "en"));
+
+export const deckGroups = deckCategories.map((category) => ({
+  ...category,
+  decks: decks.filter((deck) => deck.category === category.id),
+}));
 
 export type CardType = "Creatures" | "Instants" | "Sorceries" | "Enchantments" | "Artifacts" | "Planeswalkers" | "Lands";
 

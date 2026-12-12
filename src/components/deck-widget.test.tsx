@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DeckWidget } from "./deck-widget";
 import { cardImages } from "@/lib/card-images";
@@ -34,6 +34,20 @@ describe("mobile visual decklist", () => {
 });
 
 describe("deck selection", () => {
+  it("lists each deck once in its alphabetical category", () => {
+    render(<DeckWidget />);
+    const brews = [
+      "Eternal Garden", "Landstill", "Merfolk", "Painter", "RUG Thresh", "Solitary", "Welder Midrange",
+    ];
+    const classics = decks.map((deck) => deck.name).filter((name) => !brews.includes(name));
+    for (const [title, names] of [["Extended Classics", classics], ["Overextended Brews", brews]] as const) {
+      const group = within(screen.getByRole("region", { name: title }));
+      const buttons = group.getAllByRole("button");
+      expect(buttons).toHaveLength(names.length);
+      buttons.forEach((button, index) => expect(button).toHaveTextContent(names[index]!));
+    }
+  });
+
   it("shows the deck chosen by the URL and reports clicks so the route can update it", () => {
     const aluren = decks.find((item) => item.name === "Aluren");
     if (!aluren) throw new Error("Aluren deck missing");

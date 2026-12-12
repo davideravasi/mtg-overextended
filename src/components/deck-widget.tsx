@@ -1,4 +1,5 @@
 import { DeckCover } from "@/components/deck-cover";
+import { DeckGroups } from "@/components/deck-groups";
 import { MobileDecklist } from "@/components/mobile-decklist";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { Check, Copy, LayoutGrid, List } from "lucide-react";
@@ -47,7 +48,7 @@ type DeckWidgetProps = {
 
 export function DeckWidget({ deck: selectedDeck, onSelect }: DeckWidgetProps) {
   const isMobile = useIsMobile();
-  const firstDeck: Deck = decks[0] ?? { name: "", archetype: "", colors: "", main: [], side: [] };
+  const firstDeck: Deck = decks[0] ?? { name: "", category: "classic", archetype: "", colors: "", main: [], side: [] };
   const [selectedName, setSelectedName] = useState(firstDeck.name);
   const [view, setView] = useState<"visual" | "list">("visual");
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
@@ -71,8 +72,8 @@ export function DeckWidget({ deck: selectedDeck, onSelect }: DeckWidgetProps) {
 
   return (
     <div>
-      <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Choose an example deck">
-        {decks.map((item) => {
+      <DeckGroups heading="h2" gridClassName="gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {(item) => {
           const selected = item.name === deck.name;
           return (
             <Button variant="ghost"
@@ -93,10 +94,10 @@ export function DeckWidget({ deck: selectedDeck, onSelect }: DeckWidgetProps) {
               </span>
             </Button>
           );
-        })}
-      </div>
+        }}
+      </DeckGroups>
 
-      <article className="overflow-hidden rounded-sm border border-border bg-card shadow-card">
+      <article className="mt-8 overflow-hidden rounded-sm border border-border bg-card shadow-card">
         <header className="border-b border-border bg-secondary/25 p-5 sm:p-7">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
             <DeckCover

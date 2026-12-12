@@ -1,9 +1,10 @@
 import { DeckCover } from "@/components/deck-cover";
+import { DeckGroups } from "@/components/deck-groups";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { cardImages, cardLink } from "@/lib/card-images";
-import { bannedCards, deckSlug, decks, legalSets } from "@/lib/format-data";
+import { bannedCards, deckSlug, legalSets } from "@/lib/format-data";
 import socialPreview from "@/assets/overextended-social-preview-logo-right.jpg.asset.json";
 
 const socialCoverUrl = `https://overextended-deck-compass.lovable.app${socialPreview.url}`;
@@ -150,25 +151,23 @@ function Index() {
 
         <section id="decks" className="border-t border-border py-16">
           <SectionTitle kicker="Get inspired" title="Example Decklists" />
-          <div className="grid gap-5 md:grid-cols-3">
-            {decks.map((deck) => {
-              return (
-                <Link
-                  key={deck.name}
-                  to="/decks"
-                  search={{ deck: deckSlug(deck.name) }}
-                  className="deck-tile group flex items-center gap-5 rounded-sm border border-border bg-card p-5 transition-colors hover:border-primary/60 hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                >
-                  <DeckCover deck={deck} loading="lazy" tile />
-                  <div className="min-w-0">
-                    <p className="text-xs tracking-widest text-muted-foreground">{deck.archetype.toUpperCase()} · {deck.colors}</p>
-                    <h3 className="font-display text-xl text-primary">{deck.name}</h3>
-                  </div>
-                  <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" aria-hidden="true" />
-                </Link>
-              );
-            })}
-          </div>
+          <DeckGroups heading="h3" gridClassName="gap-5 md:grid-cols-3">
+            {(deck) => (
+              <Link
+                key={deck.name}
+                to="/decks"
+                search={{ deck: deckSlug(deck.name) }}
+                className="deck-tile group flex items-center gap-5 rounded-sm border border-border bg-card p-5 transition-colors hover:border-primary/60 hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <DeckCover deck={deck} loading="lazy" tile />
+                <div className="min-w-0">
+                  <p className="text-xs tracking-widest text-muted-foreground">{deck.archetype.toUpperCase()} · {deck.colors}</p>
+                  <h4 className="font-display text-xl text-primary">{deck.name}</h4>
+                </div>
+                <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" aria-hidden="true" />
+              </Link>
+            )}
+          </DeckGroups>
           <Button asChild size="lg" className="mt-8"><Link to="/decks">
             Browse the decklists <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link></Button>

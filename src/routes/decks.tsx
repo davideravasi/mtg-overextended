@@ -33,7 +33,7 @@ export const Route = createFileRoute("/decks")({
   component: DecksPage,
 });
 
-const ext = "text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary";
+const linkStyle = "text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary";
 
 function DecksPage() {
   const search = useSearch({ from: "/decks" });
@@ -45,16 +45,14 @@ function DecksPage() {
         <Link to="/" className="mb-10 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to the format
         </Link>
-        <div className="mb-12 max-w-3xl">
+        <div className="mb-10 max-w-3xl">
           <p className="mb-3 text-xs tracking-[0.35em] text-muted-foreground">GET INSPIRED</p>
           <h1 className="font-display text-4xl text-foreground sm:text-5xl">Example Decklists</h1>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            Starting points for exploring Overextended. Browse the main decks and sideboards below.
-          </p>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            For more ideas, browse the historic Extended metagames on MTGTop8:{" "}
-            <a className={ext} href="https://mtgtop8.com/format?f=EX&meta=7&a=" target="_blank" rel="noreferrer">Tempest to Kamigawa</a>{" "}
-            and <a className={ext} href="https://mtgtop8.com/format?f=EX&meta=23&a=" target="_blank" rel="noreferrer">Invasion to Lorwyn</a>.
+            Browse the <a className={linkStyle} href="https://mtgtop8.com/format?f=EX&meta=7&a=" target="_blank" rel="noreferrer">Tempest to Kamigawa</a>{" "}
+            and <a className={linkStyle} href="https://mtgtop8.com/format?f=EX&meta=23&a=" target="_blank" rel="noreferrer">Invasion to Lorwyn</a>{" "}
+            metagames on MTGTop8, or jump to <a className={linkStyle} href="#overextended-brews">Overextended Brews</a>{" "}
+            to see what happens when the two eras meet.
           </p>
         </div>
         <DeckWidget
