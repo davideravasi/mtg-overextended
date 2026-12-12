@@ -2,6 +2,18 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks } from "@/lib/format-data";
 
 const firstPrintingIds: Record<string, string> = {
+  "Akroma, Angel of Fury": "3815de82-5ba9-4fb6-9259-d5e50e046890", // PLC
+  "Arc-Slogger": "d3dd67e0-72b4-4c55-b49b-c69950feccb1", // MRD
+  "Cave-In": "440d9d26-f304-467d-af79-914cc65f082e", // MMQ
+  "Crystal Vein": "1afb6e29-058e-44c5-a3fa-56c462f070a0", // MIR
+  "Demigod of Revenge": "cfe235a9-9ecb-49a9-b91c-18e9725550cd", // SHM
+  "Faerie Macabre": "ead8befa-27dd-4ec4-b317-1c231407e0ac", // SHM
+  "Gathan Raiders": "8af5c695-d0f4-4ea7-bc12-f3a24d5b6a11", // FUT
+  "Gemstone Caverns": "94d74254-4750-4fb3-9e53-473a5f98b315", // TSP
+  "Jaya Ballard, Task Mage": "a1f85b2a-7836-4058-87a5-859c4311a7e4", // TSP
+  "Loxodon Warhammer": "a1a6e375-5c47-4447-9453-adf0038693e3", // MRD
+  "Magus of the Moon": "c06a4443-6851-4873-8fb8-2ef76c9d6d2c", // FUT
+  "Rakdos Pit Dragon": "e47bdc80-26e9-4119-9dda-476aac8447ba", // DIS
   "Birchlore Rangers": "8ce3a3a1-3569-4909-a604-f78d4888781e", // ONS
   "Essence Warden": "da2a65d6-0887-4fe8-a6e6-909208fddd90", // PLC
   "Gilt-Leaf Palace": "cc4bbbb5-4218-4b2a-9ca2-de4d5f5dda19", // LRW
@@ -453,7 +465,7 @@ test("every decklist image uses its first printing or owner-approved artwork", (
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(401);
+  expect(deckCardNames).toHaveLength(414);
   for (const name of deckCardNames) {
     const id = selectedDeckPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();

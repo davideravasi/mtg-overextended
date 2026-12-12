@@ -29,7 +29,7 @@ test("deck slugs are URL-friendly and resolve back to their deck", () => {
 });
 
 test("example decks contain the owner-supplied lists", () => {
-  expect(decks.map((deck) => deck.name)).toEqual(["Affinity", "Aluren", "Burn", "Dark Goblin", "Domain Zoo", "Doran Junk", "Dredge", "Elves!", "Enduring Ideal", "Eternal Garden", "Faeries", "Heartbeat", "Landstill", "Merfolk", "Mono Black", "Painter", "Psychatog", "Rock", "RUG Thresh", "Scepter Chant", "Solitary", "Sunburst Gifts", "Swans Combo", "TEPS", "UG Madness", "Welder Midrange", "xLevel Blue"]);
+  expect(decks.map((deck) => deck.name)).toEqual(["Affinity", "Aluren", "Burn", "Dark Goblin", "Domain Zoo", "Doran Junk", "Dragon Stompy", "Dredge", "Elves!", "Enduring Ideal", "Eternal Garden", "Faeries", "Heartbeat", "Landstill", "Merfolk", "Mono Black", "Painter", "Psychatog", "Rock", "RUG Thresh", "Scepter Chant", "Solitary", "Sunburst Gifts", "Swans Combo", "TEPS", "UG Madness", "Welder Midrange", "xLevel Blue"]);
 });
 
 test("Eternal Garden preserves the approved main deck without Maze of Ith", () => {
@@ -595,4 +595,15 @@ test("Elves! replaces Doise’s three Elvish Visionaries with Multani’s Acolyt
   expect([...deck.main, ...deck.side].some(([, name]) => name === "Elvish Visionary")).toBe(false);
   expect(deck.main.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(60);
   expect(deck.side.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(15);
+});
+
+test("Dragon Stompy replaces the banned lands with Crystal Vein and Gemstone Caverns", () => {
+  const deck = findDeckBySlug("dragon-stompy")!;
+  expect(deck.category).toBe("brew");
+  expect(deck.main.filter(([, name]) => cardTypes[name] === "Lands")).toEqual([
+    [4, "Crystal Vein"], [3, "Gemstone Caverns"], [11, "Mountain"],
+  ]);
+  expect(deck.main.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(60);
+  expect(deck.side.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(15);
+  for (const [, name] of [...deck.main, ...deck.side]) expect(bannedCards).not.toContain(name);
 });

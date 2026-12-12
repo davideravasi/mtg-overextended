@@ -37,7 +37,7 @@ describe("deck selection", () => {
   it("lists each deck once in its alphabetical category", () => {
     render(<DeckWidget />);
     const brews = [
-      "Eternal Garden", "Landstill", "Merfolk", "Mono Black", "Painter", "RUG Thresh", "Solitary", "Welder Midrange",
+      "Dragon Stompy", "Eternal Garden", "Landstill", "Merfolk", "Mono Black", "Painter", "RUG Thresh", "Solitary", "Welder Midrange",
     ];
     const classics = decks.map((deck) => deck.name).filter((name) => !brews.includes(name));
     for (const [title, names] of [["Extended Classics", classics], ["Overextended Brews", brews]] as const) {
