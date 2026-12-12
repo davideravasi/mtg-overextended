@@ -1,6 +1,10 @@
 // Direct Scryfall image URLs (avoid hitting the rate-limited API per image).
 // Decklist cards use their first paper printing; banlist-specific art choices stay pinned.
 const cardPrintingIds: Record<string, string> = {
+  "Devastating Dreams": "9fffeed0-a5ea-47ac-a7a4-0cc3bb1d408a", // TOR
+  "Forgotten Cave": "c5202668-a32c-4473-b272-e86264992576", // ONS
+  "Hull Breach": "6907fa19-29ed-4319-8835-68f424c92831", // PLS
+  "Terravore": "c39c412b-2f21-483a-b744-5d55bc007c0d", // ODY
   "Akroma's Vengeance": "5e33aaf7-7490-4b64-a966-82fbf7ca8686", // ONS
   "Boil": "2fa1c529-44e5-41b6-9704-ae2319f31f13", // TMP
   "Crovax, Ascendant Hero": "63049fe4-de25-4606-a271-4ccb1b8298f1", // PLC
