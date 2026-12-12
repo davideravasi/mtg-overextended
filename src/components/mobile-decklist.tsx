@@ -67,13 +67,11 @@ function CardRows({ list, sideboard = false }: { list: Deck["main"]; sideboard?:
                     href={cardLink(name)}
                     target="_blank"
                     rel="noreferrer"
-                    className="relative isolate flex min-h-11 items-center gap-2 overflow-hidden rounded-xl bg-secondary px-2.5 py-2 leading-tight font-bold focus-visible:outline-2 focus-visible:outline-ring active:bg-primary/20"
+                    className="relative isolate flex min-h-11 items-center gap-2 overflow-hidden rounded-xl bg-secondary px-2.5 py-2 leading-tight focus-visible:outline-2 focus-visible:outline-ring active:bg-primary/20"
                   >
                     <img src={cardArt(name)} alt="" loading="lazy" className="deck-tile-art" />
-                    <span className="w-5 shrink-0 text-right">{quantity}</span>
-                    <span className="min-w-0 flex-1 wrap-anywhere text-shadow-sm text-shadow-background">
-                      {name}
-                    </span>
+                    <span className="w-5 shrink-0 text-right font-bold">{quantity}</span>
+                    <span className="min-w-0 flex-1 wrap-anywhere">{name}</span>
                     <ManaCost name={name} />
                   </a>
                 </li>
