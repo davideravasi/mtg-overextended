@@ -29,7 +29,7 @@ test("deck slugs are URL-friendly and resolve back to their deck", () => {
 });
 
 test("example decks contain the owner-supplied lists", () => {
-  expect(decks.map((deck) => deck.name)).toEqual(["Affinity", "Aluren", "Burn", "Dark Goblin", "Domain Zoo", "Doran Junk", "Dredge", "Enduring Ideal", "Eternal Garden", "Faeries", "Landstill", "Merfolk", "Painter", "Previous Level Blue", "Psychatog", "Rock", "RUG Thresh", "Scepter Chant", "Solitary", "Sunburst Gifts", "TEPS", "Welder Midrange"]);
+  expect(decks.map((deck) => deck.name)).toEqual(["Affinity", "Aluren", "Burn", "Dark Goblin", "Domain Zoo", "Doran Junk", "Dredge", "Enduring Ideal", "Eternal Garden", "Faeries", "Heartbeat", "Landstill", "Merfolk", "Painter", "Psychatog", "Rock", "RUG Thresh", "Scepter Chant", "Solitary", "Sunburst Gifts", "TEPS", "UG Madness", "Welder Midrange", "xLevel Blue"]);
 });
 
 test("Eternal Garden preserves the approved main deck without Maze of Ith", () => {
@@ -232,21 +232,21 @@ test("Rock’s new cards have their correct visual grouping", () => {
 });
 
 
-test("Previous Level Blue uses Paul Cheon's 60-card main deck with three Ponders in place of Sensei's Divining Top", () => {
-  const deck = findDeckBySlug("previous-level-blue");
-  expect(deck?.cover).toBe("Vedalken Shackles");
+test("xLevel Blue uses Paul Cheon's 60-card main deck with three Ponders in place of Sensei's Divining Top", () => {
+  const deck = findDeckBySlug("xlevel-blue");
+  expect(deck?.cover).toBe("Tarmogoyf");
   expect(deck?.main).toEqual([[4, "Tarmogoyf"], [4, "Ancestral Vision"], [4, "Counterspell"], [4, "Cryptic Command"], [4, "Spell Snare"], [3, "Force Spike"], [3, "Ponder"], [2, "Repeal"], [1, "Rude Awakening"], [3, "Threads of Disloyalty"], [4, "Vedalken Shackles"], [10, "Snow-Covered Island"], [4, "Flooded Strand"], [4, "Polluted Delta"], [2, "Breeding Pool"], [1, "Steam Vents"], [1, "Watery Grave"], [1, "Academy Ruins"], [1, "Miren, the Moaning Well"]]);
   expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
 });
 
-test("Previous Level Blue preserves the 15-card sideboard", () => {
-  const deck = findDeckBySlug("previous-level-blue");
+test("xLevel Blue preserves the 15-card sideboard", () => {
+  const deck = findDeckBySlug("xlevel-blue");
   expect(deck?.side).toEqual([[4, "Tormod's Crypt"], [3, "Ancient Grudge"], [3, "Sower of Temptation"], [3, "Tsabo's Decree"], [2, "Yixlid Jailer"]]);
   expect(deck?.side.reduce((total, [quantity]) => total + quantity, 0)).toBe(15);
 });
 
-test("Previous Level Blue cards have correct grouping and avoid banned cards", () => {
-  const deck = findDeckBySlug("previous-level-blue");
+test("xLevel Blue cards have correct grouping and avoid banned cards", () => {
+  const deck = findDeckBySlug("xlevel-blue");
   expect(deck).toBeDefined();
   if (!deck) return;
   for (const [, name] of [...deck.main, ...deck.side]) {
@@ -261,8 +261,11 @@ test("Previous Level Blue cards have correct grouping and avoid banned cards", (
   for (const name of ["Snow-Covered Island", "Miren, the Moaning Well"]) expect(cardTypes[name], name).toBe("Lands");
 });
 
-test("links shared for Next Level Blue still open the renamed deck", () => {
-  expect(findDeckBySlug("next-level-blue")?.name).toBe("Previous Level Blue");
+test("links shared for Previous Level Blue and Next Level Blue still open xLevel Blue", () => {
+  const deck = findDeckBySlug("xlevel-blue");
+  expect(deck?.name).toBe("xLevel Blue");
+  expect(findDeckBySlug("previous-level-blue")).toBe(deck);
+  expect(findDeckBySlug("next-level-blue")).toBe(deck);
   expect(findDeckBySlug("unknown-deck")).toBeUndefined();
 });
 
@@ -522,6 +525,34 @@ test("Faeries features Mistbind Clique and swaps all four Mana Leaks for Counter
   expect(deck.main).toContainEqual([3, "Mistbind Clique"]);
   expect(deck.main).toContainEqual([4, "Counterspell"]);
   expect(deck.main.some(([, name]) => name === "Mana Leak")).toBe(false);
+  expect(deck.main.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(60);
+  expect(deck.side.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(15);
+});
+
+test("UG Madness keeps Siron’s three Dazes and fetches Breeding Pool with both fetchlands", () => {
+  const deck = findDeckBySlug("ug-madness")!;
+  expect(deck.category).toBe("classic");
+  expect(deck.cover).toBe("Wild Mongrel");
+  expect(deck.main).toContainEqual([3, "Daze"]);
+  expect(deck.main.filter(([, name]) => cardTypes[name] === "Lands")).toEqual([
+    [4, "Breeding Pool"], [4, "Flooded Strand"], [4, "Wooded Foothills"], [5, "Island"], [3, "Forest"],
+  ]);
+  expect(deck.main.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(60);
+  expect(deck.side.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(15);
+});
+
+test("Heartbeat keeps Szura’s basic lands and Cunning Wish targets", () => {
+  const deck = findDeckBySlug("heartbeat")!;
+  expect(deck.category).toBe("classic");
+  expect(deck.cover).toBe("Heartbeat of Spring");
+  expect(deck.main.filter(([, name]) => cardTypes[name] === "Lands")).toEqual([
+    [10, "Forest"], [10, "Island"], [1, "Swamp"],
+  ]);
+  expect(deck.main).toContainEqual([3, "Cunning Wish"]);
+  for (const name of ["Brain Freeze", "Early Harvest"]) {
+    expect(deck.main).toContainEqual([2, name]);
+    expect(deck.side).toContainEqual([1, name]);
+  }
   expect(deck.main.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(60);
   expect(deck.side.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(15);
 });

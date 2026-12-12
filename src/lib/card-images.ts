@@ -1,6 +1,26 @@
 // Direct Scryfall image URLs (avoid hitting the rate-limited API per image).
 // Decklist cards use their first paper printing; banlist-specific art choices stay pinned.
 const cardPrintingIds: Record<string, string> = {
+  "Early Harvest": "4f4e18b5-baef-4fe9-807e-097b972c879f", // MIR
+  "Eyes of the Wisent": "c6725b96-7390-4599-9d5f-ba08755605af", // LRW
+  "Gigadrowse": "bf9f85b3-eb8c-43de-aaac-8a887e9c58da", // GPT
+  "Heartbeat of Spring": "6be3ba05-dce0-463b-bfe6-d51df63cc1a8", // CHK
+  "Ideas Unbound": "1b0fe46d-08d6-48c3-be0d-650d8d3d66af", // SOK
+  "Mystical Teachings": "a057e5f3-b6bd-4995-b990-714201f36989", // TSP
+  "Nostalgic Dreams": "70f1e794-a32e-4f91-acbb-7e60dad4cf53", // TOR
+  "Recollect": "52aa7f09-a2cc-4bef-857a-32bcccb7366a", // RAV
+  "Search for Tomorrow": "56f739e8-b4ba-426a-a159-0e0d5a0ebb6f", // TSP
+  "Seedtime": "4ffd5c52-f260-400c-b088-8792282509a5", // JUD
+  "Trickbind": "f2e58ff2-dea3-42b3-8c22-3e6202a7d433", // TSP
+  "Aquamoeba": "1243552a-ca57-42ce-817e-d6268fc673e0", // TOR
+  "Arrogant Wurm": "11b849c7-c91d-4c67-a357-f7d17f9b187a", // TOR
+  "Basking Rootwalla": "1a67768a-6cd9-4163-b941-752f29c87a8d", // TOR
+  "Merfolk Looter": "0fbb1c41-388f-4ff2-af37-ad64a0f4618e", // EXO
+  "Oxidize": "1349969e-1cbe-4541-b3ed-154f5a39f1f0", // DST
+  "Roar of the Wurm": "ddf54317-4c08-4a66-9fd2-9983384e2374", // ODY
+  "Thought Courier": "837b6315-d5c6-480b-902e-44107a72b581", // 5DN
+  "Waterfront Bouncer": "8dbdce9e-94fa-4ed5-9b97-d2026cffe7cb", // MMQ
+  "Wild Mongrel": "5bb8dd5c-a79a-4afc-80b2-64645bb17a34", // ODY
   "Annul": "3f8c73ff-be92-41ca-93a7-76f9823adb38", // USG
   "Bitterblossom": "8145fed6-6b51-420a-84cf-4ea5e0aa1883", // MOR
   "Mistbind Clique": "cfc421e2-0dd4-4bdf-b5f5-a60c4b0df63b", // LRW
