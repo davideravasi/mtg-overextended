@@ -1,14 +1,14 @@
 import { DeckCover } from "@/components/deck-cover";
+import { MobileDecklist } from "@/components/mobile-decklist";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { Check, Copy, LayoutGrid, List } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { cardImages, cardLink } from "@/lib/card-images";
-import { buildPiles } from "@/lib/deck-piles";
+import { buildPiles, cardTotal } from "@/lib/deck-piles";
 import { decks, type Deck } from "@/lib/format-data";
 
 const cardImage = (name: string) => cardImages[name] ?? "";
-const cardTotal = (list: [number, string][]) =>
-  list.reduce((total, [quantity]) => total + quantity, 0);
 
 const externalLink = "text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary";
 const markdownLink = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
@@ -46,6 +46,7 @@ type DeckWidgetProps = {
 };
 
 export function DeckWidget({ deck: selectedDeck, onSelect }: DeckWidgetProps) {
+  const isMobile = useIsMobile();
   const firstDeck: Deck = decks[0] ?? { name: "", archetype: "", colors: "", main: [], side: [] };
   const [selectedName, setSelectedName] = useState(firstDeck.name);
   const [view, setView] = useState<"visual" | "list">("visual");
@@ -161,14 +162,16 @@ export function DeckWidget({ deck: selectedDeck, onSelect }: DeckWidgetProps) {
           )}
         </header>
 
-        {view === "visual" ? (
-          <div className="bg-background/35 p-4 sm:p-7">
+        {view === "visual" && isMobile && <MobileDecklist key={deck.name} deck={deck} />}
+        {view === "visual" && !isMobile && (
+          <div className="bg-background/35 p-7 max-[768px]:hidden">
             <DeckSection label="Main deck" list={deck.main} />
             <div className="mt-12 border-t border-border pt-8">
               <DeckSection label="Sideboard" list={deck.side} />
             </div>
           </div>
-        ) : (
+        )}
+        {view === "list" && (
           <div className="grid gap-10 p-5 sm:p-7 md:grid-cols-2">
             <TextDeckSection label="Main deck" list={deck.main} />
             <TextDeckSection label="Sideboard" list={deck.side} />
@@ -197,7 +200,7 @@ function DeckSection({ label, list }: SectionProps) {
             <p className="mb-3 text-xs tracking-widest text-muted-foreground">
               {group.type.toUpperCase()} ({group.count})
             </p>
-            <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+            <div className="grid grid-cols-4 gap-x-3 gap-y-6 lg:grid-cols-5 xl:grid-cols-6">
               {group.piles.map((pile, pileIndex) => (
                 <div key={pileIndex} className="deck-stack" style={{ "--copies": pile.length } as CSSProperties}>
                   {pile.map((name, copy) => (

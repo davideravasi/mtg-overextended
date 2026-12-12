@@ -1,8 +1,17 @@
 import { buildPiles } from "@/lib/deck-piles";
+import { cardMana } from "@/lib/card-mana";
 import { cardTypes, decks } from "@/lib/format-data";
 
 test("every deck card has a type", () => {
   for (const deck of decks) for (const [, name] of [...deck.main, ...deck.side]) expect(cardTypes[name], name).toBeDefined();
+});
+
+test("every nonland in the mobile decklists has mana data", () => {
+  for (const deck of decks) {
+    for (const [, name] of [...deck.main, ...deck.side]) {
+      if (cardTypes[name] !== "Lands") expect(cardMana[name], name).toBeDefined();
+    }
+  }
 });
 
 test("piles hold at most four cards and keep every copy", () => {

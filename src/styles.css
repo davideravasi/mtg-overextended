@@ -209,3 +209,9 @@ section[id] { scroll-margin-top: 4rem; }
   mask-image: linear-gradient(to right, transparent, #0009 54%, #000e);
   pointer-events: none;
 }
+
+.mobile-decklist .deck-tile-art {
+  width: 46%;
+  object-position: center;
+  mask-image: linear-gradient(to right, transparent, #0005 48%, #000b);
+}

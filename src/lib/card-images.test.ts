@@ -225,7 +225,7 @@ const firstPrintingIds: Record<string, string> = {
   "Muddle the Mixture": "4cc785b0-0a77-4b02-b0b4-2bda2fc621cc", // RAV
   "Repeal": "9e7dd929-4bba-46a6-86c9-b8ed853eb721", // GPT
   "Spell Snare": "35554fdf-c70a-4baa-a35a-414caa9978be", // DIS
-  "Jace Baleren": "39a89c44-1aa7-4f2e-909b-d821ec2b7948", // PMEI promo
+  "Jace Beleren": "39a89c44-1aa7-4f2e-909b-d821ec2b7948", // PMEI promo
   "Flooded Strand": "b4e3d844-d3b4-41d8-921d-c1cb3af343f8", // ONS
   "Steam Vents": "054f2276-2dd5-43da-bb26-c57c560861fe", // GPT
   "Sower of Temptation": "2f5320da-7214-4348-84d8-74bf951c9f2f", // LRW

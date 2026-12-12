@@ -111,7 +111,7 @@ test("Merfolk replaces one Stifle and Riptide Pilferer with two Jittes", () => {
 
 test("Painter preserves the supplied 60-card main deck and cover", () => {
   const deck = findDeckBySlug("painter");
-  expect(deck?.main).toEqual([[3, "Painter's Servant"], [4, "Trinket Mage"], [2, "Engineered Explosives"], [2, "Grindstone"], [1, "Tormod's Crypt"], [3, "Vedalken Shackles"], [4, "Accumulated Knowledge"], [4, "Counterspell"], [2, "Thwart"], [3, "Muddle the Mixture"], [3, "Repeal"], [2, "Spell Snare"], [1, "Cryptic Command"], [3, "Jace Baleren"], [1, "Academy Ruins"], [12, "Island"], [3, "Flooded Strand"], [3, "Polluted Delta"], [1, "Seat of the Synod"], [2, "Breeding Pool"], [1, "Steam Vents"]]);
+  expect(deck?.main).toEqual([[3, "Painter's Servant"], [4, "Trinket Mage"], [2, "Engineered Explosives"], [2, "Grindstone"], [1, "Tormod's Crypt"], [3, "Vedalken Shackles"], [4, "Accumulated Knowledge"], [4, "Counterspell"], [2, "Thwart"], [3, "Muddle the Mixture"], [3, "Repeal"], [2, "Spell Snare"], [1, "Cryptic Command"], [3, "Jace Beleren"], [1, "Academy Ruins"], [12, "Island"], [3, "Flooded Strand"], [3, "Polluted Delta"], [1, "Seat of the Synod"], [2, "Breeding Pool"], [1, "Steam Vents"]]);
   expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
   expect(deck?.cover).toBe("Painter's Servant");
 });
@@ -130,7 +130,7 @@ test("Painter cards have their correct visual grouping", () => {
   expect(cardTypes["Muddle the Mixture"]).toBe("Instants");
   expect(cardTypes["Repeal"]).toBe("Instants");
   expect(cardTypes["Spell Snare"]).toBe("Instants");
-  expect(cardTypes["Jace Baleren"]).toBe("Planeswalkers");
+  expect(cardTypes["Jace Beleren"]).toBe("Planeswalkers");
   expect(cardTypes["Flooded Strand"]).toBe("Lands");
   expect(cardTypes["Steam Vents"]).toBe("Lands");
   expect(cardTypes["Sower of Temptation"]).toBe("Creatures");

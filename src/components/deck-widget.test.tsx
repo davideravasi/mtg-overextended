@@ -1,10 +1,37 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { DeckWidget } from "./deck-widget";
 import { cardImages } from "@/lib/card-images";
 import { decks } from "@/lib/format-data";
 
 afterEach(cleanup);
+
+describe("mobile visual decklist", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("shows one row per card and searches both sections of the selected deck", () => {
+    vi.stubGlobal("innerWidth", 390);
+    render(<DeckWidget />);
+    fireEvent.click(screen.getByRole("button", { name: /Welder Midrange/ }));
+
+    expect(screen.queryByRole("link", { name: /view on Scryfall/ })).toBeNull();
+    expect(screen.getByRole("heading", { name: "Creatures 24" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "4 Birds of Paradise {G}" })).toBeVisible();
+
+    const search = screen.getByRole("searchbox", { name: "Find in this deck" });
+    fireEvent.change(search, { target: { value: "  WELDER " } });
+    expect(screen.getByRole("heading", { name: "Creatures 4" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "4 Goblin Welder {R}" })).toBeVisible();
+    expect(screen.queryByRole("region", { name: "Sideboard" })).toBeNull();
+
+    fireEvent.change(search, { target: { value: "tormod’s" } });
+    expect(screen.getByRole("heading", { name: "Sideboard 2" })).toBeVisible();
+    expect(screen.queryByRole("region", { name: "Main deck" })).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: /Aluren/ }));
+    expect(screen.getByRole("searchbox")).toHaveValue("");
+  });
+});
 
 describe("deck selection", () => {
   it("shows the deck chosen by the URL and reports clicks so the route can update it", () => {
