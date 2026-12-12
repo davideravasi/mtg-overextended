@@ -2,6 +2,14 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks } from "@/lib/format-data";
 
 const firstPrintingIds: Record<string, string> = {
+  "Akroma's Vengeance": "5e33aaf7-7490-4b64-a966-82fbf7ca8686", // ONS
+  "Boil": "2fa1c529-44e5-41b6-9704-ae2319f31f13", // TMP
+  "Crovax, Ascendant Hero": "63049fe4-de25-4606-a271-4ccb1b8298f1", // PLC
+  "Gilded Light": "01b92597-cb1e-4b8f-9ee9-07b48cf1a5c6", // SCG
+  "Martyr of Sands": "59c55105-bffc-43dc-b5f3-2e6bb9323230", // CSP
+  "Proclamation of Rebirth": "cc799c97-3df1-4194-b220-6cf862ce3810", // DIS
+  "Runed Halo": "92b45f79-f23e-4eef-8cac-91780dc2a044", // SHM
+  "Temple of the False God": "d7036f51-10a6-4036-8650-9bc12d2a55cb", // SCG
   "Akroma, Angel of Fury": "3815de82-5ba9-4fb6-9259-d5e50e046890", // PLC
   "Arc-Slogger": "d3dd67e0-72b4-4c55-b49b-c69950feccb1", // MRD
   "Cave-In": "440d9d26-f304-467d-af79-914cc65f082e", // MMQ
@@ -465,7 +473,7 @@ test("every decklist image uses its first printing or owner-approved artwork", (
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(414);
+  expect(deckCardNames).toHaveLength(423);
   for (const name of deckCardNames) {
     const id = selectedDeckPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();
