@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, deckSlug, legalSets } from "@/lib/format-data";
-import { siteOrigin, socialCoverMeta } from "@/lib/site";
+import { discordInviteUrl, siteOrigin, socialCoverMeta } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -120,7 +120,19 @@ function Index() {
             <Stat k="Rules" v="Current Standard rules" />
             <div className="border-t border-border pt-5 text-base">
               <p className="mb-3 text-muted-foreground">Looking for opponents? Join the community.</p>
-              <a href="https://www.facebook.com/davide.ravasi.180/" target="_blank" rel="noreferrer" className={ext}>Facebook group →</a>
+              <div className="flex flex-wrap gap-x-5 gap-y-2">
+                <a href={discordInviteUrl} target="_blank" rel="noreferrer" className={ext}>
+                  Join Discord →
+                </a>
+                <a
+                  href="https://www.facebook.com/davide.ravasi.180/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={ext}
+                >
+                  Facebook group →
+                </a>
+              </div>
             </div>
           </aside>
         </section>

@@ -8,7 +8,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import {
@@ -17,6 +17,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { discordInviteUrl } from "@/lib/site";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -167,6 +168,16 @@ function SiteHeader() {
       {label}
     </Link>
   ));
+  const discordLink = (
+    <a
+      href={discordInviteUrl}
+      target="_blank"
+      rel="noreferrer"
+      className="flex items-center gap-1 hover:text-primary"
+    >
+      Discord <ArrowUpRight className="size-3.5" aria-hidden />
+    </a>
+  );
 
   return (
     <header className="sticky top-0 z-30 border-t-4 border-t-action border-b border-border bg-background/95 backdrop-blur">
@@ -181,8 +192,9 @@ function SiteHeader() {
         >
           OVEREXTENDED
         </Link>
-        <div className="ml-auto hidden items-center gap-3 text-[13px] whitespace-nowrap md:flex min-[53rem]:gap-4 min-[53rem]:text-sm lg:gap-6">
+        <div className="ml-auto hidden items-center gap-2.5 text-[13px] whitespace-nowrap md:flex min-[53rem]:gap-4 min-[53rem]:text-sm lg:gap-6">
           {links}
+          {discordLink}
         </div>
         <DropdownMenu modal={false} open={open} onOpenChange={setOpen}>
           <DropdownMenuTrigger className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-md border border-border px-3 text-base hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring data-[state=open]:bg-accent md:hidden">
@@ -213,6 +225,9 @@ function SiteHeader() {
                 {link}
               </DropdownMenuItem>
             ))}
+            <DropdownMenuItem asChild className="min-h-11 cursor-pointer px-3 text-base">
+              {discordLink}
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </nav>

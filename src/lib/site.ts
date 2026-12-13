@@ -1,4 +1,5 @@
 export const siteOrigin = "https://www.overextendedmagic.com";
+export const discordInviteUrl = "https://discord.gg/WtCZkHv9k3";
 
 const socialCoverUrl = `${siteOrigin}/artwork/overextended-social-golden-clouds-srgb.jpg`;
 const socialCoverAlt =
