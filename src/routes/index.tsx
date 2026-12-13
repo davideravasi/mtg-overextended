@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, deckSlug, legalSets } from "@/lib/format-data";
-import { siteOrigin, socialCoverUrl } from "@/lib/site";
+import { siteOrigin, socialCoverMeta } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -16,13 +16,7 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Cards from Tempest through Eventide. Rules, legal sets, banlist and decklists." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${siteOrigin}/` },
-      { property: "og:image", content: socialCoverUrl },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Overextended Forest Halo logo with the format introduction, Tempest 1997 through Eventide 2008." },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: socialCoverUrl },
-      { name: "twitter:image:alt", content: "Overextended Forest Halo logo with the format introduction, Tempest 1997 through Eventide 2008." },
+      ...socialCoverMeta,
     ],
     links: [{ rel: "canonical", href: `${siteOrigin}/` }],
   }),
@@ -37,8 +31,8 @@ function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <section id="top" className="relative overflow-hidden border-b border-border bg-background">
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:py-16">
-          <p className="mb-5 text-xs tracking-[0.4em] text-muted-foreground">TEMPEST · 1997 — EVENTIDE · 2008</p>
+        <div className="mx-auto max-w-6xl px-5 pt-6 pb-14 sm:pb-16">
+          <p className="mb-3 text-xs tracking-[0.4em] text-muted-foreground md:mb-0">TEMPEST · 1997 — EVENTIDE · 2008</p>
           <div className="home-cover grid items-center gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-8 lg:gap-12">
             <h1 className="home-title min-w-0 max-w-xl md:order-2">
               <img
@@ -54,7 +48,7 @@ function Index() {
               An unofficial Magic: The Gathering format recreating the feeling of the classic Extended era — ten years of cards, one table.
             </p>
           </div>
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-10 flex flex-wrap gap-3 md:mt-14">
             <Button asChild size="lg"><a href="#banlist">View banlist</a></Button>
             <Button asChild size="lg" variant="outline"><Link to="/decks">Example decks</Link></Button>
           </div>

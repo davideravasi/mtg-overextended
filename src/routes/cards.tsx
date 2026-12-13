@@ -24,7 +24,7 @@ import {
   type Filters,
 } from "@/lib/card-library";
 import { bannedCards } from "@/lib/format-data";
-import { siteOrigin, socialCoverUrl } from "@/lib/site";
+import { siteOrigin, socialCoverMeta } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const title = "Card Library — Overextended MTG";
@@ -41,8 +41,7 @@ export const Route = createFileRoute("/cards")({
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: siteOrigin + "/cards" },
-      { property: "og:image", content: socialCoverUrl },
-      { name: "twitter:image", content: socialCoverUrl },
+      ...socialCoverMeta,
     ],
     links: [{ rel: "canonical", href: siteOrigin + "/cards" }],
   }),

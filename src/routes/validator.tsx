@@ -24,7 +24,7 @@ import {
 } from "@/lib/deck-validator";
 import { formatDecklist } from "@/lib/deck-piles";
 import { findDeckBySlug } from "@/lib/format-data";
-import { siteOrigin, socialCoverUrl } from "@/lib/site";
+import { siteOrigin, socialCoverMeta } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const title = "Decklist Validator — Overextended MTG";
@@ -41,8 +41,7 @@ export const Route = createFileRoute("/validator")({
       { property: "og:description", content: description },
       { property: "og:url", content: siteOrigin + "/validator" },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: socialCoverUrl },
-      { name: "twitter:image", content: socialCoverUrl },
+      ...socialCoverMeta,
     ],
     links: [{ rel: "canonical", href: siteOrigin + "/validator" }],
   }),
