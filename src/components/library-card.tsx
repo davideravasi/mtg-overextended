@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { cardLink, printingImage } from "@/lib/card-images";
-import { setLabels, type CardFace, type LibraryCard } from "@/lib/card-library";
+import { setLabels, type CardFace, type SearchResult } from "@/lib/card-library";
 import { cn } from "@/lib/utils";
 
 function Symbols({ text }: { text: string }) {
@@ -56,24 +56,26 @@ function Rules({ face, multiple }: { face: CardFace; multiple: boolean }) {
   );
 }
 
-type CardProps = { card: LibraryCard; setNames: Record<string, string> };
+type CardProps = { card: SearchResult; setNames: Record<string, string> };
 
 function CardInfo({ card, setNames }: CardProps) {
+  const { printing } = card;
   const printings = Array.from(setLabels).filter(([code]) => card.sets[code]);
   return (
     <>
       <div className="min-w-0 text-center">
         <img
           className="mx-auto aspect-[488/680] w-48 rounded-[4.5%] bg-muted shadow-card sm:w-full"
-          src={printingImage(card.id)}
+          src={printingImage(printing.id)}
           alt={card.name}
         />
         <p className="mt-4 text-sm text-muted-foreground">
-          {setNames[card.first]} ({card.date.slice(0, 4)}) · #{card.number} · {card.rarity}
+          {setNames[printing.set]} ({printing.date.slice(0, 4)}) · #{printing.number} ·{" "}
+          {printing.rarity}
         </p>
         <a
           className="mt-2 inline-flex items-center gap-1 text-sm text-primary underline underline-offset-4"
-          href={cardLink(card.name, card.id)}
+          href={cardLink(card.name, printing.id)}
           target="_blank"
           rel="noreferrer"
         >
@@ -110,7 +112,7 @@ function CardInfo({ card, setNames }: CardProps) {
 }
 
 export function CardResult({ card, setNames, list }: CardProps & { list: boolean }) {
-  const image = printingImage(card.id);
+  const image = printingImage(card.printing.id);
   return (
     <Dialog>
       <DialogTrigger asChild>

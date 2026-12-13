@@ -41,7 +41,9 @@ npm run cards:import
 npm test
 ```
 
-You can also run `npm run cards:import -- /path/to/default-cards.jsonl.gz` with a downloaded export. The importer regenerates `src/data/card-library.json` with one entry per Oracle ID. It picks the earliest regular English paper printing for images, keeps each eligible set and rarity for filtering, and includes the Time Spiral timeshifted sheet. Only the compact snapshot belongs in Git.
+You can also run `npm run cards:import -- /path/to/default-cards.jsonl.gz` with a downloaded export. The importer regenerates `src/data/card-library.json` with one entry per Oracle ID, including the Time Spiral timeshifted sheet. Only the compact snapshot belongs in Git.
+
+The library shows the earliest regular English paper printing by default. With an expansion filter, the artwork, collector number, rarity, date and Scryfall link come from the first selected set that matches the card and any rarity filter. Each card appears once.
 
 ## Decklist Validator
 

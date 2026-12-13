@@ -32,17 +32,56 @@ describe("Overextended card pool", () => {
     expect([...deckCards].filter((name) => !available.has(name))).toEqual([]);
   });
 
-  it("uses the original art and link even when eligibility comes from a later set", () => {
+  it("shows the first printing by default and restores it when the set is cleared", () => {
     const [card] = searchCards(cards, { q: "Counterspell", set: ["tmp"], rarity: ["common"] });
-    expect(card).toMatchObject({ name: "Counterspell", first: "lea", rarity: "uncommon" });
-    expect(printingImage(card!.id)).toContain(card!.id);
-    expect(cardLink(card!.name, card!.id)).toBe("https://scryfall.com/card/" + card!.id);
+    expect(card!.printing).toMatchObject({ set: "tmp", rarity: "common", number: "57" });
+    const [original] = searchCards(cards, { q: "Counterspell" });
+    expect(original!.printing).toMatchObject({ set: "lea", rarity: "uncommon", id: original!.id });
+    expect(original!.printing.id).not.toBe(card!.printing.id);
     expect(names({ q: "Counterspell", set: ["tmp"], rarity: ["uncommon"] })).not.toContain(
       "Counterspell",
     );
   });
 
+  it.each([
+    ["6ed", "Abduction", "63c82bef-50d6-4d25-bc3f-dda2826fc99c", "55", "1999-04-21"],
+    ["7ed", "Abyssal Horror", "ccb42943-f599-4068-a364-a023e70c4ed2", "115", "2001-04-11"],
+    ["8ed", "Abyssal Specter", "68672104-44da-491b-930e-a5ec5740f9a4", "117", "2003-07-28"],
+    ["9ed", "Adarkar Wastes", "40f61de1-4e49-4640-a495-5abefd96babf", "317", "2005-07-29"],
+    ["10e", "Abundance", "46184f97-d5c9-4a98-9fd9-e19057ce9b7e", "249", "2007-07-13"],
+  ])("keeps %s artwork and details matched on shared searches", (set, name, id, number, date) => {
+    const filters = librarySearch.parse(defaultParseSearch(defaultStringifySearch({ set: [set] })));
+    const results = searchCards(cards, filters);
+    expect(results.map((c) => c.name)).toEqual(cards.filter((c) => c.sets[set]).map((c) => c.name));
+    const card = results.find((c) => c.name === name)!;
+    expect(card.printing).toEqual({ set, id, number, date, rarity: card.sets[set] });
+    expect(printingImage(card.printing.id)).toContain(id);
+    expect(cardLink(card.name, card.printing.id)).toBe("https://scryfall.com/card/" + id);
+  });
+
+  it("has a complete printing for every eligible edition, including reprints", () => {
+    for (const card of snapshot.cards) {
+      for (const code of Object.keys(card.sets)) {
+        const print = card.first === code ? card : card.reprints?.[code];
+        if (!snapshot.setNames[code] || !print?.id || !print.number || !print.date)
+          throw new Error("Missing printing for " + card.name + " in " + code);
+      }
+    }
+  });
+
+  it("respects selection order and rarity without duplicating cards", () => {
+    const get = (set: string[], rarity?: string[]) =>
+      searchCards(cards, { set, rarity, q: "Drudge Skeletons" }).filter(
+        (c) => c.name === "Drudge Skeletons",
+      );
+    expect(get(["9ed", "7ed"]).map((c) => c.printing.set)).toEqual(["9ed"]);
+    expect(get(["7ed", "9ed"]).map((c) => c.printing.set)).toEqual(["7ed"]);
+    expect(get(["7ed", "9ed"], ["uncommon"]).map((c) => c.printing.set)).toEqual(["9ed"]);
+    expect(get(["7ed", "9ed"], ["rare"])).toEqual([]);
+  });
+
   it("includes timeshifted printings in Time Spiral and matches rarity within one printing", () => {
+    expect(searchCards(cards, { q: "Tormods Crypt", set: ["tsp"] })[0]?.printing.set).toBe("tsb");
     expect(names({ q: "Tormods Crypt", set: ["tsp"], rarity: ["special"] })).toContain(
       "Tormod's Crypt",
     );

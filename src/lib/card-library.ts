@@ -10,19 +10,23 @@ export type CardFace = {
   toughness?: string;
   loyalty?: string;
 };
-export type LibraryCard = CardFace & {
+type PrintDetails = {
   id: string;
-  first: string;
   number: string;
   date: string;
-  rarity: string;
-  sets: Record<string, string>;
-  mv: number;
-  colors: string;
-  faces?: CardFace[];
-  keywords?: string[];
-  reserved?: boolean;
 };
+export type LibraryCard = CardFace &
+  PrintDetails & {
+    first: string;
+    rarity: string;
+    sets: Record<string, string>;
+    reprints?: Record<string, PrintDetails>;
+    mv: number;
+    colors: string;
+    faces?: CardFace[];
+    keywords?: string[];
+    reserved?: boolean;
+  };
 export type CardExport = { cards: LibraryCard[]; setNames: Record<string, string> };
 export const pageSize = 36;
 export const colors = { W: "White", U: "Blue", B: "Black", R: "Red", G: "Green", C: "Colorless" };
@@ -132,6 +136,13 @@ export function prepareLibrary(data: CardExport) {
       const oracle = card.faces?.map((face) => face.text).join("\n") ?? card.text ?? "";
       return {
         ...card,
+        printing: {
+          id: card.id,
+          set: card.first,
+          number: card.number,
+          date: card.date,
+          rarity: card.rarity,
+        },
         type,
         parts,
         subtypes,
@@ -148,6 +159,7 @@ export function prepareLibrary(data: CardExport) {
   };
 }
 export type Library = ReturnType<typeof prepareLibrary>;
+export type SearchResult = Library["cards"][number];
 
 function compare(
   value: number | string | undefined,
@@ -164,7 +176,7 @@ export function searchCards(cards: Library["cards"], f: Filters) {
   const query = searchKey(f.q ?? "");
   const cost = costKey(f.cost ?? "");
   const colors = f.color?.split("") ?? [];
-  const matches = cards.filter((c) => {
+  let matches = cards.filter((c) => {
     if (query && !c.nameKey.includes(query) && !c.oracleKey.includes(query)) return false;
     if (f.color === "C" ? c.colors.length > 0 : colors.some((color) => !c.colors.includes(color)))
       return false;
@@ -182,16 +194,25 @@ export function searchCards(cards: Library["cards"], f: Filters) {
       !compare(c.toughness, f.toughness, f.toughnessOp)
     )
       return false;
-    // The selected rarity must occur in the selected set.
-    if (f.set?.length || f.rarity?.length) {
-      return Object.entries(c.sets).some(
-        ([code, rarity]) =>
-          (!f.set?.length || f.set.includes(code) || (code === "tsb" && f.set.includes("tsp"))) &&
-          (!f.rarity?.length || f.rarity.includes(rarity)),
-      );
-    }
     return true;
   });
+  if (f.set?.length) {
+    // Show one result per card, using the first selected set that also matches rarity.
+    const selected = f.set.flatMap((code) => (code === "tsp" ? ["tsp", "tsb"] : [code]));
+    matches = matches.flatMap((card) => {
+      const set = selected.find(
+        (code) =>
+          Object.hasOwn(card.sets, code) &&
+          (!f.rarity?.length || f.rarity.includes(card.sets[code]!)),
+      );
+      if (!set) return [];
+      if (set === card.first) return [card];
+      const printing = { ...card.reprints![set]!, set, rarity: card.sets[set]! };
+      return [{ ...card, printing }];
+    });
+  } else if (f.rarity?.length) {
+    matches = matches.filter((card) => Object.values(card.sets).some((r) => f.rarity!.includes(r)));
+  }
   // Source rows are alphabetized. Stable sorting keeps ties in name order.
   switch (f.sort) {
     case "name":
@@ -203,9 +224,9 @@ export function searchCards(cards: Library["cards"], f: Filters) {
     case "high":
       return matches.sort((a, b) => b.mv - a.mv);
     case "oldest":
-      return matches.sort((a, b) => a.date.localeCompare(b.date));
+      return matches.sort((a, b) => a.printing.date.localeCompare(b.printing.date));
     case "newest":
-      return matches.sort((a, b) => b.date.localeCompare(a.date));
+      return matches.sort((a, b) => b.printing.date.localeCompare(a.printing.date));
     default: {
       if (!query) return matches;
       const rank = (name: string) =>

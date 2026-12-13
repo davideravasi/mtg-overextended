@@ -23,8 +23,17 @@ async function download() {
   return Readable.fromWeb(file.body);
 }
 
-// Eligibility depends on every in-pool printing. The displayed artwork comes
-// from the earliest regular English paper printing, even if it predates Tempest.
+// Use the same tie-breaker for the first printing and for variants within a set.
+function earlier(card, previous) {
+  return (
+    !previous ||
+    card.released_at < previous.released_at ||
+    (card.released_at === previous.released_at &&
+      card.collector_number.localeCompare(previous.collector_number, "en", { numeric: true }) < 0)
+  );
+}
+
+// Keep an English printing for every set filter, plus the original for unfiltered searches.
 const pool = new Set(cardPoolSets.map(({ code }) => code));
 const printings = new Map();
 const originals = new Map();
@@ -34,11 +43,6 @@ for await (const line of stream) {
   if (!line.trim()) continue;
   const c = JSON.parse(line);
   if (!c.oracle_id || !c.games.includes("paper") || c.oversized) continue;
-  if (pool.has(c.set)) {
-    const sets = printings.get(c.oracle_id) ?? {};
-    sets[c.set] = c.rarity;
-    printings.set(c.oracle_id, sets);
-  }
   if (
     c.lang !== "en" ||
     !c.image_uris?.normal ||
@@ -48,23 +52,32 @@ for await (const line of stream) {
     c.image_status === "missing"
   )
     continue;
-  const previous = originals.get(c.oracle_id);
-  // Same-day variants, including basic lands, always use the lowest collector number.
-  if (
-    previous &&
-    (previous.released_at < c.released_at ||
-      (previous.released_at === c.released_at &&
-        previous.collector_number.localeCompare(c.collector_number, "en", { numeric: true }) <= 0))
-  )
-    continue;
-  originals.set(c.oracle_id, c);
+  if (pool.has(c.set)) {
+    const editions = printings.get(c.oracle_id) ?? {};
+    if (earlier(c, editions[c.set])) editions[c.set] = c;
+    printings.set(c.oracle_id, editions);
+  }
+  if (earlier(c, originals.get(c.oracle_id))) originals.set(c.oracle_id, c);
 }
 
 const setNames = {};
-const cards = Array.from(printings, ([oracleId, sets]) => {
+const cards = Array.from(printings, ([oracleId, editions]) => {
   const card = originals.get(oracleId);
   if (!card) throw new Error("Missing first printing for " + oracleId);
   setNames[card.set] = card.set_name;
+  const sets = {};
+  const reprints = {};
+  for (const [code, printing] of Object.entries(editions)) {
+    sets[code] = printing.rarity;
+    setNames[code] = printing.set_name;
+    if (printing.id !== card.id) {
+      reprints[code] = {
+        id: printing.id,
+        number: printing.collector_number,
+        date: printing.released_at,
+      };
+    }
+  }
   const faces = card.card_faces?.map((face) => ({
     name: face.name,
     type: face.type_line,
@@ -82,6 +95,7 @@ const cards = Array.from(printings, ([oracleId, sets]) => {
     date: card.released_at,
     rarity: card.rarity,
     sets,
+    reprints: Object.keys(reprints).length ? reprints : undefined,
     type: card.type_line,
     cost: card.mana_cost,
     mv: card.cmc,
