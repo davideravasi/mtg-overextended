@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1184 1008">
+  <defs>
+    <filter id="cloud-edge" x="0" y="0" width="1184" height="1008" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="32" result="fade"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".016" numOctaves="4" result="grain"/>
+      <feDisplacementMap in="fade" in2="grain" xChannelSelector="R" yChannelSelector="G" scale="145"/>
+    </filter>
+    <filter id="feather">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <!-- Taper any wisps that reach the rectangular image boundary. -->
+    <mask id="perimeter" maskUnits="userSpaceOnUse" x="0" y="0" width="1184" height="1008">
+      <path fill="white" filter="url(#feather)" d="M20 199
+        Q20 9 291 28 T654 24 C835 18 983 54 1060 109
+        C1129 158 1154 238 1163 311 S1144 497 1160 640
+        Q1184 940 988 976 Q814 1013 647 984
+        C411 957 22 1030 20 749 Z"/>
+    </mask>
+  </defs>
+
+  <!-- Keep the cloud banks in the foreground and feather only the outer sky. -->
+  <path mask="url(#perimeter)" filter="url(#cloud-edge)" d="M64 380
+    C69 263 176 174 306 120 C443 63 570 40 709 57
+    C893 79 1036 121 1104 251 C1161 360 1142 508 1150 643
+    C1172 849 1084 958 926 987 S607 981 445 950
+    C251 952 120 860 79 741 C40 646 140 560 64 380 Z"/>
+
+  <!-- Preserve the narrow strip of golden cloud beneath the Witness's shadow. -->
+  <path filter="url(#feather)" d="M552 901 L978 897 Q991 975 906 981
+    C842 975 823 1004 770 990 S681 1003 633 984 Q555 990 552 901 Z"/>
+
+  <!-- Keep the fine leaves at both ends of the wordmark outside the sky fade. -->
+  <path d="M365 310 Q279 308 306 267 Q316 268 326 257 Q339 245 346 258 Q348 241 308 242
+    Q291 248 292 278 Q280 251 294 235 Q316 190 255 180 Q269 191 273 217
+    Q285 229 275 262 Q233 194 144 222 Q124 229 127 246 L143 246
+    Q139 242 135 242 Q162 215 207 256 Q145 256 117 292 Q123 268 91 253
+    Q100 267 103 295 L94 333 Q84 315 68 320 Q86 327 84 360
+    C65 318 5 347 6 377 Q27 356 68 374 Q88 378 97 402 Q84 398 78 404
+    L128 437 C69 425 69 486 104 472 Q89 468 112 449 Q130 439 164 460
+    L209 472 Q157 526 134 497 Q145 499 134 492 C109 503 159 553 199 493
+    Q164 540 213 559 Q201 549 215 524 Q221 510 216 483 L226 474
+    Q216 521 261 528 Q268 528 270 518 Q250 527 250 467 L284 439
+    Q279 493 303 495 Q274 470 313 452 L324 470 Q327 449 345 428 L380 421 Z"/>
+  <path d="M1034 282 Q1063 237 1089 254 Q1054 243 1059 323 L1070 392
+    Q1080 385 1088 356 L1085 338 Q1095 339 1097 354 Q1132 336 1159 375
+    Q1143 363 1121 381 Q1110 392 1086 394 L1066 422 Q1148 382 1148 461
+    L1141 475 Q1136 437 1099 444 Q1063 424 1046 444 L1000 454
+    C1063 483 1021 538 993 519 Q1017 507 1004 479 Q1000 453 941 445 Z"/>
+</svg>

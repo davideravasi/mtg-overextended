@@ -197,6 +197,62 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
 }
 
+/* Continue the painting under the introduction only in the two-column layout. */
+@media (width >= 48rem) {
+  .home-cover {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .home-cover::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    left: -1%;
+    bottom: 0;
+    width: 66%;
+    height: 39%;
+    background: url("/artwork/overextended-cloud-bank.jpg") center / cover no-repeat;
+    mask: url("/artwork/overextended-cloud-bank-mask.svg") center / 100% 100% no-repeat;
+  }
+}
+
+@media (width >= 64rem) {
+  .home-cover::before { height: 47%; }
+}
+
+.home-title {
+  position: relative;
+  isolation: isolate;
+  mask: url("/artwork/overextended-title-mask.svg") center / 100% 100% no-repeat;
+}
+
+.home-title::before,
+.home-title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.home-title::before {
+  /* Soften the top of the halo and the arc around the first e. */
+  background:
+    radial-gradient(ellipse 17% 10% at 60% 11%, #fff6e0b3 22%, transparent),
+    radial-gradient(ellipse 19% 14% at 46% 19%, #fff6e0cc 24%, transparent),
+    radial-gradient(ellipse 13% 13% at 37% 48%, #fff6e0e6 28%, transparent),
+    radial-gradient(ellipse 12% 12% at 44% 60%, #fff6e0bf 20%, transparent),
+    radial-gradient(ellipse 29% 13% at 69.5% 89%, #fff3cf99 40%, transparent);
+  mix-blend-mode: soft-light;
+}
+
+/* The deep shadow under the hip needs a more focused lift than the feet. */
+.home-title::after {
+  background: radial-gradient(ellipse 7.5% 8% at 74% 85%, #ffe2a824 24%, transparent);
+  mix-blend-mode: screen;
+}
+
 .deck-tile { position: relative; isolation: isolate; overflow: hidden; }
 .deck-tile-art {
   position: absolute;

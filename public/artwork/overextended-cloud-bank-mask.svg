@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 480" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="light">
+      <stop stop-opacity="0"/>
+      <stop offset=".16" stop-opacity=".58"/>
+      <stop offset=".65"/>
+      <stop offset=".92"/>
+      <stop offset="1" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="edge" x="0" y="0" width="1440" height="480" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="24" result="fade"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".016" numOctaves="4" result="grain"/>
+      <feDisplacementMap in="fade" in2="grain" xChannelSelector="R" yChannelSelector="G" scale="115"/>
+    </filter>
+  </defs>
+  <path fill="url(#light)" filter="url(#edge)" d="M52 330
+    Q125 184 263 232 Q345 145 461 202
+    C540 235 636 121 732 157 S917 68 1031 85
+    Q1214 19 1336 89 C1412 193 1462 362 1390 426
+    C1240 459 1091 407 972 426 S726 389 573 420
+    Q434 463 312 408 Q125 432 52 330 Z"/>
+</svg>
