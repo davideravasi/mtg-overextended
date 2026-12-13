@@ -128,7 +128,9 @@ function requestFor(source: DeckSource) {
       : "OverextendedMagic/1.0 (https://www.overextendedmagic.com)";
   if (!agent) return null;
   const headers = { "User-Agent": agent, Accept: "application/json" };
-  const options = { headers, redirect: "error", signal: AbortSignal.timeout(12000) } as const;
+  // Workers supports manual redirects across compatibility dates. The !ok check
+  // rejects any 3xx response without following it to another URL.
+  const options = { headers, redirect: "manual", signal: AbortSignal.timeout(12000) } as const;
   switch (source.provider) {
     case "Archidekt":
       return fetch("https://archidekt.com/api/decks/" + source.id + "/", options);

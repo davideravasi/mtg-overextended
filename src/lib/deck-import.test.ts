@@ -52,13 +52,26 @@ describe("public deck imports", () => {
     expect(fetcher).toHaveBeenCalledWith(
       "https://api2.moxfield.com/v3/decks/all/abc-DEF_234",
       expect.objectContaining({
-        redirect: "error",
+        redirect: "manual",
         headers: expect.objectContaining({ "User-Agent": "test-integration" }),
       }),
     );
     expect(await response.json()).toEqual({
       list: "Main deck\n55 Island\n5 Island\n\nSideboard\n4 Counterspell",
     });
+  });
+  it("rejects provider redirects without following them on Cloudflare Workers", async () => {
+    const fetcher = vi.fn(async () => Response.redirect("https://example.org/login", 302));
+    vi.stubGlobal("fetch", fetcher);
+    for (const url of [arch, tapped]) {
+      const response = await importDeck(request(url));
+      expect(response.status).toBe(502);
+      expect(fetcher).toHaveBeenLastCalledWith(
+        expect.any(String),
+        expect.objectContaining({ redirect: "manual" }),
+      );
+    }
+    expect(fetcher).toHaveBeenCalledTimes(2);
   });
   it("respects Archidekt sideboards, deleted cards, maybeboards and excluded categories", () => {
     const row = (quantity: number, name: string, ...categories: string[]) => ({
