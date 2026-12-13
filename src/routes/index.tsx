@@ -5,9 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, deckSlug, legalSets } from "@/lib/format-data";
-import socialPreview from "@/assets/overextended-social-preview-logo-right.jpg.asset.json";
-
-const socialCoverUrl = `https://overextended-deck-compass.lovable.app${socialPreview.url}`;
+import { siteOrigin, socialCoverUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -17,6 +15,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Overextended — An Extended Pre-Modern MTG Format" },
       { property: "og:description", content: "Cards from Tempest through Eventide. Rules, legal sets, banlist and decklists." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${siteOrigin}/` },
       { property: "og:image", content: socialCoverUrl },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
@@ -25,6 +24,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image", content: socialCoverUrl },
       { name: "twitter:image:alt", content: "Overextended Forest Halo logo with the format introduction, Tempest 1997 through Eventide 2008." },
     ],
+    links: [{ rel: "canonical", href: `${siteOrigin}/` }],
   }),
   component: Index,
 });

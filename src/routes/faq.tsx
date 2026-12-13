@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ChevronDown } from "lucide-react";
 import { faqSections, type FaqQuestion } from "@/lib/faq-data";
+import { siteOrigin } from "@/lib/site";
 
 const description = "Understand Overextended: its Tempest–Eventide card pool, current rules, banlist philosophy, playtesting and differences from Premodern and Legacy.";
 
@@ -12,10 +13,10 @@ export const Route = createFileRoute("/faq")({
       { property: "og:title", content: "FAQ — Overextended MTG" },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://overextended-deck-compass.lovable.app/faq" },
+      { property: "og:url", content: `${siteOrigin}/faq` },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: "https://overextended-deck-compass.lovable.app/faq" }],
+    links: [{ rel: "canonical", href: `${siteOrigin}/faq` }],
   }),
   component: FaqPage,
 });
