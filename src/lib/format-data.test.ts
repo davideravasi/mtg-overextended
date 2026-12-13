@@ -13,11 +13,12 @@ test("no example deck plays a card that was only legal through the Judge promo s
   for (const name of ["Lightning Bolt", "Regrowth", "Mishra's Factory", "Maze of Ith"]) expect(played.has(name), name).toBe(false);
 });
 
-test("the banlist adds Parallax Tide and drops Simian Spirit Guide and Sol Ring", () => {
+test("the banlist keeps Parallax Tide banned and excludes Show and Tell, Simian Spirit Guide and Sol Ring", () => {
   expect(bannedCards).toContain("Parallax Tide");
+  expect(bannedCards).not.toContain("Show and Tell");
   expect(bannedCards).not.toContain("Simian Spirit Guide");
   expect(bannedCards).not.toContain("Sol Ring");
-  expect(bannedCards).toHaveLength(35);
+  expect(bannedCards).toHaveLength(34);
 });
 
 test("deck slugs are URL-friendly and resolve back to their deck", () => {

@@ -10,9 +10,10 @@ export const historicalExtendedBans = [
   "Skullclamp", "Survival of the Fittest", "Time Spiral", "Tinker", "Tolarian Academy", "Windfall", "Yawgmoth's Bargain", "Yawgmoth's Will",
 ];
 
-/** Cards the Classic Legacy answer describes as banned here, and as outside the card pool. */
-export const classicLegacyBannedPieces = ["Sensei's Divining Top", "Dread Return", "Show and Tell", "Aether Vial"];
-export const classicLegacyOutsidePool = ["Swords to Plowshares", "Path to Exile", "Wild Nacatl", "Natural Order", "Force of Will", "Phyrexian Dreadnought"];
+/** Overextended legality of the cards discussed in the Classic Legacy answer. */
+export const classicLegacyBannedPieces = ["Sensei's Divining Top", "Dread Return", "Aether Vial"];
+export const classicLegacyLegalPieces = ["Show and Tell", "Sneak Attack"];
+export const classicLegacyOutsidePool = ["Swords to Plowshares", "Path to Exile", "Wild Nacatl", "Emrakul, the Aeons Torn", "Natural Order", "Force of Will", "Phyrexian Dreadnought"];
 
 export const faqSections: FaqSection[] = [
   {
@@ -168,7 +169,7 @@ export const faqSections: FaqSection[] = [
             "Maverick and Bant Aggro: not available. Swords to Plowshares and Path to Exile are outside the card pool.",
             "Dredge: playable but weaker, without Dread Return.",
             "Zoo: playable but weaker, without Wild Nacatl.",
-            "Sneak and Show: not available. Show and Tell is banned.",
+            "Sneak and Show keeps its two key spells, Sneak Attack and Show and Tell. Emrakul, the Aeons Torn falls outside the card pool.",
             "Bant Order: not available. Natural Order is outside the card pool.",
             "Merfolk: partly available, without Aether Vial or Force of Will.",
             "Painter: playable only as a blue deck, while in Classic Legacy it is a red and white deck.",

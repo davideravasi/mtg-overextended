@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classicLegacyBannedPieces, classicLegacyOutsidePool, faqSections, historicalExtendedBans } from "@/lib/faq-data";
+import { classicLegacyBannedPieces, classicLegacyLegalPieces, classicLegacyOutsidePool, faqSections, historicalExtendedBans } from "@/lib/faq-data";
 import { bannedCards } from "@/lib/format-data";
 
 describe("FAQ banlist claims", () => {
@@ -19,10 +19,11 @@ describe("FAQ banlist claims", () => {
     expect(bannedCards).not.toContain("Opalescence");
   });
 
-  it("describes missing Classic Legacy pieces as banned or outside the pool correctly", () => {
+  it("keeps the Classic Legacy comparison consistent with the banlist", () => {
     const answer = JSON.stringify(faqSections.flatMap((section) => section.questions).find((item) => item.question === "Why not just play Classic Legacy?")?.answer ?? "");
-    for (const card of [...classicLegacyBannedPieces, ...classicLegacyOutsidePool]) expect(answer, card).toContain(card);
+    for (const card of [...classicLegacyBannedPieces, ...classicLegacyLegalPieces, ...classicLegacyOutsidePool]) expect(answer, card).toContain(card);
     expect(classicLegacyBannedPieces.filter((card) => !bannedCards.includes(card))).toEqual([]);
+    expect(classicLegacyLegalPieces.filter((card) => bannedCards.includes(card))).toEqual([]);
     expect(classicLegacyOutsidePool.filter((card) => bannedCards.includes(card))).toEqual([]);
   });
 

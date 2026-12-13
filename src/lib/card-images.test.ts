@@ -491,7 +491,6 @@ test("newly banned cards are listed and shown with their first paper printing", 
   const firstPrintings: Record<string, string> = {
     "Academy Rector": "4367bc78-0912-4abd-8edd-bc792558d01a", // Urza's Destiny
     "Aether Vial": "741c479b-5e92-4837-9673-9bc72aa11d26", // Darksteel
-    "Show and Tell": "4b851c17-55ed-4671-b471-dc7b34944432", // Urza's Saga
     "Parallax Tide": "7fe593eb-df3c-43e5-97a6-418f91e87cb3", // Nemesis
   };
   for (const [name, id] of Object.entries(firstPrintings)) {
