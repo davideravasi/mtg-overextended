@@ -1,4 +1,4 @@
-import { cardTypeOrder, cardTypes, type CardType } from "@/lib/format-data";
+import { cardTypeOrder, cardTypes, type CardType, type Deck } from "@/lib/format-data";
 
 export const PILE_SIZE = 4;
 
@@ -6,6 +6,13 @@ export type TypeGroup = { type: CardType | "Other"; count: number; piles: string
 
 export function cardTotal(list: [number, string][]) {
   return list.reduce((total, [quantity]) => total + quantity, 0);
+}
+
+export function formatDecklist(deck: Deck) {
+  const formatSection = (label: string, list: [number, string][]) =>
+    `${label} (${cardTotal(list)})\n${list.map(([quantity, name]) => `${quantity} ${name}`).join("\n")}`;
+
+  return `${deck.name}\n${deck.archetype} · ${deck.colors}\n\n${formatSection("Main deck", deck.main)}\n\n${formatSection("Sideboard", deck.side)}`;
 }
 
 export function groupByCardType(list: [number, string][]) {

@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CardsRouteImport } from './routes/cards'
 import { Route as DecksRouteImport } from './routes/decks'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as ValidatorRouteImport } from './routes/validator'
+import { Route as ApiDeckImportRouteImport } from './routes/api.deck-import'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +36,32 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ValidatorRoute = ValidatorRouteImport.update({
+  id: '/validator',
+  path: '/validator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDeckImportRoute = ApiDeckImportRouteImport.update({
+  id: '/api/deck-import',
+  path: '/api/deck-import',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cards': typeof CardsRoute
   '/decks': typeof DecksRoute
   '/faq': typeof FaqRoute
+  '/validator': typeof ValidatorRoute
+  '/api/deck-import': typeof ApiDeckImportRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cards': typeof CardsRoute
   '/decks': typeof DecksRoute
   '/faq': typeof FaqRoute
+  '/validator': typeof ValidatorRoute
+  '/api/deck-import': typeof ApiDeckImportRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +69,23 @@ export interface FileRoutesById {
   '/cards': typeof CardsRoute
   '/decks': typeof DecksRoute
   '/faq': typeof FaqRoute
+  '/validator': typeof ValidatorRoute
+  '/api/deck-import': typeof ApiDeckImportRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cards' | '/decks' | '/faq'
+  fullPaths:
+    '/' | '/cards' | '/decks' | '/faq' | '/validator' | '/api/deck-import'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cards' | '/decks' | '/faq'
-  id: '__root__' | '/' | '/cards' | '/decks' | '/faq'
+  to: '/' | '/cards' | '/decks' | '/faq' | '/validator' | '/api/deck-import'
+  id:
+    | '__root__'
+    | '/'
+    | '/cards'
+    | '/decks'
+    | '/faq'
+    | '/validator'
+    | '/api/deck-import'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +93,8 @@ export interface RootRouteChildren {
   CardsRoute: typeof CardsRoute
   DecksRoute: typeof DecksRoute
   FaqRoute: typeof FaqRoute
+  ValidatorRoute: typeof ValidatorRoute
+  ApiDeckImportRoute: typeof ApiDeckImportRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +127,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/validator': {
+      id: '/validator'
+      path: '/validator'
+      fullPath: '/validator'
+      preLoaderRoute: typeof ValidatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/deck-import': {
+      id: '/api/deck-import'
+      path: '/api/deck-import'
+      fullPath: '/api/deck-import'
+      preLoaderRoute: typeof ApiDeckImportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +149,8 @@ const rootRouteChildren: RootRouteChildren = {
   CardsRoute: CardsRoute,
   DecksRoute: DecksRoute,
   FaqRoute: FaqRoute,
+  ValidatorRoute: ValidatorRoute,
+  ApiDeckImportRoute: ApiDeckImportRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

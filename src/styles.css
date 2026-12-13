@@ -152,8 +152,8 @@
 body { font-family: var(--font-sans); line-height: 1.6; letter-spacing: 0; }
 .font-display { font-weight: 700; }
 [class*="tracking-"] { letter-spacing: 0; }
-html { scroll-behavior: smooth; }
-section[id] { scroll-margin-top: 4rem; }
+/* Leave room for the sticky, single-row header on anchor and keyboard navigation. */
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 
 .set-icon {
   background: var(--foreground);

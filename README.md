@@ -42,3 +42,11 @@ npm test
 ```
 
 You can also run `npm run cards:import -- /path/to/default-cards.jsonl.gz` with a downloaded export. The importer regenerates `src/data/card-library.json` with one entry per Oracle ID. It picks the earliest regular English paper printing for images, keeps each eligible set and rarity for filtering, and includes the Time Spiral timeshifted sheet. Only the compact snapshot belongs in Git.
+
+## Decklist Validator
+
+The `/validator` page checks English decklists in the browser against the same card pool and banlist as the library. It counts copies across both sections. Use a `Sideboard` heading to remove any ambiguity about blank lines between sections.
+
+For public links, `/api/deck-import` requests only the selected deck from Archidekt, TappedOut or Moxfield. The editor displays the imported text so players can review the two sections. Private or unavailable decks fall back to pasting a text export.
+
+[Moxfield requires approval for API access](https://moxfield.com/help/help-articles/faq#moxfield-api). Once approved, configure the identifier they issue in the server-only `MOXFIELD_USER_AGENT` environment variable. Until then, Moxfield links offer the text export workflow without contacting Moxfield.

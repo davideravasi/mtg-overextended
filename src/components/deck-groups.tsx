@@ -15,7 +15,7 @@ export function DeckGroups({ heading: Heading, gridClassName, children }: DeckGr
           <div className="flex items-center gap-2 sm:gap-5">
             <Heading
               id={deckSlug(group.title)}
-              className="scroll-mt-28 font-display text-[clamp(1.125rem,5.75vw,1.5rem)] leading-tight text-foreground sm:scroll-mt-20 sm:text-3xl"
+              className="font-display text-[clamp(1.125rem,5.75vw,1.5rem)] leading-tight text-foreground sm:text-3xl"
             >
               {group.title}
             </Heading>

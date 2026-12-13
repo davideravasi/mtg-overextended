@@ -43,7 +43,7 @@ function FaqPage() {
       </nav>
       <div className="space-y-14">
         {faqSections.map((section) => (
-          <section key={section.id} id={section.id} className="scroll-mt-36 sm:scroll-mt-24" aria-labelledby={`${section.id}-heading`}>
+          <section key={section.id} id={section.id} aria-labelledby={`${section.id}-heading`}>
             <h2 id={`${section.id}-heading`} className="mb-5 border-l-4 border-action pl-4 font-display text-2xl">{section.title}</h2>
             <div className="divide-y divide-border border-y border-border">
               {section.questions.map((item, index) => (

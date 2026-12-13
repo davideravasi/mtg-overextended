@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useCardLibrary } from "@/hooks/use-card-library";
 import {
   ArrowLeft,
   ChevronLeft,
@@ -18,17 +18,14 @@ import { Input } from "@/components/ui/input";
 import {
   librarySearch,
   pageSize,
-  prepareLibrary,
   searchCards,
   searchKey,
   sortLabels,
-  type CardExport,
   type Filters,
 } from "@/lib/card-library";
 import { bannedCards } from "@/lib/format-data";
 import { siteOrigin, socialCoverUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import libraryUrl from "@/data/card-library.json?url";
 
 const title = "Card Library — Overextended MTG";
 const description =
@@ -134,21 +131,7 @@ function CardLibrary() {
   const [query, setQuery] = useState(filters.q ?? "");
   useEffect(() => setQuery(filters.q ?? ""), [filters.q]);
 
-  const {
-    data: library,
-    isError,
-    refetch,
-  } = useQuery({
-    queryKey: ["card-library", libraryUrl],
-    queryFn: async ({ signal }) => {
-      const response = await fetch(libraryUrl, { signal });
-      if (!response.ok) throw new Error("Could not load the card library");
-      return prepareLibrary((await response.json()) as CardExport);
-    },
-    staleTime: Infinity,
-    retry: 1,
-    structuralSharing: false,
-  });
+  const { data: library, isError, refetch } = useCardLibrary();
 
   const cards = useMemo(
     () => (library ? searchCards(library.cards, filters) : []),
@@ -261,7 +244,7 @@ function CardLibrary() {
           .
         </p>
       )}
-      <div ref={results} className="scroll-mt-24 md:scroll-mt-16">
+      <div ref={results}>
         <div className="my-4 flex flex-wrap items-center justify-between gap-x-1 gap-y-2 sm:my-5">
           <p role="status" className="text-sm sm:text-base">
             {library ? (

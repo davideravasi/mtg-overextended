@@ -6,7 +6,7 @@ import { Check, Copy, LayoutGrid, List } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cardImages, cardLink } from "@/lib/card-images";
-import { buildPiles, cardTotal } from "@/lib/deck-piles";
+import { buildPiles, cardTotal, formatDecklist } from "@/lib/deck-piles";
 import { decks, type Deck } from "@/lib/format-data";
 
 const cardImage = (name: string) => cardImages[name] ?? "";
@@ -30,13 +30,6 @@ function RichText({ text }: { text: string }) {
   }
   if (last < text.length) parts.push(text.slice(last));
   return <>{parts}</>;
-}
-
-function formatDecklist(deck: Deck) {
-  const formatSection = (label: string, list: [number, string][]) =>
-    `${label} (${cardTotal(list)})\n${list.map(([quantity, name]) => `${quantity} ${name}`).join("\n")}`;
-
-  return `${deck.name}\n${deck.archetype} · ${deck.colors}\n\n${formatSection("Main deck", deck.main)}\n\n${formatSection("Sideboard", deck.side)}`;
 }
 
 type DeckWidgetProps = {

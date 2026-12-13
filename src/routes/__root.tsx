@@ -8,7 +8,15 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -125,25 +133,88 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+const navigation = [
+  { label: "Format", to: "/", hash: "format" },
+  { label: "Legal sets", to: "/", hash: "sets" },
+  { label: "Banlist", to: "/", hash: "banlist" },
+  { label: "Decks", to: "/decks" },
+  { label: "Card Library", to: "/cards" },
+  { label: "Decklist Validator", to: "/validator" },
+  { label: "FAQ", to: "/faq" },
+] as const;
+
 function SiteHeader() {
+  const [open, setOpen] = useState(false);
+  const followingLink = useRef(false);
+
+  // The dropdown is portaled outside the header. Close it when the full links appear.
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    const close = () => setOpen(false);
+    desktop.addEventListener("change", close);
+    return () => desktop.removeEventListener("change", close);
+  }, [open]);
+
+  const links = navigation.map(({ label, ...destination }) => (
+    <Link
+      key={label}
+      {...destination}
+      activeOptions={{ includeHash: destination.to === "/" }}
+      activeProps={{ className: "text-primary" }}
+      className="hover:text-primary"
+    >
+      {label}
+    </Link>
+  ));
+
   return (
-    <header className="sticky top-0 z-20 border-t-4 border-t-action border-b border-border bg-background/95 backdrop-blur">
-      <nav className="mx-auto flex max-w-6xl flex-col gap-3 px-3 py-3 sm:px-5 md:flex-row md:items-center md:justify-between" aria-label="Main navigation">
-        <Link to="/" className="text-center font-display text-xl tracking-widest text-foreground sm:text-left">OVEREXTENDED</Link>
-        <div className="flex items-center justify-between gap-1 whitespace-nowrap text-xs max-[360px]:text-[11px] sm:justify-center sm:gap-5 sm:text-sm lg:gap-7">
-          <Link to="/" hash="format" className="hover:text-primary">Format</Link>
-          <Link to="/" hash="sets" className="hover:text-primary">Legal sets</Link>
-          <Link to="/" hash="banlist" className="hover:text-primary">Banlist</Link>
-          <Link to="/decks" activeProps={{ className: "text-primary" }} className="hover:text-primary">Decks</Link>
-          <Link
-            to="/cards"
-            activeProps={{ className: "text-primary" }}
-            className="hover:text-primary"
-          >
-            Card Library
-          </Link>
-          <Link to="/faq" activeProps={{ className: "text-primary" }} className="hover:text-primary">FAQ</Link>
+    <header className="sticky top-0 z-30 border-t-4 border-t-action border-b border-border bg-background/95 backdrop-blur">
+      <nav
+        className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-5"
+        aria-label="Main navigation"
+      >
+        <Link
+          to="/"
+          className="font-display text-xl text-foreground"
+          activeOptions={{ exact: true }}
+        >
+          OVEREXTENDED
+        </Link>
+        <div className="ml-auto hidden items-center gap-3 text-[13px] whitespace-nowrap md:flex min-[53rem]:gap-4 min-[53rem]:text-sm lg:gap-6">
+          {links}
         </div>
+        <DropdownMenu modal={false} open={open} onOpenChange={setOpen}>
+          <DropdownMenuTrigger className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-md border border-border px-3 text-base hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring data-[state=open]:bg-accent md:hidden">
+            {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
+            Menu
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            aria-label="Main navigation"
+            align="end"
+            sideOffset={8}
+            collisionPadding={8}
+            onCloseAutoFocus={(event) => {
+              // Returning focus to the sticky button interrupts the router's anchor scroll.
+              if (followingLink.current) event.preventDefault();
+              followingLink.current = false;
+            }}
+            className="w-56 p-1.5"
+          >
+            {links.map((link) => (
+              <DropdownMenuItem
+                key={link.key}
+                asChild
+                onSelect={() => {
+                  followingLink.current = true;
+                }}
+                className="min-h-11 cursor-pointer px-3 text-base aria-[current=page]:bg-accent"
+              >
+                {link}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
       </nav>
     </header>
   );
