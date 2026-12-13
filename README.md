@@ -29,3 +29,16 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Card Library
+
+The `/cards` page loads a static snapshot of [Scryfall Default Cards](https://scryfall.com/docs/api/bulk-data). Search runs in the browser. The banlist comes from `src/lib/format-data.ts` at runtime, so banlist changes take effect without a new import.
+
+To refresh Oracle text or update the eligible sets, use Node.js 22.18 or newer.
+
+```sh
+npm run cards:import
+npm test
+```
+
+You can also run `npm run cards:import -- /path/to/default-cards.jsonl.gz` with a downloaded export. The importer regenerates `src/data/card-library.json` with one entry per Oracle ID. It picks the earliest regular English paper printing for images, keeps each eligible set and rarity for filtering, and includes the Time Spiral timeshifted sheet. Only the compact snapshot belongs in Git.

@@ -496,11 +496,12 @@ const cardPrintingIds: Record<string, string> = {
   "Yawgmoth's Will": "6d3e3c3a-d351-4d91-8884-312d4b6f540d",
 };
 
+export function printingImage(id: string) {
+  return `https://cards.scryfall.io/normal/front/${id[0]}/${id[1]}/${id}.jpg`;
+}
+
 export const cardImages: Record<string, string> = Object.fromEntries(
-  Object.entries(cardPrintingIds).map(([name, id]) => [
-    name,
-    `https://cards.scryfall.io/normal/front/${id[0]}/${id[1]}/${id}.jpg`,
-  ]),
+  Object.entries(cardPrintingIds).map(([name, id]) => [name, printingImage(id)]),
 );
 
 export function cardArt(name: string) {
@@ -509,8 +510,7 @@ export function cardArt(name: string) {
 
 // Scryfall resolves a printing UUID to its canonical set/collector-number page.
 // Build artwork and destinations from the same pinned printing identifier.
-export function cardLink(name: string): string {
-  const id = cardPrintingIds[name];
+export function cardLink(name: string, id = cardPrintingIds[name]): string {
   return id
     ? `https://scryfall.com/card/${id}`
     : `https://scryfall.com/search?q=${encodeURIComponent(`!"${name}"`)}`;

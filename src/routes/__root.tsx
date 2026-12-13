@@ -128,13 +128,20 @@ function RootShell({ children }: { children: ReactNode }) {
 function SiteHeader() {
   return (
     <header className="sticky top-0 z-20 border-t-4 border-t-action border-b border-border bg-background/95 backdrop-blur">
-      <nav className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-3 sm:flex-row sm:items-center sm:justify-between" aria-label="Main navigation">
+      <nav className="mx-auto flex max-w-6xl flex-col gap-3 px-3 py-3 sm:px-5 md:flex-row md:items-center md:justify-between" aria-label="Main navigation">
         <Link to="/" className="text-center font-display text-xl tracking-widest text-foreground sm:text-left">OVEREXTENDED</Link>
-        <div className="flex items-center justify-between gap-4 text-xs sm:justify-end sm:gap-7 sm:text-sm">
+        <div className="flex items-center justify-between gap-1 whitespace-nowrap text-xs max-[360px]:text-[11px] sm:justify-center sm:gap-5 sm:text-sm lg:gap-7">
           <Link to="/" hash="format" className="hover:text-primary">Format</Link>
           <Link to="/" hash="sets" className="hover:text-primary">Legal sets</Link>
           <Link to="/" hash="banlist" className="hover:text-primary">Banlist</Link>
           <Link to="/decks" activeProps={{ className: "text-primary" }} className="hover:text-primary">Decks</Link>
+          <Link
+            to="/cards"
+            activeProps={{ className: "text-primary" }}
+            className="hover:text-primary"
+          >
+            Card Library
+          </Link>
           <Link to="/faq" activeProps={{ className: "text-primary" }} className="hover:text-primary">FAQ</Link>
         </div>
       </nav>

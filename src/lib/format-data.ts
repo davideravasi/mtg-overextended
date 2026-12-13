@@ -21,6 +21,14 @@ export const legalSets: { block: string; sets: { name: string; code: string; scr
   { block: "Core sets", sets: [{ name: "Sixth Edition", code: "6ed" }, { name: "Seventh Edition", code: "7ed" }, { name: "Eighth Edition", code: "8ed" }, { name: "Ninth Edition", code: "9ed" }, { name: "Tenth Edition", code: "10e" }] },
 ];
 
+// Scryfall catalogs the purple-symbol cards from Time Spiral separately.
+export const cardPoolSets = legalSets.flatMap(({ sets }) =>
+  sets.flatMap(({ name, code, scryfallCode }) => {
+    const set = { name, code: scryfallCode ?? code };
+    return code === "tsp" ? [set, { name: "Time Spiral Timeshifted", code: "tsb" }] : [set];
+  }),
+);
+
 const deckCategories = [
   {
     id: "classic",
