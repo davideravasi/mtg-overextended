@@ -1,6 +1,6 @@
 export const siteOrigin = "https://www.overextendedmagic.com";
 
-const socialCoverUrl = `${siteOrigin}/artwork/overextended-social-golden-clouds.jpg`;
+const socialCoverUrl = `${siteOrigin}/artwork/overextended-social-golden-clouds-srgb.jpg`;
 const socialCoverAlt =
   "Overextended, Tempest 1997 through Eventide 2008. Eternal Witness sits among golden clouds beside the format introduction.";
 

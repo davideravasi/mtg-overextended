@@ -222,10 +222,27 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
   .home-cover::before { height: 47%; }
 }
 
+.home-cover::before,
+.home-title {
+  filter: url("#cover-warm-light");
+}
+
 .home-title {
   position: relative;
   isolation: isolate;
   mask: url("/artwork/overextended-title-mask.svg") center / 100% 100% no-repeat;
+}
+
+/* Fit the existing cloud bank inside the painted O at every logo size. */
+.home-title-cloud {
+  position: absolute;
+  left: 12.4%;
+  top: 26.7%;
+  width: 9.8%;
+  height: 17%;
+  background: url("/artwork/overextended-cloud-bank.jpg") 96% center / cover no-repeat;
+  mask: radial-gradient(ellipse 50% 50%, #000 80%, transparent);
+  pointer-events: none;
 }
 
 .home-title::before,
@@ -237,12 +254,15 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 }
 
 .home-title::before {
-  /* Soften the top of the halo and the arc around the first e. */
+  /* Follow the halo and the sky along the Witness's back. */
   background:
     radial-gradient(ellipse 17% 10% at 60% 11%, #fff6e0b3 22%, transparent),
     radial-gradient(ellipse 19% 14% at 46% 19%, #fff6e0cc 24%, transparent),
     radial-gradient(ellipse 13% 13% at 37% 48%, #fff6e0e6 28%, transparent),
     radial-gradient(ellipse 12% 12% at 44% 60%, #fff6e0bf 20%, transparent),
+    radial-gradient(ellipse 11% 9% at 75% 49%, #fff6e09e 18%, transparent),
+    radial-gradient(ellipse 11% 12% at 82% 59%, #fff6e0d9 24%, transparent),
+    radial-gradient(ellipse 9% 14% at 87% 71%, #fff6e089 15%, transparent),
     radial-gradient(ellipse 29% 13% at 69.5% 89%, #fff3cf99 40%, transparent);
   mix-blend-mode: soft-light;
 }

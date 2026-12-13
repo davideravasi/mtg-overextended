@@ -31,6 +31,20 @@ function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <section id="top" className="relative overflow-hidden border-b border-border bg-background">
+        <svg aria-hidden="true" width="0" height="0" className="absolute">
+          <defs>
+            <filter id="cover-warm-light" colorInterpolationFilters="sRGB">
+              {/* Blend in cream where red is high and blue is low, sparing dark ink and foliage. */}
+              <feColorMatrix
+                values="0 0 0 0 1
+                        0 0 0 0 0.97
+                        0 0 0 0 0.85
+                        0.58 0 -0.19 0 -0.30"
+              />
+              <feComposite in2="SourceGraphic" operator="atop" />
+            </filter>
+          </defs>
+        </svg>
         <div className="mx-auto max-w-6xl px-5 pt-6 pb-14 sm:pb-16">
           <p className="mb-3 text-xs tracking-[0.4em] text-muted-foreground md:mb-0">TEMPEST · 1997 — EVENTIDE · 2008</p>
           <div className="home-cover grid items-center gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-8 lg:gap-12">
@@ -43,6 +57,7 @@ function Index() {
                 fetchPriority="high"
                 className="block h-auto w-full"
               />
+              <span className="home-title-cloud" aria-hidden="true" />
             </h1>
             <p className="min-w-0 max-w-2xl text-xl text-muted-foreground md:order-1 md:pb-12">
               An unofficial Magic: The Gathering format recreating the feeling of the classic Extended era — ten years of cards, one table.
