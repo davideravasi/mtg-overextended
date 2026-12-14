@@ -12,8 +12,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           "/cards",
           "/validator",
           "/faq",
-          // The first deck is already shown at /decks without a query string.
-          ...decks.slice(1).map((deck) => "/decks?deck=" + deckSlug(deck.name)),
+          ...decks.map((deck) => "/decks?deck=" + deckSlug(deck.name)),
         ];
         const xml = [
           '<?xml version="1.0" encoding="UTF-8"?>',

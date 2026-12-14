@@ -44,11 +44,11 @@ function CardRows({ list, sideboard = false }: { list: Deck["main"]; sideboard?:
   return (
     <section aria-label={sideboard ? "Sideboard" : "Main deck"} className="space-y-4">
       {sideboard ? (
-        <h3 className="border-t border-muted-foreground/30 pt-4 font-display text-lg text-primary">
+        <h2 className="border-t border-muted-foreground/30 pt-4 font-display text-lg text-primary">
           Sideboard {cardTotal(list)}
-        </h3>
+        </h2>
       ) : (
-        <h3 className="sr-only">Main deck {cardTotal(list)}</h3>
+        <h2 className="sr-only">Main deck {cardTotal(list)}</h2>
       )}
       {groupByCardType(list).map(({ type, entries }) => {
         entries.sort(([, a], [, b]) => {
@@ -57,9 +57,9 @@ function CardRows({ list, sideboard = false }: { list: Deck["main"]; sideboard?:
         });
         return (
           <div key={type}>
-            <h4 className="mb-1.5 font-bold text-muted-foreground">
+            <h3 className="mb-1.5 font-bold text-muted-foreground">
               {type} <span className="ml-1">{cardTotal(entries)}</span>
-            </h4>
+            </h3>
             <ul className="space-y-1">
               {entries.map(([quantity, name]) => (
                 <li key={name}>
