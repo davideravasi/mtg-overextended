@@ -32,6 +32,14 @@ describe("Overextended card pool", () => {
     expect([...deckCards].filter((name) => !available.has(name))).toEqual([]);
   });
 
+  it("shows Academy Rector with its Urza's Destiny printing", () => {
+    const [rector] = searchCards(cards, { q: "Academy Rector" });
+    expect(rector?.printing).toMatchObject({
+      set: "uds",
+      id: "4367bc78-0912-4abd-8edd-bc792558d01a",
+    });
+  });
+
   it("shows the first printing by default and restores it when the set is cleared", () => {
     const [card] = searchCards(cards, { q: "Counterspell", set: ["tmp"], rarity: ["common"] });
     expect(card!.printing).toMatchObject({ set: "tmp", rarity: "common", number: "57" });

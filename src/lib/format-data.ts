@@ -1,5 +1,5 @@
 export const bannedCards = [
-  "Academy Rector", "Aether Vial", "Ancient Tomb", "Brainstorm", "City of Traitors", "Dark Ritual", "Disciple of the Vault", "Dread Return", "Earthcraft", "Entomb", "Flash", "Frantic Search", "Gaea's Cradle", "Goblin Lackey",
+  "Aether Vial", "Ancient Tomb", "Brainstorm", "City of Traitors", "Dark Ritual", "Disciple of the Vault", "Dread Return", "Earthcraft", "Entomb", "Flash", "Frantic Search", "Gaea's Cradle", "Goblin Lackey",
   "Goblin Recruiter", "Grim Monolith", "Gush", "Hermit Druid", "Lotus Petal",
   "Memory Jar", "Mox Diamond", "Oath of Druids", "Parallax Tide", "Replenish", "Sensei's Divining Top", "Serra's Sanctum",
   "Skullclamp", "Survival of the Fittest", "Time Spiral", "Tinker",

@@ -37,6 +37,11 @@ describe("Decklist Validator", () => {
     }
     expect(check("60 Island\nSB: 1 Show and Tell").legal).toBe(true);
   });
+  it("allows up to four copies of Academy Rector across both boards", () => {
+    const main = "57 Plains\n3 Academy Rector";
+    expect(check(main + "\nSB: 1 Academy Rector").legal).toBe(true);
+    expect(check(main + "\nSB: 2 Academy Rector").legal).toBe(false);
+  });
   it("merges quantities across printings, sections and spelling variants", () => {
     expect(check("56 Island\n4x Counterspell (mh2) 12 [Counters]").legal).toBe(true);
     expect(check("56 Island\n4 Counterspell [7ED]\nSideboard [15]\n15 Island")).toMatchObject({

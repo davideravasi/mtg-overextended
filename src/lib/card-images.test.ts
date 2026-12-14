@@ -489,7 +489,6 @@ test("every decklist image uses its first printing or owner-approved artwork", (
 
 test("newly banned cards are listed and shown with their first paper printing", () => {
   const firstPrintings: Record<string, string> = {
-    "Academy Rector": "4367bc78-0912-4abd-8edd-bc792558d01a", // Urza's Destiny
     "Aether Vial": "741c479b-5e92-4837-9673-9bc72aa11d26", // Darksteel
     "Parallax Tide": "7fe593eb-df3c-43e5-97a6-418f91e87cb3", // Nemesis
   };
