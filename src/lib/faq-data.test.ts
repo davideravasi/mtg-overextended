@@ -1,15 +1,56 @@
 import { describe, expect, it } from "vitest";
-import { classicLegacyBannedPieces, classicLegacyLegalPieces, classicLegacyOutsidePool, faqSections, historicalExtendedBans } from "@/lib/faq-data";
+import { additionalBans, classicLegacyBannedPieces, classicLegacyLegalPieces, classicLegacyOutsidePool, faqSections, historicalExtendedBans } from "@/lib/faq-data";
 import { bannedCards } from "@/lib/format-data";
 
 describe("FAQ banlist claims", () => {
-  it("lists only cards that are on the Overextended banlist as historical Extended bans", () => {
+  it("splits the banlist into 24 historical Extended bans and 8 Overextended decisions", () => {
     expect(historicalExtendedBans).toHaveLength(24);
-    expect(historicalExtendedBans.filter((card) => !bannedCards.includes(card))).toEqual([]);
+    expect(additionalBans).toHaveLength(8);
+    expect([...historicalExtendedBans, ...additionalBans].sort()).toEqual([...bannedCards].sort());
+  });
+
+  it("distinguishes the Sanctum and Cradle bans from Extended’s fast mana bans", () => {
+    const item = faqSections.find((section) => section.id === "banlist")?.questions.find(
+      ({ question }) => question === "Why are Serra's Sanctum and Gaea's Cradle banned?",
+    );
+    expect(item).toBeDefined();
+    expect(additionalBans).toEqual(expect.arrayContaining(["Serra's Sanctum", "Gaea's Cradle"]));
+    const answer = JSON.stringify(item?.answer);
+    for (const card of ["Ancient Tomb", "Grim Monolith", "Tolarian Academy"]) {
+      expect(answer).toContain(card);
+      expect(historicalExtendedBans).toContain(card);
+    }
+  });
+
+  it("explains the Mox Diamond ban while Chrome Mox and Life from the Loam remain legal", () => {
+    const item = faqSections.find((section) => section.id === "banlist")?.questions.find(
+      ({ question }) => question === "Why is Mox Diamond banned?",
+    );
+    expect(item).toBeDefined();
+    expect(additionalBans).toContain("Mox Diamond");
+    const answer = JSON.stringify(item?.answer);
+    for (const card of ["Chrome Mox", "Life from the Loam"]) {
+      expect(answer).toContain(card);
+      expect(bannedCards).not.toContain(card);
+    }
+  });
+
+  it("describes Gush as an Overextended ban while Brainstorm and Daze remain legal", () => {
+    const item = faqSections.find((section) => section.id === "banlist")?.questions.find(
+      ({ question }) => question === "Why is Gush banned?",
+    );
+    expect(item).toBeDefined();
+    expect(additionalBans).toContain("Gush");
+    const answer = JSON.stringify(item?.answer);
+    for (const card of ["Brainstorm", "Daze", "Breeding Pool", "Steam Vents"]) {
+      expect(answer).toContain(card);
+      expect(bannedCards).not.toContain(card);
+    }
   });
 
   it("explains Parallax Wave's legality directly after the Parallax Tide ban", () => {
-    const questions = faqSections.find((section) => section.id === "banlist")?.questions.map((item) => item.question) ?? [];
+    const items = faqSections.find((section) => section.id === "banlist")?.questions ?? [];
+    const questions = items.map((item) => item.question);
     const tide = questions.indexOf("Why is Parallax Tide banned?");
     expect(tide).toBeGreaterThanOrEqual(0);
     expect(questions[tide + 1]).toBe("Why isn't Parallax Wave banned?");
@@ -17,6 +58,11 @@ describe("FAQ banlist claims", () => {
     expect(bannedCards).toEqual(expect.arrayContaining(["Parallax Tide", "Replenish", "Serra's Sanctum"]));
     expect(bannedCards).not.toContain("Parallax Wave");
     expect(bannedCards).not.toContain("Opalescence");
+    const answer = JSON.stringify(items[tide + 1]?.answer);
+    for (const card of ["Krosan Grip", "Pithing Needle"]) {
+      expect(answer).toContain(card);
+      expect(bannedCards).not.toContain(card);
+    }
   });
 
   it("keeps the Classic Legacy comparison consistent with the banlist", () => {

@@ -2,6 +2,12 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks } from "@/lib/format-data";
 
 const firstPrintingIds: Record<string, string> = {
+  "Forbid": "29df5ef7-d679-4543-bdb7-3984155c87e0", // EXO
+  "Gaea's Blessing": "ee83d511-57e0-40fb-a4db-62f6c2c39888", // WTH
+  "Hunting Pack": "8b0f5d29-5342-4591-bdc9-c2bc9289ed41", // SCG
+  "Krosan Verge": "bae25abc-22c2-436d-9e08-f123543a0911", // JUD
+  "Mirari's Wake": "b5ddad46-5e2e-43c9-8c91-7aca6ca23562", // JUD
+  "Stroke of Genius": "5e977755-8ea4-4a8b-90c4-dd175321e05d", // USG
   "Devastating Dreams": "9fffeed0-a5ea-47ac-a7a4-0cc3bb1d408a", // TOR
   "Forgotten Cave": "c5202668-a32c-4473-b272-e86264992576", // ONS
   "Hull Breach": "6907fa19-29ed-4319-8835-68f424c92831", // PLS
@@ -478,7 +484,7 @@ test("every decklist image uses its first printing or owner-approved artwork", (
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(427);
+  expect(deckCardNames).toHaveLength(434);
   for (const name of deckCardNames) {
     const id = selectedDeckPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();

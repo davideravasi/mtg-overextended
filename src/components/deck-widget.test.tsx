@@ -69,6 +69,7 @@ describe("deck navigation", () => {
       "Eternal Garden",
       "Landstill",
       "Merfolk",
+      "Mirari's Wake",
       "Mono Black",
       "Painter",
       "RUG Thresh",

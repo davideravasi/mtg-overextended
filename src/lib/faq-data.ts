@@ -1,3 +1,5 @@
+import { bannedCards } from "./format-data";
+
 export type FaqInline = string | { text: string; href: string };
 export type FaqBlock = { paragraph: FaqInline[] } | { list: string[]; compact?: boolean };
 export type FaqQuestion = { question: string; answer: string | FaqBlock[] };
@@ -9,6 +11,8 @@ export const historicalExtendedBans = [
   "Goblin Recruiter", "Grim Monolith", "Hermit Druid", "Lotus Petal", "Memory Jar", "Oath of Druids", "Replenish", "Sensei's Divining Top",
   "Skullclamp", "Survival of the Fittest", "Time Spiral", "Tinker", "Tolarian Academy", "Windfall", "Yawgmoth's Bargain", "Yawgmoth's Will",
 ];
+
+export const additionalBans = bannedCards.filter((card) => !historicalExtendedBans.includes(card));
 
 /** Overextended legality of the cards discussed in the Classic Legacy answer. */
 export const classicLegacyBannedPieces = ["Sensei's Divining Top", "Dread Return", "Aether Vial"];
@@ -87,9 +91,11 @@ export const faqSections: FaqSection[] = [
       {
         question: "How was the banlist created?",
         answer: [
-          { paragraph: ["The starting point was the official DCI Extended banlists from September 2005 and August 2008. Overextended retains the following historical bans."] },
+          { paragraph: [`Of the ${bannedCards.length} cards on our banlist, ${historicalExtendedBans.length} had already been banned by the DCI in Extended. Carrying these bans over from the 2005 and 2008 eras was the natural starting point for Overextended.`] },
           { list: historicalExtendedBans, compact: true },
-          { paragraph: ["The additional bans account for interactions between cards that spent little or no time together in Extended. They give testing a conservative starting point and can be revisited as the metagame develops."] },
+          { paragraph: [`The remaining ${additionalBans.length} bans were judgment calls we made for the combined card pool. We wanted to limit explosive starts, leave players time to disrupt combos, and keep otherwise distinct decks from adopting the same strategy.`] },
+          { list: additionalBans, compact: true },
+          { paragraph: ["We can revisit these additional bans as the metagame develops."] },
         ],
       },
       {
@@ -105,8 +111,41 @@ export const faqSections: FaqSection[] = [
         answer: "Repeated Top activations take time, often on both players’ turns. Tournament time was a central concern when Extended banned Top in 2008. Overextended keeps that ban, with the Counterbalance interaction giving another reason for caution.",
       },
       {
+        question: "Why are Serra's Sanctum and Gaea's Cradle banned?",
+        answer: [
+          { paragraph: ["Fast decks and explosive combo turns are part of what made Extended fun. We don’t want every game to feel like a midrange mirror, but we do want to limit how far decks can “cheat” on mana."] },
+          { paragraph: [
+            "Classic Extended set a precedent by ",
+            { text: "banning powerful mana sources", href: "https://hudecekpetr.cz/other/rulebooks/mtr-2005-09-20.pdf#page=6" },
+            " like Ancient Tomb, Grim Monolith and Tolarian Academy. We’ve applied the same principle to two more lands in Overextended.",
+          ] },
+          { paragraph: ["With four enchantments in play, Serra’s Sanctum taps for four white mana the turn you play it. With four creatures, Gaea’s Cradle does the same in green. A single land drop can put Enchantress or Elves several turns ahead on mana, and the spells they cast with it can make that same land produce even more next turn."] },
+        ],
+      },
+      {
         question: "Why are Chrome Mox and red rituals legal when Dark Ritual and Lotus Petal are banned?",
         answer: "Chrome Mox asks you to give up a nonartifact, nonland card to produce mana. Rite of Flame and Seething Song produce red mana and help keep historical Storm decks such as TEPS playable. Testing those decks will show how much these costs matter when a player can chain several rituals and tutors in one turn.",
+      },
+      {
+        question: "Why is Mox Diamond banned?",
+        answer: [
+          { paragraph: ["Mox Diamond taps for one mana of any color, regardless of which land you discard. To get mana from Chrome Mox, you have to exile a nonartifact, nonland card from your hand, and you’re limited to that card’s colors."] },
+          { paragraph: ["The difference matters most in Loam decks. On turn one, you could discard a land to Mox Diamond, sacrifice a fetchland for a Forest, then tap both the Forest and the Mox to cast Life from the Loam. You’d get both lands back immediately. We think that gives Loam decks too much acceleration and color fixing for too little cost."] },
+        ],
+      },
+      {
+        question: "Why is Gush banned?",
+        answer: [
+          { paragraph: [
+            "Gush and Brainstorm were legal together in Extended. Both ",
+            { text: "rotated out in October 2005", href: "https://hudecekpetr.cz/other/rulebooks/mtr-2005-09-20.pdf#page=6" },
+            " just as Ravnica introduced the first shocklands. By then, Gush was ",
+            { text: "already banned in Legacy", href: "https://hudecekpetr.cz/other/rulebooks/mtr-2005-09-20.pdf#page=8" },
+            ".",
+          ] },
+          { paragraph: ["In Overextended, shocklands make it easy for multicolor decks to play enough Islands for Gush. Take Breeding Pool and Steam Vents. Both count as Islands, so you could tap them for mana, return them to your hand to cast Gush and draw two cards. You could then spend one blue mana on Brainstorm, put both lands on top of your library and shuffle them away with a fetchland."] },
+          { paragraph: ["We think Brainstorm and Daze already give blue decks enough of an edge without adding free card draw to the mix."] },
+        ],
       },
       {
         question: "Isn't Vampiric Tutor too powerful?",
@@ -114,11 +153,22 @@ export const faqSections: FaqSection[] = [
       },
       {
         question: "Why is Parallax Tide banned?",
-        answer: "Premodern showed how Parallax Tide can exile up to five lands permanently. Stifle can counter the trigger that returns them. Another route is to remove Tide while its exile abilities are still on the stack. The return trigger resolves first, then the lands are exiled. Overextended adopted the ban from the outset.",
+        answer: [
+          { paragraph: ["Parallax Tide can exile up to five lands permanently. Stifle can counter the trigger that would return them. You can also use Chain of Vapor to return Tide to your hand while its exile abilities are still on the stack. That way, the return trigger resolves before the lands leave the battlefield."] },
+          { paragraph: [
+            "Stifle and Chain of Vapor are useful on their own, so decks with very different game plans can easily adopt the same combo. In Premodern, blue-white Tide Control ",
+            { text: "largely replaced traditional Landstill", href: "https://premodernmagic.com/blog/ban-list-update-2026/" },
+            ". We banned Tide from the outset to avoid homogenizing blue control decks in Overextended.",
+          ] },
+        ],
       },
       {
         question: "Why isn't Parallax Wave banned?",
-        answer: "Parallax Wave raises many of the same concerns as Parallax Tide. With Replenish and Serra’s Sanctum banned, we expect the combo with Opalescence to be harder to assemble and far less common. White has few cheap, unconditional answers to creatures in Overextended, so we think it’s worth keeping a powerful removal spell like Wave legal.",
+        answer: [
+          { paragraph: ["Parallax Wave can exile creatures permanently with Opalescence. With Replenish and Serra’s Sanctum banned, we expect that combo to be harder to assemble and less common."] },
+          { paragraph: ["Overextended also gives players two answers unavailable in Premodern. Naming Parallax Wave with Pithing Needle shuts off its exile ability. If Wave targets itself, you can destroy Opalescence with Krosan Grip. Split second prevents another activation in response, and once Wave stops being a creature, it can no longer exile itself."] },
+          { paragraph: ["White has few cheap, unconditional answers to creatures in Overextended, so we think it’s worth keeping a powerful removal spell like Wave legal."] },
+        ],
       },
       {
         question: "Is the metagame already established?",

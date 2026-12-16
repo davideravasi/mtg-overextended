@@ -1,4 +1,4 @@
-import { decks, deckSlug, findDeckBySlug, cardTypes, legalSets, bannedCards } from "@/lib/format-data";
+import { decks, deckSlug, findDeckBySlug, cardTypes, legalSets, cardPoolSets, bannedCards } from "@/lib/format-data";
 
 test("the legal pool is Tempest through Eventide with no Judge promo sets", () => {
   expect(legalSets.map((block) => block.block)).not.toContain("Extras");
@@ -6,6 +6,15 @@ test("the legal pool is Tempest through Eventide with no Judge promo sets", () =
   expect(sets.filter((set) => /judge/i.test(set.name))).toEqual([]);
   expect(sets[0]?.name).toBe("Tempest");
   expect(sets.map((set) => set.name)).toContain("Eventide");
+});
+
+test("Time Spiral Timeshifted has its own legal set link and appears once in the card pool", () => {
+  const block = legalSets.find((group) => group.block === "Time Spiral block")!;
+  expect(block.sets.slice(0, 2)).toEqual([
+    { name: "Time Spiral", code: "tsp" },
+    { name: "Time Spiral Timeshifted", code: "tsp", scryfallCode: "tsb" },
+  ]);
+  expect(cardPoolSets.filter((set) => set.code === "tsb")).toHaveLength(1);
 });
 
 test("no example deck plays a card that was only legal through the Judge promo sets", () => {
@@ -32,7 +41,7 @@ test("deck slugs are URL-friendly and resolve back to their deck", () => {
 });
 
 test("example decks contain the owner-supplied lists", () => {
-  expect(decks.map((deck) => deck.name)).toEqual(["Affinity", "Aggro Loam", "Aluren", "Burn", "Dark Goblin", "Domain Zoo", "Doran Junk", "Dragon Stompy", "Dredge", "Elves!", "Enduring Ideal", "Eternal Garden", "Faeries", "Heartbeat", "Landstill", "Martyr Proc", "Merfolk", "Mono Black", "Painter", "Psychatog", "Rock", "RUG Thresh", "Scepter Chant", "Solitary", "Sunburst Gifts", "Swans Combo", "TEPS", "UG Madness", "Welder Midrange", "xLevel Blue"]);
+  expect(decks.map((deck) => deck.name)).toEqual(["Affinity", "Aggro Loam", "Aluren", "Burn", "Dark Goblin", "Domain Zoo", "Doran Junk", "Dragon Stompy", "Dredge", "Elves!", "Enduring Ideal", "Eternal Garden", "Faeries", "Heartbeat", "Landstill", "Martyr Proc", "Merfolk", "Mirari's Wake", "Mono Black", "Painter", "Psychatog", "Rock", "RUG Thresh", "Scepter Chant", "Solitary", "Sunburst Gifts", "Swans Combo", "TEPS", "UG Madness", "Welder Midrange", "xLevel Blue"]);
 });
 
 test("Eternal Garden preserves the approved main deck without Maze of Ith", () => {
@@ -711,4 +720,23 @@ test("Dragon Stompy replaces the banned lands with Crystal Vein and Gemstone Cav
   expect(deck.main.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(60);
   expect(deck.side.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(15);
   for (const [, name] of [...deck.main, ...deck.side]) expect(bannedCards).not.toContain(name);
+});
+
+test("Mirari's Wake keeps the Verge mana base, Intuition piles and Cunning Wish targets", () => {
+  const deck = findDeckBySlug("miraris-wake")!;
+  expect(deck.category).toBe("brew");
+  expect(deck.cover).toBe("Mirari's Wake");
+  expect(deck.main).toContainEqual([4, "Krosan Verge"]);
+  expect(deck.main).toContainEqual([4, "Mana Leak"]);
+  expect(deck.main).toContainEqual([2, "Intuition"]);
+  expect(deck.main).toContainEqual([4, "Accumulated Knowledge"]);
+  expect(deck.main).toContainEqual([3, "Moment's Peace"]);
+  expect(deck.main).toContainEqual([1, "Engineered Explosives"]);
+  expect(deck.main).toContainEqual([2, "Cunning Wish"]);
+  expect(deck.side.filter(([, name]) => cardTypes[name] === "Instants")).toEqual([
+    [1, "Hunting Pack"], [1, "Stroke of Genius"], [1, "Forbid"], [1, "Stifle"],
+    [1, "Krosan Grip"], [1, "Echoing Truth"], [1, "Pulse of the Fields"],
+  ]);
+  expect(deck.main.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(60);
+  expect(deck.side.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(15);
 });
