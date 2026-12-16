@@ -71,6 +71,7 @@ describe("deck navigation", () => {
       "Merfolk",
       "Mirari's Wake",
       "Mono Black",
+      "MUD",
       "Painter",
       "RUG Thresh",
       "Solitary",

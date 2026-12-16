@@ -41,7 +41,7 @@ test("deck slugs are URL-friendly and resolve back to their deck", () => {
 });
 
 test("example decks contain the owner-supplied lists", () => {
-  expect(decks.map((deck) => deck.name)).toEqual(["Affinity", "Aggro Loam", "Aluren", "Burn", "Dark Goblin", "Domain Zoo", "Doran Junk", "Dragon Stompy", "Dredge", "Elves!", "Enduring Ideal", "Eternal Garden", "Faeries", "Heartbeat", "Landstill", "Martyr Proc", "Merfolk", "Mirari's Wake", "Mono Black", "Painter", "Psychatog", "Rock", "RUG Thresh", "Scepter Chant", "Solitary", "Sunburst Gifts", "Swans Combo", "TEPS", "UG Madness", "Welder Midrange", "xLevel Blue"]);
+  expect(decks.map((deck) => deck.name)).toEqual(["Affinity", "Aggro Loam", "Aluren", "Burn", "Dark Goblin", "Domain Zoo", "Doran Junk", "Dragon Stompy", "Dredge", "Elves!", "Enduring Ideal", "Eternal Garden", "Faeries", "Heartbeat", "Landstill", "Martyr Proc", "Merfolk", "Mirari's Wake", "Mono Black", "MUD", "Painter", "Psychatog", "Rock", "RUG Thresh", "Scepter Chant", "Solitary", "Sunburst Gifts", "Swans Combo", "TEPS", "UG Madness", "Welder Midrange", "xLevel Blue"]);
 });
 
 test("Eternal Garden preserves the approved main deck without Maze of Ith", () => {
@@ -737,6 +737,18 @@ test("Mirari's Wake keeps the Verge mana base, Intuition piles and Cunning Wish 
     [1, "Hunting Pack"], [1, "Stroke of Genius"], [1, "Forbid"], [1, "Stifle"],
     [1, "Krosan Grip"], [1, "Echoing Truth"], [1, "Pulse of the Fields"],
   ]);
+  expect(deck.main.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(60);
+  expect(deck.side.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(15);
+});
+
+test("MUD pairs Metalworker with Staff and splits Trinisphere across both boards", () => {
+  const deck = findDeckBySlug("mud")!;
+  expect(deck).toMatchObject({ category: "brew", archetype: "Prison/Combo", colors: "U", cover: "Metalworker" });
+  expect(deck.main).toEqual(expect.arrayContaining([
+    [4, "Metalworker"], [3, "Staff of Domination"], [4, "Fabricate"], [1, "Goblin Cannon"],
+    [4, "Saprazzan Skerry"], [4, "Crystal Vein"], [3, "Trinisphere"],
+  ]));
+  expect(deck.side).toContainEqual([1, "Trinisphere"]);
   expect(deck.main.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(60);
   expect(deck.side.reduce((sum, [quantity]) => sum + quantity, 0)).toBe(15);
 });

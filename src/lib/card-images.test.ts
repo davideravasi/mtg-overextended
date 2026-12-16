@@ -2,6 +2,18 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, decks } from "@/lib/format-data";
 
 const firstPrintingIds: Record<string, string> = {
+  "Defense Grid": "5c2592c9-7e64-40c1-a9cb-c0994094a1e0", // ULG
+  "Duplicant": "d48a96f2-738f-433f-bfae-fbf378832a3b", // MRD
+  "Fabricate": "a742e23c-1991-4dce-b670-dea92a1cf4ec", // MRD
+  "Goblin Cannon": "b023c0cd-7046-418b-ad31-5c91c6930d45", // 5DN
+  "Metalworker": "2050d414-71c7-4c42-a1ff-4c04068ba7f2", // UDS
+  "Mind Stone": "162e81d3-6cd4-4cb8-8ed8-cfbd8d34ca71", // WTH
+  "Propaganda": "f67dde4d-3df1-480d-a8b8-ab22c768bb12", // TMP
+  "Saprazzan Skerry": "006871fd-2641-42cb-a2ac-a33d05fc5a35", // MMQ
+  "Staff of Domination": "7980fc3b-71d5-427d-bd42-087256fd2059", // 5DN
+  "Thousand-Year Elixir": "18743fd4-2a15-40a2-ac90-e3f0fef07e37", // LRW
+  "Triskelion": "a79c99e1-722a-44b6-8fa3-2be3f0c193d8", // ATQ
+  "Worn Powerstone": "2224d7ef-2e2f-47dd-a4a0-e36b3170b124", // USG
   "Forbid": "29df5ef7-d679-4543-bdb7-3984155c87e0", // EXO
   "Gaea's Blessing": "ee83d511-57e0-40fb-a4db-62f6c2c39888", // WTH
   "Hunting Pack": "8b0f5d29-5342-4591-bdc9-c2bc9289ed41", // SCG
@@ -484,7 +496,7 @@ test("every decklist image uses its first printing or owner-approved artwork", (
     ...new Set(decks.flatMap((deck) => [...deck.main, ...deck.side].map(([, name]) => name))),
   ].sort();
 
-  expect(deckCardNames).toHaveLength(434);
+  expect(deckCardNames).toHaveLength(446);
   for (const name of deckCardNames) {
     const id = selectedDeckPrintingIds[name];
     expect(id, `${name} needs a first-printing ID`).toBeDefined();
