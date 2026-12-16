@@ -408,6 +408,7 @@ const firstPrintingIds: Record<string, string> = {
   "Krosan Grip": "59b524bb-5a18-4dda-9c45-26ce9ff0f0c1", // TSP
   "Ray of Revelation": "6d762c8c-6172-4dc0-8fcc-d0f6dd8ca013", // JUD
   "Accumulated Knowledge": "ab061406-38f4-40e7-a9ea-e3cbcaabc127",
+  Brainstorm: "8d42d7aa-7f53-4cfc-842a-086aab2448d1", // ICE
   "Arcbound Ravager": "72c1a731-7854-42b1-8719-ac3c2a269c1f",
   Atog: "2249fc40-4412-48fd-800a-7ea3678aee3f",
   "Blinkmoth Nexus": "bf51c665-7823-4d6a-b1da-8c2d93dae10b",
@@ -550,12 +551,6 @@ test("banned Disciple of the Vault uses its Mirrodin first printing and matching
   expect(bannedCards.filter((name) => name === "Disciple of the Vault")).toHaveLength(1);
   expect(cardImages["Disciple of the Vault"]).toBe("https://cards.scryfall.io/normal/front/6/4/644359dc-3c4c-4291-876d-7390dc466877.jpg");
   expect(cardLink("Disciple of the Vault")).toBe("https://scryfall.com/card/644359dc-3c4c-4291-876d-7390dc466877");
-});
-
-test("banned Brainstorm uses the selected Mercadian Masques art and matching link", () => {
-  expect(bannedCards).toContain("Brainstorm");
-  expect(cardImages["Brainstorm"]).toBe("https://cards.scryfall.io/normal/front/9/f/9ff71d13-c4b7-4125-ab10-db4abbb7a074.jpg");
-  expect(cardLink("Brainstorm")).toBe("https://scryfall.com/card/9ff71d13-c4b7-4125-ab10-db4abbb7a074");
 });
 
 test("banned City of Traitors and Dread Return use their first printings and matching links", () => {

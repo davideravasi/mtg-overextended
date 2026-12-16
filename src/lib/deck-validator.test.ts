@@ -42,6 +42,13 @@ describe("Decklist Validator", () => {
     expect(check(main + "\nSB: 1 Academy Rector").legal).toBe(true);
     expect(check(main + "\nSB: 2 Academy Rector").legal).toBe(false);
   });
+  it("counts all printings of Brainstorm toward the same four-copy limit", () => {
+    const main = "57 Island\n3 Brainstorm (ICE) 61";
+    expect(check(main + "\nSB: 1 Brainstorm (MMQ) 61").legal).toBe(true);
+    const extra = check(main + "\nSB: 2 Brainstorm (MMQ) 61");
+    expect(extra.legal).toBe(false);
+    expect(extra.issues[0]?.detail).toContain("3 main + 2 sideboard");
+  });
   it("merges quantities across printings, sections and spelling variants", () => {
     expect(check("56 Island\n4x Counterspell (mh2) 12 [Counters]").legal).toBe(true);
     expect(check("56 Island\n4 Counterspell [7ED]\nSideboard [15]\n15 Island")).toMatchObject({
@@ -64,7 +71,7 @@ describe("Decklist Validator", () => {
   });
   it("recognizes Arena, MTGO and typed lists, headers, comments and ignored boards", () => {
     const report = check(
-      "Name My list\r\nDeck\r\nLands (56)\r\n56 Island\r\n\r\nInstants (4)\r\n4x Fire // Ice (APC) 128\r\n\r\n// Sideboard\r\n2 Annul # counter\r\nMaybeboard\r\n4 Brainstorm",
+      "Name My list\r\nDeck\r\nLands (56)\r\n56 Island\r\n\r\nInstants (4)\r\n4x Fire // Ice (APC) 128\r\n\r\n// Sideboard\r\n2 Annul # counter\r\nMaybeboard\r\n4 Frantic Search",
     );
     expect(report).toMatchObject({ main: 60, side: 2, legal: true });
     expect(check("56 Island\n4 Fire/Ice\n\n3 Annul\n2 Daze")).toMatchObject({

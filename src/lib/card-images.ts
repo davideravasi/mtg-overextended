@@ -411,7 +411,7 @@ const cardPrintingIds: Record<string, string> = {
   "Academy Rector": "4367bc78-0912-4abd-8edd-bc792558d01a",
   "Aether Vial": "741c479b-5e92-4837-9673-9bc72aa11d26",
   "Ancient Tomb": "30e401e3-282b-4524-87e1-c6cd50cd6d00",
-  "Brainstorm": "9ff71d13-c4b7-4125-ab10-db4abbb7a074", // MMQ (selected banlist art)
+  Brainstorm: "8d42d7aa-7f53-4cfc-842a-086aab2448d1", // ICE
   "Arcbound Ravager": "72c1a731-7854-42b1-8719-ac3c2a269c1f",
   "Atog": "2249fc40-4412-48fd-800a-7ea3678aee3f",
   "Blinkmoth Nexus": "bf51c665-7823-4d6a-b1da-8c2d93dae10b",

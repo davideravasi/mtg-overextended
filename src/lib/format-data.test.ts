@@ -13,13 +13,14 @@ test("no example deck plays a card that was only legal through the Judge promo s
   for (const name of ["Lightning Bolt", "Regrowth", "Mishra's Factory", "Maze of Ith"]) expect(played.has(name), name).toBe(false);
 });
 
-test("the banlist keeps Parallax Tide banned and excludes Academy Rector, Show and Tell, Simian Spirit Guide and Sol Ring", () => {
+test("the banlist has 32 cards and keeps Parallax Tide banned", () => {
   expect(bannedCards).toContain("Parallax Tide");
   expect(bannedCards).not.toContain("Academy Rector");
+  expect(bannedCards).not.toContain("Brainstorm");
   expect(bannedCards).not.toContain("Show and Tell");
   expect(bannedCards).not.toContain("Simian Spirit Guide");
   expect(bannedCards).not.toContain("Sol Ring");
-  expect(bannedCards).toHaveLength(33);
+  expect(bannedCards).toHaveLength(32);
 });
 
 test("deck slugs are URL-friendly and resolve back to their deck", () => {
@@ -113,7 +114,29 @@ test("Merfolk replaces one Stifle and Riptide Pilferer with two Jittes", () => {
 
 test("Painter preserves the supplied 60-card main deck and cover", () => {
   const deck = findDeckBySlug("painter");
-  expect(deck?.main).toEqual([[3, "Painter's Servant"], [4, "Trinket Mage"], [2, "Engineered Explosives"], [2, "Grindstone"], [1, "Tormod's Crypt"], [3, "Vedalken Shackles"], [4, "Accumulated Knowledge"], [4, "Counterspell"], [2, "Thwart"], [3, "Muddle the Mixture"], [3, "Repeal"], [2, "Spell Snare"], [1, "Cryptic Command"], [3, "Jace Beleren"], [1, "Academy Ruins"], [12, "Island"], [3, "Flooded Strand"], [3, "Polluted Delta"], [1, "Seat of the Synod"], [2, "Breeding Pool"], [1, "Steam Vents"]]);
+  expect(deck?.main).toEqual([
+    [3, "Painter's Servant"],
+    [4, "Trinket Mage"],
+    [2, "Engineered Explosives"],
+    [2, "Grindstone"],
+    [1, "Tormod's Crypt"],
+    [3, "Vedalken Shackles"],
+    [4, "Brainstorm"],
+    [4, "Counterspell"],
+    [2, "Thwart"],
+    [3, "Muddle the Mixture"],
+    [3, "Repeal"],
+    [2, "Spell Snare"],
+    [1, "Cryptic Command"],
+    [3, "Jace Beleren"],
+    [1, "Academy Ruins"],
+    [12, "Island"],
+    [3, "Flooded Strand"],
+    [3, "Polluted Delta"],
+    [1, "Seat of the Synod"],
+    [2, "Breeding Pool"],
+    [1, "Steam Vents"],
+  ]);
   expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
   expect(deck?.cover).toBe("Painter's Servant");
 });
@@ -129,6 +152,7 @@ test("Painter cards have their correct visual grouping", () => {
   expect(cardTypes["Trinket Mage"]).toBe("Creatures");
   expect(cardTypes["Grindstone"]).toBe("Artifacts");
   expect(cardTypes["Vedalken Shackles"]).toBe("Artifacts");
+  expect(cardTypes["Brainstorm"]).toBe("Instants");
   expect(cardTypes["Muddle the Mixture"]).toBe("Instants");
   expect(cardTypes["Repeal"]).toBe("Instants");
   expect(cardTypes["Spell Snare"]).toBe("Instants");
@@ -140,14 +164,6 @@ test("Painter cards have their correct visual grouping", () => {
   expect(cardTypes["Firespout"]).toBe("Sorceries");
   expect(cardTypes["Threads of Disloyalty"]).toBe("Enchantments");
   expect(cardTypes["Meekstone"]).toBe("Artifacts");
-});
-
-
-test("Painter replaces its four banned Brainstorms with Accumulated Knowledge", () => {
-  const deck = findDeckBySlug("painter");
-  expect(deck?.main.find(([, name]) => name === "Accumulated Knowledge")).toEqual([4, "Accumulated Knowledge"]);
-  expect(deck?.main.some(([, name]) => name === "Brainstorm")).toBe(false);
-  expect(cardTypes["Accumulated Knowledge"]).toBe("Instants");
 });
 
 
@@ -316,7 +332,26 @@ test("Dark Goblin cards use their correct types", () => {
 
 test("RUG Thresh has the owner-approved 60-card main deck and Nimble Mongoose cover", () => {
   const deck = findDeckBySlug("rug-thresh");
-  expect(deck?.main).toEqual([[1, "Vendilion Clique"], [4, "Nimble Mongoose"], [4, "Tarmogoyf"], [1, "Dead // Gone"], [4, "Opt"], [4, "Daze"], [4, "Fire // Ice"], [4, "Counterspell"], [4, "Incinerate"], [4, "Spell Snare"], [4, "Stifle"], [4, "Ponder"], [3, "Flooded Strand"], [1, "Wooded Foothills"], [2, "Polluted Delta"], [4, "Breeding Pool"], [4, "Steam Vents"], [4, "Wasteland"]]);
+  expect(deck?.main).toEqual([
+    [1, "Vendilion Clique"],
+    [4, "Nimble Mongoose"],
+    [4, "Tarmogoyf"],
+    [1, "Dead // Gone"],
+    [4, "Brainstorm"],
+    [4, "Daze"],
+    [4, "Fire // Ice"],
+    [4, "Counterspell"],
+    [4, "Incinerate"],
+    [4, "Spell Snare"],
+    [4, "Stifle"],
+    [4, "Ponder"],
+    [3, "Flooded Strand"],
+    [1, "Wooded Foothills"],
+    [2, "Polluted Delta"],
+    [4, "Breeding Pool"],
+    [4, "Steam Vents"],
+    [4, "Wasteland"],
+  ]);
   expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
   expect(deck?.cover).toBe("Nimble Mongoose");
   expect(findDeckBySlug("rug-tresh")?.name).toBe("RUG Thresh");
@@ -343,7 +378,16 @@ test("RUG Thresh avoids banned and out-of-pool cards and respects the four-copy 
 
 test("RUG Thresh cards use their correct types", () => {
   for (const name of ["Vendilion Clique", "Nimble Mongoose", "Tarmogoyf"]) expect(cardTypes[name], name).toBe("Creatures");
-  for (const name of ["Dead // Gone", "Opt", "Fire // Ice", "Submerge", "Guttural Response", "Incinerate", "Counterspell"]) expect(cardTypes[name], name).toBe("Instants");
+  for (const name of [
+    "Dead // Gone",
+    "Brainstorm",
+    "Fire // Ice",
+    "Submerge",
+    "Guttural Response",
+    "Incinerate",
+    "Counterspell",
+  ])
+    expect(cardTypes[name], name).toBe("Instants");
   for (const name of ["Ponder", "Pyroclasm"]) expect(cardTypes[name], name).toBe("Sorceries");
   for (const name of ["Breeding Pool", "Steam Vents", "Wasteland"]) expect(cardTypes[name], name).toBe("Lands");
 });
@@ -351,7 +395,32 @@ test("RUG Thresh cards use their correct types", () => {
 
 test("Landstill preserves the approved 60-card main deck with an additional Island", () => {
   const deck = findDeckBySlug("landstill");
-  expect(deck?.main).toEqual([[2, "Eternal Dragon"], [3, "Engineered Explosives"], [1, "Oblivion Stone"], [4, "Ponder"], [4, "Counterspell"], [2, "Mana Leak"], [2, "Spell Snare"], [2, "Cunning Wish"], [2, "Fact or Fiction"], [2, "Innocent Blood"], [2, "Porphyry Nodes"], [3, "Decree of Justice"], [2, "Wrath of God"], [2, "Humility"], [4, "Standstill"], [1, "Academy Ruins"], [4, "Flooded Strand"], [4, "Island"], [4, "Faerie Conclave"], [2, "Plains"], [2, "Polluted Delta"], [1, "Godless Shrine"], [4, "Hallowed Fountain"], [1, "Watery Grave"]]);
+  expect(deck?.main).toEqual([
+    [2, "Eternal Dragon"],
+    [3, "Engineered Explosives"],
+    [1, "Oblivion Stone"],
+    [4, "Brainstorm"],
+    [4, "Counterspell"],
+    [2, "Mana Leak"],
+    [2, "Spell Snare"],
+    [2, "Cunning Wish"],
+    [2, "Fact or Fiction"],
+    [2, "Innocent Blood"],
+    [2, "Porphyry Nodes"],
+    [3, "Decree of Justice"],
+    [2, "Wrath of God"],
+    [2, "Humility"],
+    [4, "Standstill"],
+    [1, "Academy Ruins"],
+    [4, "Flooded Strand"],
+    [4, "Island"],
+    [4, "Faerie Conclave"],
+    [2, "Plains"],
+    [2, "Polluted Delta"],
+    [1, "Godless Shrine"],
+    [4, "Hallowed Fountain"],
+    [1, "Watery Grave"],
+  ]);
   expect(deck?.main.reduce((total, [quantity]) => total + quantity, 0)).toBe(60);
   expect(deck?.main.find(([, name]) => name === "Island")).toEqual([4, "Island"]);
   expect(deck?.main.filter(([, name]) => cardTypes[name] === "Lands").reduce((total, [quantity]) => total + quantity, 0)).toBe(23);
@@ -376,7 +445,8 @@ test("Landstill cards have correct types and respect the combined four-copy limi
   }
   for (const [name, quantity] of Object.entries(counts)) expect(quantity, name).toBeLessThanOrEqual(4);
   for (const name of ["Innocent Blood", "Decree of Justice", "Wrath of God"]) expect(cardTypes[name]).toBe("Sorceries");
-  for (const name of ["Pulse of the Fields", "Return to Dust", "Slaughter Pact"]) expect(cardTypes[name]).toBe("Instants");
+  for (const name of ["Brainstorm", "Pulse of the Fields", "Return to Dust", "Slaughter Pact"])
+    expect(cardTypes[name]).toBe("Instants");
   expect(cardTypes["Faerie Conclave"]).toBe("Lands");
   expect(cardTypes["Oblivion Stone"]).toBe("Artifacts");
   expect(cardTypes["Humility"]).toBe("Enchantments");

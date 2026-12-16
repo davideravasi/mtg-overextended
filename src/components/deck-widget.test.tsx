@@ -20,6 +20,15 @@ afterEach(() => {
 });
 
 describe("mobile visual decklist", () => {
+  it("shows Brainstorm as a one-mana instant in the updated Landstill list", () => {
+    vi.stubGlobal("innerWidth", 390);
+    render(<DeckWidget deck={findDeckBySlug("landstill")!} />);
+
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Brainstorm" } });
+    expect(screen.getByRole("heading", { name: "Instants 4" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "4 Brainstorm {U}" })).toBeVisible();
+  });
+
   it("shows one row per card and searches both sections of the selected deck", () => {
     vi.stubGlobal("innerWidth", 390);
     const { rerender } = render(<DeckWidget deck={findDeckBySlug("welder-midrange")!} />);

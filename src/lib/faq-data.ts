@@ -97,10 +97,6 @@ export const faqSections: FaqSection[] = [
         answer: "Yes, deliberately so. Some of these cards could break the format. Others could be so efficient that nearly every deck in their color would start with four copies, leaving less room to try something different. We’d rather start cautiously and unban cards later, once we’ve seen how the format plays.",
       },
       {
-        question: "Why is Brainstorm banned?",
-        answer: "Onslaught fetchlands let you shuffle away the cards you put back with Brainstorm. With Ravnica shocklands supporting several colors, that interaction could make four Brainstorms the starting point for most blue decks. The ban leaves room for Ponder, Opt and other choices. Testing may change that assessment.",
-      },
-      {
         question: "Why ban Dread Return without banning Dredge enablers?",
         answer: "Banning Dread Return takes away Dredge’s explosive reanimation finish. Golgari Grave-Troll and Stinkweed Imp still fill the graveyard, and Bridge from Below turns creatures sacrificed to Cabal Therapy into Zombies. How strong that plan is, especially before sideboarding, remains an open question.",
       },
@@ -152,7 +148,8 @@ export const faqSections: FaqSection[] = [
       },
       {
         question: "How is this different from Legacy?",
-        answer: "Legacy grows with new releases. Overextended’s pool ends at Eventide, so later Commander and Modern Horizons cards never enter it. Original dual lands and Force of Will fall outside the pool, and Brainstorm is banned. Even familiar archetypes play differently when you build their mana bases around shocklands and choose from a different set of counters and removal.",
+        answer:
+          "Legacy grows with new releases. Overextended’s pool ends at Eventide, so later Commander and Modern Horizons cards never enter it. Original dual lands and Force of Will fall outside the pool. Even familiar archetypes play differently when you build their mana bases around shocklands and choose from a different set of counters and removal.",
       },
       {
         question: "Why not just play Classic Legacy?",

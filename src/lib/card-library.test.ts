@@ -40,6 +40,17 @@ describe("Overextended card pool", () => {
     });
   });
 
+  it("shows Brainstorm's Ice Age printing and its qualifying Mercadian Masques reprint", () => {
+    const [card] = searchCards(cards, { q: "Brainstorm" });
+    expect(card?.printing.set).toBe("ice");
+    expect(card?.sets).toHaveProperty("mmq");
+    const [reprint] = searchCards(cards, { q: "Brainstorm", set: ["mmq"] });
+    expect(reprint?.printing).toMatchObject({
+      set: "mmq",
+      id: "9ff71d13-c4b7-4125-ab10-db4abbb7a074",
+    });
+  });
+
   it("shows the first printing by default and restores it when the set is cleared", () => {
     const [card] = searchCards(cards, { q: "Counterspell", set: ["tmp"], rarity: ["common"] });
     expect(card!.printing).toMatchObject({ set: "tmp", rarity: "common", number: "57" });

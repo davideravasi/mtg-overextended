@@ -25,6 +25,7 @@ export const cardMana: Record<string, { value: number; symbols: string[] }> = {
   Boil: { value: 4, symbols: ["3", "R"] },
   Boomerang: { value: 2, symbols: ["U", "U"] },
   "Brain Freeze": { value: 2, symbols: ["1", "U"] },
+  Brainstorm: { value: 1, symbols: ["U"] },
   Breakthrough: { value: 1, symbols: ["X", "U"] },
   "Bridge from Below": { value: 3, symbols: ["B", "B", "B"] },
   "Burning Wish": { value: 2, symbols: ["1", "R"] },
