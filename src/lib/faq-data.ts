@@ -13,6 +13,7 @@ export const historicalExtendedBans = [
 ];
 
 export const additionalBans = bannedCards.filter((card) => !historicalExtendedBans.includes(card));
+export const extendedBanExceptions = ["Dream Halls", "Metalworker", "Mind Over Matter"];
 
 /** Overextended legality of the cards discussed in the Classic Legacy answer. */
 export const classicLegacyBannedPieces = ["Sensei's Divining Top", "Dread Return", "Aether Vial"];
@@ -96,6 +97,19 @@ export const faqSections: FaqSection[] = [
           { paragraph: [`The remaining ${additionalBans.length} bans were judgment calls we made for the combined card pool. We wanted to limit explosive starts, leave players time to disrupt combos, and keep otherwise distinct decks from adopting the same strategy.`] },
           { list: additionalBans, compact: true },
           { paragraph: ["We can revisit these additional bans as the metagame develops."] },
+        ],
+      },
+      {
+        question: "Why are Dream Halls, Metalworker and Mind Over Matter legal if Extended banned them?",
+        answer: [
+          { paragraph: [
+            "All three were on the ",
+            { text: "September 2005 Extended banlist", href: "https://hudecekpetr.cz/other/rulebooks/mtr-2005-09-20.pdf#page=6" },
+            ". We kept them legal because we think our other bans make it harder to win quickly with them.",
+          ] },
+          { paragraph: ["Show and Tell can put Dream Halls into play early. With Time Spiral and Windfall banned, though, it’s harder to keep your hand full as you chain spells. Both players can use Dream Halls, so even a tapped-out opponent can discard a blue card to cast Counterspell on your next spell."] },
+          { paragraph: ["Metalworker can produce unlimited mana with Staff of Domination and three artifact cards in hand. Banning Ancient Tomb, City of Traitors and Grim Monolith makes it harder to cast Metalworker early, and opponents usually have a turn to remove it before it can tap for mana."] },
+          { paragraph: ["Mind Over Matter once turned spare cards into huge amounts of mana by untapping Tolarian Academy, which is banned here. You can still tap Arcanis the Omnipotent to draw three cards, discard one to untap him and repeat. That combo takes two six-mana permanents and is vulnerable to creature removal."] },
         ],
       },
       {

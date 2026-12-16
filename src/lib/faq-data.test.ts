@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { additionalBans, classicLegacyBannedPieces, classicLegacyLegalPieces, classicLegacyOutsidePool, faqSections, historicalExtendedBans } from "@/lib/faq-data";
+import { additionalBans, classicLegacyBannedPieces, classicLegacyLegalPieces, classicLegacyOutsidePool, extendedBanExceptions, faqSections, historicalExtendedBans } from "@/lib/faq-data";
 import { bannedCards } from "@/lib/format-data";
 
 describe("FAQ banlist claims", () => {
@@ -7,6 +7,24 @@ describe("FAQ banlist claims", () => {
     expect(historicalExtendedBans).toHaveLength(24);
     expect(additionalBans).toHaveLength(8);
     expect([...historicalExtendedBans, ...additionalBans].sort()).toEqual([...bannedCards].sort());
+  });
+
+  it("explains the three Extended bans left legal immediately after the banlist overview", () => {
+    const questions = faqSections.find((section) => section.id === "banlist")!.questions;
+    const overview = questions.findIndex(({ question }) => question === "How was the banlist created?");
+    expect(overview).toBeGreaterThanOrEqual(0);
+    const item = questions[overview + 1];
+    const answer = JSON.stringify(item.answer);
+    expect(extendedBanExceptions).toHaveLength(3);
+    for (const card of extendedBanExceptions) expect(item.question).toContain(card);
+    for (const card of [...extendedBanExceptions, "Show and Tell", "Counterspell", "Staff of Domination", "Arcanis the Omnipotent"]) {
+      expect(answer).toContain(card);
+      expect(bannedCards).not.toContain(card);
+    }
+    for (const card of ["Time Spiral", "Windfall", "Ancient Tomb", "City of Traitors", "Grim Monolith", "Tolarian Academy"]) {
+      expect(answer).toContain(card);
+      expect(bannedCards).toContain(card);
+    }
   });
 
   it("distinguishes the Sanctum and Cradle bans from Extended’s fast mana bans", () => {
