@@ -7,12 +7,14 @@ import { cardImages, cardLink } from "@/lib/card-images";
 import { bannedCards, deckSlug, legalSets } from "@/lib/format-data";
 import { discordInviteUrl, siteOrigin, socialCoverMeta } from "@/lib/site";
 
+const title = "Overextended, an Extended Pre-Modern MTG Format";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Overextended — An Extended Pre-Modern MTG Format" },
+      { title },
       { name: "description", content: "Overextended is an unofficial Magic: The Gathering format using cards from Tempest through Eventide. Rules, legal sets, banlist and decklists." },
-      { property: "og:title", content: "Overextended — An Extended Pre-Modern MTG Format" },
+      { property: "og:title", content: title },
       { property: "og:description", content: "Cards from Tempest through Eventide. Rules, legal sets, banlist and decklists." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${siteOrigin}/` },

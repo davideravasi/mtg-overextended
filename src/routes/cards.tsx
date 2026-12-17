@@ -27,7 +27,7 @@ import { bannedCards } from "@/lib/format-data";
 import { siteOrigin, socialCoverMeta } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const title = "Card Library — Overextended MTG";
+const title = "Card Library for Overextended MTG";
 const description =
   "Search every legal Magic card in Overextended by name, Oracle text, color, type, set and more. See the original artwork and which sets make each card legal.";
 

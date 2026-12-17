@@ -22,6 +22,8 @@ import { discordInviteUrl } from "@/lib/site";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
+const defaultTitle = "Overextended MTG Format";
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -90,10 +92,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Overextended — MTG Format" },
+      { title: defaultTitle },
       { name: "description", content: "An unofficial Magic: The Gathering format with cards from Tempest through Eventide." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Overextended — MTG Format" },
+      { property: "og:title", content: defaultTitle },
       { property: "og:description", content: "An unofficial Magic: The Gathering format with cards from Tempest through Eventide." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

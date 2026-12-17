@@ -27,7 +27,7 @@ import { findDeckBySlug } from "@/lib/format-data";
 import { siteOrigin, socialCoverMeta } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const title = "Decklist Validator — Overextended MTG";
+const title = "Decklist Validator for Overextended MTG";
 const example = findDeckBySlug("faeries");
 const description =
   "Check your Magic deck against the Overextended card pool, banlist, deck size and copy limits. Paste a decklist or import a public deck link.";

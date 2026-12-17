@@ -3,14 +3,15 @@ import { ArrowLeft, ChevronDown } from "lucide-react";
 import { faqSections, type FaqQuestion } from "@/lib/faq-data";
 import { siteOrigin, socialCoverMeta } from "@/lib/site";
 
+const title = "FAQ for Overextended MTG";
 const description = "Understand Overextended: its Tempest–Eventide card pool, current rules, banlist philosophy, playtesting and differences from Premodern and Legacy.";
 
 export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
-      { title: "FAQ — Overextended MTG" },
+      { title },
       { name: "description", content: description },
-      { property: "og:title", content: "FAQ — Overextended MTG" },
+      { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${siteOrigin}/faq` },

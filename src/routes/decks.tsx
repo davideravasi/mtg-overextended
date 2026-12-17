@@ -23,8 +23,8 @@ export const Route = createFileRoute("/decks")({
   head: ({ match }) => {
     const deck = selectedDeck(match.search.deck);
     const title = deck
-      ? `${deck.name} Decklist — Overextended MTG`
-      : "Example Decklists — Overextended MTG";
+      ? `${deck.name} Decklist for Overextended MTG`
+      : "Example Decklists for Overextended MTG";
     const url = `${siteOrigin}/decks${deck ? "?deck=" + deckSlug(deck.name) : ""}`;
     const description = deck
       ? `Explore the ${deck.name} decklist for Overextended, including the main deck, sideboard and card images.`
