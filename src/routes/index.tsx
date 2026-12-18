@@ -122,19 +122,9 @@ function Index() {
             <Stat k="Rules" v="Current Standard rules" />
             <div className="border-t border-border pt-5 text-base">
               <p className="mb-3 text-muted-foreground">Looking for opponents? Join the community.</p>
-              <div className="flex flex-wrap gap-x-5 gap-y-2">
-                <a href={discordInviteUrl} target="_blank" rel="noreferrer" className={ext}>
-                  Join Discord →
-                </a>
-                <a
-                  href="https://www.facebook.com/davide.ravasi.180/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className={ext}
-                >
-                  Facebook group →
-                </a>
-              </div>
+              <a href={discordInviteUrl} target="_blank" rel="noreferrer" className={ext}>
+                Join Discord →
+              </a>
             </div>
           </aside>
         </section>
